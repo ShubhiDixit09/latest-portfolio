@@ -69,11 +69,20 @@ function renderProjects() {
 
 function catalogCard(entry, showArt) {
   const art = showArt ? '<div class="catalog-art">' + projectArt(entry, true) + '</div>' : "";
-  return '<a class="project-entry" data-open-project="' + entry.id + '" href="' + casePath(entry) +
+  const demo = !isCompetition(entry) && entry.links.find(([label]) => label === "Try it");
+  const shortcut = demo || (!isCompetition(entry) && entry.links.find(([label]) => label === "See the repo"));
+  const card = '<a class="project-entry" data-open-project="' + entry.id + '" href="' + casePath(entry) +
     '" data-theme="' + themeFor(entry) + '">' + art +
     '<div class="entry-copy"><span class="entry-category">' + escapeText(entry.category) +
-    '</span><h3>' + escapeText(entry.name) + '</h3><p>' + escapeText(entry.summary) +
-    '</p><span class="entry-open" aria-hidden="true">↗</span></div></a>';
+    '</span><h3>' + escapeText(entry.name) + '</h3><p>' + escapeText(entry.summary) + '</p>' +
+    (shortcut && !showArt ? '' : '<span class="entry-open" aria-hidden="true">&#8599;</span>') + '</div></a>';
+
+  if (!shortcut) return card;
+  const [label, url] = shortcut;
+  const accessibleLabel = escapeText(label + ' (' + entry.name + ')');
+  return '<div class="project-tile">' + card + '<a class="project-shortcut" href="' + escapeText(url) +
+    '" target="_blank" rel="noopener noreferrer" title="' + accessibleLabel + '" aria-label="' + accessibleLabel +
+    '"><span aria-hidden="true">' + (demo ? '&#9654;' : '&lt;/&gt;') + '</span></a></div>';
 }
 
 function showView(view) {

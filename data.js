@@ -27,7 +27,7 @@ const projects = [
   {
     id: "dharti", name: "DHARTI", category: "Civic tech", kind: "SIH prototype",
     title: "Land acquisition with an evidence trail.", summary: "A workflow prototype for tracking corridor readiness and the evidence behind each decision.",
-    stack: ["C++", "FastAPI", "PostGIS"], links: [["See the repo", "https://github.com/BhaveshBhardwaj/DHARTI"], ["View merged work", "https://github.com/BhaveshBhardwaj/DHARTI/pull/34"]],
+    stack: ["C++", "FastAPI", "PostGIS"], links: [["Try it", "https://dharti-tih2.onrender.com/"], ["See the repo", "https://github.com/BhaveshBhardwaj/DHARTI"], ["View merged work", "https://github.com/BhaveshBhardwaj/DHARTI/pull/34"]],
     build: "I built much of the internal SIH prototype and pitch, then worked on the demo, UI, features, and fixes. Later engineering added a FastAPI/PostGIS backend and improvements to evidence handling and frontend integration.",
     evidence: "Team ShriHariVansh qualified at DTU’s internal stage for PS26016. Upstream PR #34 merged in December 2026."
   },

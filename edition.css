@@ -56,6 +56,24 @@
 .project-list[data-layout="grid"] { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
 .project-entry { display: block; min-width: 0; color: var(--ink); text-decoration: none; background: var(--surface); border: 1px solid var(--rule); }
 .project-entry:hover { border-color: var(--pigment); }
+.project-tile { position: relative; display: grid; min-width: 0; }
+.project-shortcut {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: var(--deep);
+  color: var(--paper);
+  border: 1px solid var(--paper);
+  text-decoration: none;
+  font: 700 .7rem var(--mono);
+}
+.project-shortcut:hover, .project-shortcut:focus-visible { background: var(--accent); color: var(--deep); }
+.project-list[data-layout="list"] .project-tile .entry-copy { padding-right: 48px; }
+.project-list[data-layout="list"] .project-shortcut { top: 50%; transform: translateY(-50%); }
 .catalog-art { aspect-ratio: 2.28; background: var(--tone); overflow: hidden; }
 .catalog-art img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .24s ease; }
 .project-entry:hover img { transform: scale(1.035); }
