@@ -119,12 +119,7 @@ caseById("ntl-study").links.push(["View competition context","https://www.kaggle
 caseById("casmi").links.push(["View experiment ledger",repo("casmi/blob/main/casmi26/MASTER_TRACKER.md")]);
 caseById("portfolio").links.push(["First edition",repo("Portfolio")]);
 const proposals = [
-  ["dense-grounding","Vision-Language Grounding","Dense-image-Object-detection","Proposed modularizing the visual grounding transformer and adding CLI, ONNX, and Gradio workflows.",["Vision-language models","ONNX"]],
-  ["job-matching","Job Recommendation System","Job-recommender-system","Proposed changes to skill extraction, ranking across sources, and résumé matching.",["FastAPI","Ranking"]],
-  ["precedent","Precedent","Precedent","Proposed incident memory graph controls, timeline filtering, and postmortem exports.",["Cognee","Incident memory"]],
-  ["namaste","NAMASTE to ICD-11","NAMASTE-TO-ICD-11","Proposed architecture and review improvements for clinical terminology mapping.",["Terminology mapping","FHIR"]],
-  ["report-generator","Research Report Generator","Research-Report-Generator","Proposed multi-format retrieval, source citations, report editing, and exports.",["RAG","Document processing"]],
-  ["threws","THREWS Membership Site","threws-membership-website","Proposed changes across the member portal, public directories, and administration.",["Next.js","Membership"]]
+  ["dense-grounding","Vision-Language Grounding","Dense-image-Object-detection","Proposed modularizing the visual grounding transformer and adding CLI, ONNX, and Gradio workflows.",["Vision-language models","ONNX"]]
 ];
 for (const [id,name,upstream,summary,stack] of proposals) {
   const base = "https://github.com/BhaveshBhardwaj/" + upstream;

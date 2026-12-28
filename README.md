@@ -1,7 +1,7 @@
 
 # Shubhi Dixit — Latest Portfolio
 
-Static portfolio for Shubhi Dixit, a Computer Science and Engineering student at Delhi Technological University. The site includes a featured workbench, 32 project case studies, an academic record, and a searchable project index.
+Static portfolio for Shubhi Dixit, a Computer Science and Engineering student at Delhi Technological University. The site includes a featured workbench, 27 project and contribution entries, an academic record, and a searchable project index.
 
 ## Open the site
 
