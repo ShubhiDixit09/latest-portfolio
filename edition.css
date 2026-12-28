@@ -45,8 +45,6 @@
   .focus-break { display: none; }
   .focus-current { border-left: 0; border-top: 1px solid #aab9a4; padding: 12px 0 0; }
 }
-.academic-strip { display: flex; justify-content: flex-end; padding: 9px 0; border-bottom: 1px solid var(--rule); font-size: .78rem; }
-.academic-link { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
 .work-index { border-top: 0; padding-top: 15px; }
 .work-index .section-head h2 { margin: 0; font-size: clamp(2.05rem, 4vw, 3.7rem); }
 .catalog-toolbar { display: flex; align-items: start; justify-content: space-between; gap: 8px 18px; flex-wrap: wrap; }
