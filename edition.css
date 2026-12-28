@@ -14,6 +14,43 @@
 .masthead { min-height: 65px; }
 .masthead a:not(.brand) { font-weight: 600; }
 .brand span { border-radius: 50%; }
+.masthead-actions {
+  display: flex;
+  justify-self: end;
+  align-items: center;
+  gap: clamp(6px, 1vw, 14px);
+  white-space: nowrap;
+}
+.masthead-actions > a:not(.contact-link) {
+  padding-block: 8px;
+  color: var(--soft);
+  font-size: 14px;
+}
+.masthead-actions > a:not(.contact-link):hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 700px) {
+  .masthead {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 8px;
+    padding-top: 8px;
+  }
+  .masthead nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: center;
+    min-height: 44px;
+  }
+  .masthead-actions {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+@media (max-width: 530px) {
+  .masthead-actions > a:not(.contact-link) { font-size: .77rem; }
+}
 .hero { display: block; padding: 34px 0 22px; }
 .intro { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(200px, 1fr); align-items: end; gap: 16px 30px; padding: 0 0 25px; }
 .intro h1 { font-size: clamp(3.5rem, 8.6vw, 8rem); line-height: .87; margin: 8px 0 0; letter-spacing: -.08em; }
