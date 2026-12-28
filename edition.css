@@ -45,8 +45,7 @@
   .focus-break { display: none; }
   .focus-current { border-left: 0; border-top: 1px solid #aab9a4; padding: 12px 0 0; }
 }
-.academic-strip { text-decoration: none; display: grid; grid-template-columns: 1fr 1fr auto; align-items: center; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--rule); color: var(--soft); font-size: .78rem; }
-.academic-strip b { margin-right: 3px; color: var(--ink); font: 400 1.3rem var(--display); }
+.academic-strip { display: flex; justify-content: flex-end; padding: 9px 0; border-bottom: 1px solid var(--rule); font-size: .78rem; }
 .academic-link { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
 .work-index { border-top: 0; padding-top: 15px; }
 .work-index .section-head h2 { margin: 0; font-size: clamp(2.05rem, 4vw, 3.7rem); }
@@ -145,8 +144,6 @@
   .intro { grid-template-columns: 1fr; gap: 9px; padding-bottom: 15px; }
   .intro-summary { justify-self: start; }
   .intro h1 { font-size: clamp(3.3rem, 11.5vw, 4.55rem); margin: 6px 0 0; }
-  .academic-strip { font-size: .69rem; gap: 5px; }
-  .academic-strip b { display: block; font-size: 1.15rem; }
   .project-list[data-layout="grid"] { gap: 7px; }
   .entry-copy { padding: 8px 22px 9px 7px; }
   .entry-copy p { font-size: .75rem; }
