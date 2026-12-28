@@ -881,31 +881,6 @@
         ]
       ],
       "walkthrough": null
-    },
-    {
-      "id": "dense-grounding",
-      "name": "Vision-Language Grounding",
-      "category": "Open source",
-      "kind": "Pull request",
-      "title": "Vision-Language Grounding",
-      "summary": "Proposed modularizing the visual grounding transformer and adding CLI, ONNX, and Gradio workflows.",
-      "build": "Proposed modularizing the visual grounding transformer and adding CLI, ONNX, and Gradio workflows.",
-      "evidence": "Open contribution when reviewed in December 2026. The upstream project is maintained by its repository owner.",
-      "stack": [
-        "Vision-language models",
-        "ONNX"
-      ],
-      "links": [
-        [
-          "View pull request",
-          "https://github.com/BhaveshBhardwaj/Dense-image-Object-detection/pull/1"
-        ],
-        [
-          "See upstream repo",
-          "https://github.com/BhaveshBhardwaj/Dense-image-Object-detection"
-        ]
-      ],
-      "walkthrough": null
     }
   ],
   "kaggleCompetitions": [

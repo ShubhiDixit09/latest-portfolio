@@ -121,14 +121,6 @@ caseById("ntl").links.push(["View competition","https://www.kaggle.com/competiti
 caseById("ntl-study").links.push(["View competition context","https://www.kaggle.com/competitions/name-that-llm"]);
 caseById("casmi").links.push(["View experiment ledger",repo("casmi/blob/main/casmi26/MASTER_TRACKER.md")]);
 caseById("portfolio").links.push(["First edition",repo("Portfolio")]);
-const proposals = [
-  ["dense-grounding","Vision-Language Grounding","Dense-image-Object-detection","Proposed modularizing the visual grounding transformer and adding CLI, ONNX, and Gradio workflows.",["Vision-language models","ONNX"]]
-];
-for (const [id,name,upstream,summary,stack] of proposals) {
-  const base = "https://github.com/BhaveshBhardwaj/" + upstream;
-  projects.push({id,name,category:"Open source",kind:"Pull request",title:name,summary,build:summary,evidence:"Open contribution when reviewed in December 2026. The upstream project is maintained by its repository owner.",stack,links:[["View pull request",base+"/pull/1"],["See upstream repo",base]]});
-}
-
 const milestones = [
   ["99.08","JEE Main percentile","Qualified JEE Advanced.","Entrance exams"],
   ["12th","MVPP scholarship rank","Delhi State Scholarship Examination · ₹5,000 scholarship.","Mathematics"],
