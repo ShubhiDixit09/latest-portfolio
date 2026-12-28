@@ -185,3 +185,24 @@
 
 .competition-index { border-top: 1px solid var(--rule); }
 #kaggle .catalog-art { aspect-ratio: 3; }
+
+.contribution-index { border-top: 1px solid var(--rule); }
+.contribution-group { margin-top: 19px; }
+.contribution-group h3 { margin: 0 0 7px; font: 700 .74rem var(--mono); color: var(--soft); }
+.contribution-entry { display: grid; grid-template-columns: minmax(155px,.85fr) minmax(0,1.6fr) minmax(110px,.45fr); gap: 8px 18px; padding: 13px 0; border-top: 1px solid var(--rule); }
+.contribution-entry h4 { margin: 3px 0 0; font: 400 1.44rem/1.03 var(--display); letter-spacing: -.03em; overflow-wrap: anywhere; }
+.contribution-repo { color: var(--soft); font: .68rem/1.32 var(--mono); margin: 0; overflow-wrap: anywhere; }
+.contribution-body p { color: var(--soft); margin: 0 0 5px; font-size: .88rem; }
+.contribution-links { display: flex; flex-wrap: wrap; gap: 3px 13px; }
+.contribution-links a,.contribution-history summary { font-size: .75rem; font-weight: 700; text-underline-offset: 3px; }
+.contribution-status { justify-self: end; align-self: start; text-align: right; margin: 0; color: var(--deep); background: var(--mint); padding: 4px 6px; font: .68rem/1.2 var(--mono); }
+.contribution-history { margin-top: 6px; }
+.contribution-history summary { cursor: pointer; }
+.contribution-history ul { margin: 5px 0 0; padding-left: 16px; color: var(--soft); font-size: .78rem; }
+.contribution-history li { margin-bottom: 4px; }
+.contribution-history time { white-space: nowrap; font: .64rem var(--mono); }
+@media (max-width: 690px) {
+  .contribution-entry { grid-template-columns: minmax(0,1fr) auto; gap: 6px 10px; }
+  .contribution-body { grid-column: 1 / -1; }
+  .contribution-status { grid-column: 2; grid-row: 1; max-width: 105px; }
+}

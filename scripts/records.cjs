@@ -10,9 +10,9 @@ const local = file => path.join(root, file);
 const load = file => fs.readFileSync(local(file), "utf8");
 const fileIsPresent = file => assert(fs.statSync(local(file)).size > 0, file);
 
-const {projects, kaggleCompetitions, milestones, credentials, caseNotes} = vm.runInNewContext(
-  ["data.js", "case-notes.js"].map(load).join("\n") +
-    "\n({projects, kaggleCompetitions, milestones, credentials, caseNotes})"
+const {projects, kaggleCompetitions, openSourceContributions, milestones, credentials, caseNotes} = vm.runInNewContext(
+  ["data.js", "case-notes.js", "contributions.js"].map(load).join("\n") +
+    "\n({projects, kaggleCompetitions, openSourceContributions, milestones, credentials, caseNotes})"
 );
 
 const types = {
@@ -24,6 +24,7 @@ const withWalkthrough = entry => ({...entry, walkthrough: caseNotes[entry.id] ??
 const records = {
   projects: projects.map(withWalkthrough),
   kaggleCompetitions: kaggleCompetitions.map(withWalkthrough),
+  openSourceContributions,
   milestones: milestones.map(row => entries(types.milestone, row)),
   credentials: credentials.map(row => entries(types.credential, row))
 };
@@ -41,6 +42,14 @@ for (const project of allEntries) {
   if (project.image) fileIsPresent("assets/" + project.image + ".webp");
   for (const [, url] of project.links) assert.equal(new URL(url).protocol, "https:");
 }
+const contributionIds = new Set(openSourceContributions.map(entry => entry.id));
+assert.equal(contributionIds.size, openSourceContributions.length, "Contribution IDs must be unique.");
+for (const entry of openSourceContributions) {
+  assert(!ids.has(entry.id), "A contribution also appears in the project or competition catalog: " + entry.id);
+  assert(entry.links.length > 0, entry.id + " requires GitHub evidence.");
+  for (const [, url] of entry.links) assert.equal(new URL(url).origin, "https://github.com");
+  for (const link of entry.related ?? []) assert.equal(new URL(link.url).origin, "https://github.com");
+}
 for (const [, , , image, , , badge] of credentials) {
   for (const name of [image, image + "-thumb", badge].filter(Boolean)) fileIsPresent("assets/" + name + ".webp");
 }
@@ -53,5 +62,5 @@ for (const file of ["index.html", "styles.css", "edition.css", "app.js", "assets
   fileIsPresent(file);
 }
 console.log("Verified " + projects.length + " projects, " + kaggleCompetitions.length +
-  " Kaggle competitions, " + credentials.length +
+  " Kaggle competitions, " + openSourceContributions.length + " contribution entries, " + credentials.length +
   " credential entries, and their local records and previews.");

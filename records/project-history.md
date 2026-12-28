@@ -37,7 +37,7 @@ The November 27 snapshot covers June/July through November and includes earlier 
 
 ## Repository inventory
 
-The connected GitHub account returned 52 owned repositories, including 42 public and 10 private. The portfolio table omits selected forks and unfinished work. Remaining rows include alternate versions and attributed contributions. The table records the primary documentation checked and the most recent account-attributed commit returned from a default-branch query. A blank date can occur for forks, alternate branches, or commits associated with a different author identity. File listings and selected source documents covered missing or blank READMEs. [GitHub profile](https://github.com/ShubhiDixit09) · [Public repository list](https://github.com/ShubhiDixit09?tab=repositories)
+The connected GitHub account returned 52 owned repositories, including 42 public and 10 private. The portfolio table omits selected forks and unfinished work. The six public fork pull requests are cataloged as contributions in [the contribution records](portfolio.json). Remaining rows include alternate versions and attributed contributions. The table records the primary documentation checked and the most recent account-attributed commit returned from a default-branch query. A blank date can occur for forks, alternate branches, or commits associated with a different author identity. File listings and selected source documents covered missing or blank READMEs. [GitHub profile](https://github.com/ShubhiDixit09) · [Public repository list](https://github.com/ShubhiDixit09?tab=repositories)
 
 | Repository | Visibility | Main review basis | Recent account commit (UTC) | Purpose |
 | --- | --- | --- | --- | --- |

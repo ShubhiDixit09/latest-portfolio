@@ -1,7 +1,7 @@
 
 # Shubhi Dixit — Latest Portfolio
 
-Static portfolio for Shubhi Dixit, a Computer Science and Engineering student at Delhi Technological University. The site includes a featured workbench, 21 project and contribution entries, a separate Kaggle competition section with three entries, and an academic record.
+Static portfolio for Shubhi Dixit, a Computer Science and Engineering student at Delhi Technological University. The site includes a featured workbench, 20 project entries, a three-entry Kaggle competition section, a separate Open Source Contributions section, and an academic record.
 
 ## Open the site
 
@@ -18,6 +18,7 @@ Then open [the loopback preview](http://127.0.0.1:8765/).
 | Path | Contents |
 | --- | --- |
 | [data.js](data.js) | Source data for projects, links, academic milestones, and credentials |
+| [contributions.js](contributions.js) | GitHub contribution summaries, verified status labels, and original PR and issue links |
 | [case-notes.js](case-notes.js) | Project-specific walkthroughs, evaluation context, and metrics |
 | [records/portfolio.json](records/portfolio.json) | Portable content snapshot for another website or editor |
 | [records/project-history.md](records/project-history.md) | Dated GitHub inventory, career context, and project evidence |
@@ -31,7 +32,7 @@ Fifteen gallery entries represent 16 source files because the McKinsey Forward b
 
 ## Update and verify
 
-Edit `data.js` and `case-notes.js`, then regenerate the portable snapshot and check the result:
+Edit `data.js`, `case-notes.js`, and `contributions.js`, then regenerate the portable snapshot and check the result:
 
 ```powershell
 node scripts/records.cjs --write

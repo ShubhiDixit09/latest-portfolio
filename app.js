@@ -175,6 +175,40 @@ function renderCase(project) {
     '</nav></article>';
 }
 
+
+function renderContributions() {
+  const groups = new Map();
+  for (const entry of openSourceContributions) {
+    if (!groups.has(entry.group)) groups.set(entry.group, []);
+    groups.get(entry.group).push(entry);
+  }
+
+  function proofLink(label, url) {
+    return '<a href="' + escapeText(url) + '" target="_blank" rel="noopener noreferrer">' +
+      escapeText(label) + ' <span aria-hidden="true">↗</span></a>';
+  }
+
+  function renderEntry(entry) {
+    const links = entry.links.map(([label, url]) => proofLink(label, url)).join("");
+    const related = entry.related?.length
+      ? '<details class="contribution-history"><summary>' + entry.related.length + ' earlier merged PRs</summary>' +
+        '<ul>' + entry.related.map(item => '<li>' + proofLink(item.title, item.url) +
+          ' <time datetime="' + escapeText(item.mergedAt.slice(0, 10)) + '">' +
+          escapeText(item.mergedAt.slice(0, 10)) + '</time></li>').join("") + '</ul></details>'
+      : "";
+    return '<article class="contribution-entry"><div><p class="contribution-repo">' + escapeText(entry.repository) +
+      '</p><h4>' + escapeText(entry.name) + '</h4></div><div class="contribution-body">' +
+      '<p>' + escapeText(entry.summary) + '</p><div class="contribution-links">' + links + '</div>' +
+      related + '</div><p class="contribution-status">' + escapeText(entry.status) + '</p></article>';
+  }
+
+  document.querySelector("#contribution-list").innerHTML = Array.from(groups, ([group, entries]) =>
+    '<section class="contribution-group"><h3>' + escapeText(group) + '</h3>' +
+    entries.map(renderEntry).join("") + '</section>'
+  ).join("");
+}
+
+
 function renderCredentials() {
   document.querySelector("#credentials").innerHTML = credentials.map(([title, issuer, date, image, kind, status], index) => {
     if (activeCredentialType !== "All" && kind !== activeCredentialType) return "";
@@ -201,7 +235,11 @@ function openCredential(index) {
 }
 
 function navigate() {
-  const path = window.location.hash.slice(1);
+  let path = window.location.hash.slice(1);
+  if (path === "project/mergetober") {
+    path = "open-source";
+    history.replaceState(history.state, "", "#open-source");
+  }
   if (path === "main") return;
   const route = path.match(/^(project|competition)\/([^/]+)$/);
   let project = route ? caseById(route[2]) : undefined;
@@ -230,7 +268,7 @@ function navigate() {
     window.scrollTo({top: returnPosition.top, behavior: "instant"});
     returnPosition.control?.focus({preventScroll: true});
     returnPosition = undefined;
-  } else if (path === "index" || path === "kaggle") {
+  } else if (path === "index" || path === "kaggle" || path === "open-source") {
     document.getElementById(path).scrollIntoView();
   } else if (changed) {
     window.scrollTo({top: 0, behavior: "instant"});
@@ -330,6 +368,7 @@ window.addEventListener("hashchange", navigate);
 renderFeature(featureIds[0]);
 document.querySelector("#competition-list").innerHTML = kaggleCompetitions.map(entry => catalogCard(entry, true)).join("");
 renderProjects();
+renderContributions();
 renderCredentials();
 navigate();
 
