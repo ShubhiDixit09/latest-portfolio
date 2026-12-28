@@ -56,7 +56,8 @@
 .intro h1 { font-size: clamp(3.5rem, 8.6vw, 8rem); line-height: .87; margin: 8px 0 0; letter-spacing: -.08em; }
 .intro-summary { padding: 0 0 5px; justify-self: end; }
 .intro-copy { max-width: 39ch; font-size: clamp(.98rem, 1.4vw, 1.2rem); }
-.intro-actions { margin-top: 8px; gap: 16px; }
+.intro-actions { margin-top: 8px; gap: 12px 18px; }
+.intro-actions .text-link { font-size: clamp(1rem, 1.35vw, 1.15rem); }
 [data-theme] { --tone: #c9e1cb; --pigment: #1c5245; }
 [data-theme="city"] { --tone: #e4edab; --pigment: #425322; }
 [data-theme="time"] { --tone: #e9dcee; --pigment: #5e3e70; }
