@@ -11,7 +11,7 @@ const projects = [
     evidence: "Built for Seva First Innovation Challenge 2026. The repository documents synthetic experiments and a working prototype. Field impact and competition placement are unverified."
   },
   {
-    id: "dharti", name: "DHARTI", category: "Civic tech", kind: "SIH prototype",
+    id: "dharti", name: "DHARTI", category: "Civic tech", kind: "SIH prototype", image: "dharti-dashboard",
     title: "Land acquisition with an evidence trail.", summary: "A workflow prototype for tracking corridor readiness and the evidence behind each decision.",
     stack: ["C++", "FastAPI", "PostGIS"], links: [["See the repo", "https://github.com/BhaveshBhardwaj/DHARTI"], ["View merged work", "https://github.com/BhaveshBhardwaj/DHARTI/pull/34"]],
     build: "I built much of the internal SIH prototype and pitch, then worked on the demo, UI, features, and fixes. Later engineering added a FastAPI/PostGIS backend and improvements to evidence handling and frontend integration.",

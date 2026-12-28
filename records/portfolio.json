@@ -59,6 +59,7 @@
       "name": "DHARTI",
       "category": "Civic tech",
       "kind": "SIH prototype",
+      "image": "dharti-dashboard",
       "title": "Land acquisition with an evidence trail.",
       "summary": "A workflow prototype for tracking corridor readiness and the evidence behind each decision.",
       "stack": [
