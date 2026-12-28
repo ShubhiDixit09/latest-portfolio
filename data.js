@@ -94,7 +94,7 @@ const additional = [
   ["times-ag", "DTU Times Edition Portal", "Systems", "Campus project", "Give an edition one editorial home.", "A workspace for submissions, revisions, design, approvals, and archives.", "The planning pack documents editorial workflows. The later portal represents team roles and tracks material through editorial stages.", "Developed for DTU Times workflows. See the repository for configuration and scope.", "times-ag", "", ["Workflow design", "Editorial tooling"]],
   ["tinyfish", "TinyFish Web Agents", "AI & ML", "Hackathon experiments", "Use agents to navigate web tasks.", "BITCAMP-era browser-agent experiments and a citizen-facing Next.js workspace.", "The two repositories document different pieces of TinyFish work, including an autonomous agent scaffold and a citizen-facing UI.", "BITCAMP Track 1, October 2026.", "aims.tinyfish", "", ["TinyFish", "Next.js", "Browser agents"]],
   ["ntl-study", "LLM Attribution Study", "Research", "Empirical study", "Test whether seed adjustment transfers.", "A fixed-benchmark comparison of training seed-group adjustment for single-response attribution.", "Compared frozen encoder and logistic classifier arms against unadjusted, random, PCA, and privileged controls.", "The joint benchmark showed no meaningful improvement for the tested adjustment. This is a completed internal experiment.", "", "", ["Embeddings", "Logistic regression", "Grouped evaluation"]],
-  ["mirror-duel", "ME VS ME · Mirror Duel", "Creative", "Game", "Two players in a mirrored arena.", "A 3D browser arcade game with local multiplayer and an AI opponent.", "The gameplay explores momentum, collision-heavy movement, mirror controls, and multiple match modes.", "The live game and source are available for exploration.", "mygameA", "https://mygame-one-theta.vercel.app/", ["Three.js", "WebGL", "JavaScript"]],
+  ["mirror-duel", "ME VS ME · Mirror Duel", "Creative", "Game", "Two players in a mirrored arena.", "A 3D browser arcade game with local multiplayer and an AI opponent.", "The gameplay explores momentum, collision-heavy movement, mirror controls, and multiple match modes.", "The live game and source are available for exploration.", "mygameA", "https://mygame-one-theta.vercel.app/", ["Three.js", "WebGL", "JavaScript"], "mirror-duel-gameplay"],
   ["portfolio", "Portfolio Editions", "Creative", "Design iteration", "Two earlier ways to present the work.", "A static four-theme portfolio followed by a component-driven React/Vite edition.", "The two versions captured project screenshots and credentials. The later edition implemented case studies and a command palette.", "Source repositories are available for both versions.", "Portfolio_Latest", "", ["React", "Vite", "Static web"]],
 ];
 const competitionEntries = [
@@ -104,11 +104,13 @@ const competitionEntries = [
   ["gemma-agent", "Gemma Developer Agent", "Agent evaluation", "Kaggle competition", "Measure a coding agent’s budget trade-offs.", "Experiments across model sizes, tool budgets, runtime, and verification.", "The project preserves agent manifests, experiment records, and tests for comparing model and tool settings.", "The repository separates baseline scores from rejected candidates.", "kgl.gma", "", ["Gemma", "Python", "Agent evaluation"]],
 ];
 
-function fromEntry([id,name,category,kind,title,summary,build,evidence,repository,demo,stack]) {
+function fromEntry([id,name,category,kind,title,summary,build,evidence,repository,demo,stack,image]) {
   const links = [];
   if (demo) links.push(["Try it", demo]);
   if (repository) links.push(["See the repo", repo(repository)]);
-  return {id,name,category,kind,title,summary,build,evidence,stack,links};
+  const entry = {id,name,category,kind,title,summary,build,evidence,stack,links};
+  if (image) entry.image = image;
+  return entry;
 }
 projects.push(...additional.map(fromEntry));
 const kaggleCompetitions = competitionEntries.map(fromEntry);
