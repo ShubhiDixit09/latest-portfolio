@@ -234,7 +234,7 @@ function navigate() {
   if (project) {
     if (window.location.hash !== casePath(project)) history.replaceState(history.state, "", casePath(project));
     const changed = activeCase !== project.id || activeView !== "case";
-    showView("case", isCompetition(project) ? "kaggle" : "work");
+    showView("case", isCompetition(project) ? "kaggle" : "index");
     renderCase(project);
     document.title = project.name + " — Shubhi Dixit";
     if (changed) {
@@ -247,7 +247,7 @@ function navigate() {
   const view = views.includes(path) && path !== "case" ? path : "work";
   const changed = view !== activeView;
   activeCase = undefined;
-  showView(view);
+  showView(view, path === "index" ? "index" : view);
   document.title = "Shubhi Dixit — Project portfolio";
 
   if (returnPosition && changed && window.location.hash === returnPosition.path) {
