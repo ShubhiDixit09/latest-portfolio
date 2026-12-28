@@ -27,6 +27,24 @@
 [data-theme="vision"] { --tone: #deddfa; --pigment: #46478e; }
 [data-theme="network"] { --tone: #f7dfc7; --pigment: #8a4a27; }
 [data-theme="source"] { --tone: #dfead6; --pigment: #3e5e36; }
+.focus-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(16px, 3vw, 36px);
+  align-items: center;
+  background: var(--mint);
+  border-top: 2px solid var(--deep);
+  padding: clamp(16px, 3vw, 30px);
+}
+.focus-panel .eyebrow { color: var(--deep); }
+.focus-lede { margin: 6px 0 0; font: 400 clamp(1.5rem, 2.65vw, 2.65rem)/1.04 var(--display); letter-spacing: -.045em; }
+.focus-current { border-left: 1px solid #aab9a4; padding-left: clamp(14px, 2.5vw, 26px); }
+.focus-current p { max-width: 40ch; margin: 6px 0 0; color: var(--soft); font-size: .94rem; }
+@media (max-width: 620px) {
+  .focus-panel { grid-template-columns: 1fr; gap: 12px; }
+  .focus-break { display: none; }
+  .focus-current { border-left: 0; border-top: 1px solid #aab9a4; padding: 12px 0 0; }
+}
 .academic-strip { text-decoration: none; display: grid; grid-template-columns: 1fr 1fr auto; align-items: center; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--rule); color: var(--soft); font-size: .78rem; }
 .academic-strip b { margin-right: 3px; color: var(--ink); font: 400 1.3rem var(--display); }
 .academic-link { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
