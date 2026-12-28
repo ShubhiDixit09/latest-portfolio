@@ -95,7 +95,6 @@ const additional = [
   ["tinyfish", "TinyFish Web Agents", "AI & ML", "Hackathon experiments", "Use agents to navigate web tasks.", "BITCAMP-era browser-agent experiments and a citizen-facing Next.js workspace.", "The two repositories document different pieces of TinyFish work, including an autonomous agent scaffold and a citizen-facing UI.", "BITCAMP Track 1, October 2026.", "aims.tinyfish", "", ["TinyFish", "Next.js", "Browser agents"]],
   ["ntl-study", "LLM Attribution Study", "Research", "Empirical study", "Test whether seed adjustment transfers.", "A fixed-benchmark comparison of training seed-group adjustment for single-response attribution.", "Compared frozen encoder and logistic classifier arms against unadjusted, random, PCA, and privileged controls.", "The joint benchmark showed no meaningful improvement for the tested adjustment. This is a completed internal experiment.", "", "", ["Embeddings", "Logistic regression", "Grouped evaluation"]],
   ["mirror-duel", "ME VS ME · Mirror Duel", "Creative", "Game", "Two players in a mirrored arena.", "A 3D browser arcade game with local multiplayer and an AI opponent.", "The gameplay explores momentum, collision-heavy movement, mirror controls, and multiple match modes.", "The live game and source are available for exploration.", "mygameA", "https://mygame-one-theta.vercel.app/", ["Three.js", "WebGL", "JavaScript"], "mirror-duel-gameplay"],
-  ["portfolio", "Portfolio Editions", "Creative", "Design iteration", "Two earlier ways to present the work.", "A static four-theme portfolio followed by a component-driven React/Vite edition.", "The two versions captured project screenshots and credentials. The later edition implemented case studies and a command palette.", "Source repositories are available for both versions.", "Portfolio_Latest", "", ["React", "Vite", "Static web"]],
 ];
 const competitionEntries = [
   ["ntl", "Name That LLM", "Model attribution", "Kaggle competition", "Identify a model from its response.", "Versioned model attribution experiments, baselines, and validation decisions.", "The research workflow compares prompt-sensitive diagnostics, held-out evaluation, correction rules, and provenance of public baselines.", "See the competition for task and submission rules. Research and competition results use different evaluation sets.", "", "", ["Python", "Kaggle", "Model evaluation"]],
@@ -120,7 +119,6 @@ caseById("tinyfish").links.push(["Agent scaffold",repo("me.tinyfish")]);
 caseById("ntl").links.push(["View competition","https://www.kaggle.com/competitions/name-that-llm"]);
 caseById("ntl-study").links.push(["View competition context","https://www.kaggle.com/competitions/name-that-llm"]);
 caseById("casmi").links.push(["View experiment ledger",repo("casmi/blob/main/casmi26/MASTER_TRACKER.md")]);
-caseById("portfolio").links.push(["First edition",repo("Portfolio")]);
 const milestones = [
   ["99.08","JEE Main percentile","Qualified JEE Advanced.","Entrance exams"],
   ["12th","MVPP scholarship rank","Delhi State Scholarship Examination · ₹5,000 scholarship.","Mathematics"],

@@ -792,32 +792,6 @@
       ],
       "image": "mirror-duel-gameplay",
       "walkthrough": null
-    },
-    {
-      "id": "portfolio",
-      "name": "Portfolio Editions",
-      "category": "Creative",
-      "kind": "Design iteration",
-      "title": "Two earlier ways to present the work.",
-      "summary": "A static four-theme portfolio followed by a component-driven React/Vite edition.",
-      "build": "The two versions captured project screenshots and credentials. The later edition implemented case studies and a command palette.",
-      "evidence": "Source repositories are available for both versions.",
-      "stack": [
-        "React",
-        "Vite",
-        "Static web"
-      ],
-      "links": [
-        [
-          "See the repo",
-          "https://github.com/ShubhiDixit09/Portfolio_Latest"
-        ],
-        [
-          "First edition",
-          "https://github.com/ShubhiDixit09/Portfolio"
-        ]
-      ],
-      "walkthrough": null
     }
   ],
   "kaggleCompetitions": [
