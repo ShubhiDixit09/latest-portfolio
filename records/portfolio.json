@@ -902,50 +902,6 @@
       "walkthrough": null
     },
     {
-      "id": "jocky",
-      "name": "JOCKY",
-      "category": "Systems",
-      "kind": "Defensive research",
-      "title": "Describe telemetry with a domain language.",
-      "summary": "An authorized digital-forensics and telemetry DSL research project.",
-      "build": "The public project explores a compiler and evidence representation for controlled environments.",
-      "evidence": "See the repository documentation for the read-only model and synthetic lab scope.",
-      "stack": [
-        "DSL",
-        "Digital forensics",
-        "Telemetry"
-      ],
-      "links": [
-        [
-          "See the repo",
-          "https://github.com/ShubhiDixit09/JOCKY-"
-        ]
-      ],
-      "walkthrough": null
-    },
-    {
-      "id": "me-vs-me",
-      "name": "ME VS ME · Sim",
-      "category": "Creative",
-      "kind": "Game",
-      "title": "The next edge could lose the game.",
-      "summary": "An orbital reimagining of Sim with a tactical bot and local two-player play.",
-      "build": "Players join beacons and lose by closing a monochrome triangle. The browser game includes a minimax opponent and keyboard controls.",
-      "evidence": "Built for Neural Nash at DTU.",
-      "stack": [
-        "Canvas",
-        "Minimax",
-        "JavaScript"
-      ],
-      "links": [
-        [
-          "See the repo",
-          "https://github.com/ShubhiDixit09/mygame"
-        ]
-      ],
-      "walkthrough": null
-    },
-    {
       "id": "mirror-duel",
       "name": "ME VS ME · Mirror Duel",
       "category": "Creative",

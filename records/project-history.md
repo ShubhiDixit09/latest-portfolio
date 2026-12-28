@@ -57,11 +57,9 @@ The connected GitHub account returned 52 owned repositories, including 42 public
 | [updated_VCR_AIMS_R2](https://github.com/ShubhiDixit09/updated_VCR_AIMS_R2) | public | README | [2026-10-24](https://github.com/ShubhiDixit09/updated_VCR_AIMS_R2/commit/aec37c12) | GROVE-VCR report and internal evaluation |
 | [muskmelon](https://github.com/ShubhiDixit09/muskmelon) | public | README | [2026-12-04](https://github.com/ShubhiDixit09/muskmelon/commit/bde96dca) | Temporal RAG digital twin with December retrieval work |
 | [CHIRAAG](https://github.com/ShubhiDixit09/CHIRAAG) | private | README | [2026-11-03](https://github.com/ShubhiDixit09/CHIRAAG/commit/965891bb) | Private CHIRAAG night-routing workspace |
-| [jocky](https://github.com/ShubhiDixit09/jocky) | private | README | — | Defensive forensics and telemetry DSL |
 | [dtuTimes_R2](https://github.com/ShubhiDixit09/dtuTimes_R2) | public | README | [2026-08-30](https://github.com/ShubhiDixit09/dtuTimes_R2/commit/94722e7f) | SIGNALMESH, DTU Times recruitment assignment |
 | [DHARTI](https://github.com/ShubhiDixit09/DHARTI) | public | README | [2026-12-23](https://github.com/ShubhiDixit09/DHARTI/commit/157d73d0) | DHARTI land acquisition prototype account copy |
 | [DHARTI.](https://github.com/ShubhiDixit09/DHARTI.) | public | README | [2026-12-23](https://github.com/ShubhiDixit09/DHARTI./commit/14b1f7d7) | Alternate DHARTI account copy |
-| [JOCKY-](https://github.com/ShubhiDixit09/JOCKY-) | public | README | — | Public JOCKY defensive forensics counterpart |
 | [PramaanBot](https://github.com/ShubhiDixit09/PramaanBot) | public | README | [2026-12-28](https://github.com/ShubhiDixit09/PramaanBot/commit/3378b575) | Privacy-first Indian legal workspace |
 | [Portfolio_Latest](https://github.com/ShubhiDixit09/Portfolio_Latest) | public | File listing | [2026-10-05](https://github.com/ShubhiDixit09/Portfolio_Latest/commit/a1dcae08) | Later React/Vite portfolio |
 | [aims.tinyfish](https://github.com/ShubhiDixit09/aims.tinyfish) | public | File listing | [2026-10-14](https://github.com/ShubhiDixit09/aims.tinyfish/commit/8cbf2c40) | TinyFish-related Next.js workspace and citizen chatbot |
@@ -78,7 +76,6 @@ The connected GitHub account returned 52 owned repositories, including 42 public
 | [mykgl](https://github.com/ShubhiDixit09/mykgl) | public | File listing | [2026-10-24](https://github.com/ShubhiDixit09/mykgl/commit/839b695b) | Kaggle dataset QA toolkit |
 | [kgl.llm](https://github.com/ShubhiDixit09/kgl.llm) | private | File listing | [2026-11-30](https://github.com/ShubhiDixit09/kgl.llm/commit/6fb47240) | Name That LLM experiments and submission history |
 | [cp](https://github.com/ShubhiDixit09/cp) | private | README | — | Competitive programming workspace |
-| [mygame](https://github.com/ShubhiDixit09/mygame) | public | README | [2026-11-02](https://github.com/ShubhiDixit09/mygame/commit/8d200a72) | Orbital Sim strategy game for Neural Nash |
 | [mygameA](https://github.com/ShubhiDixit09/mygameA) | public | README | [2026-11-02](https://github.com/ShubhiDixit09/mygameA/commit/0653724c) | ME VS ME 3D arcade game |
 | [mygsoc](https://github.com/ShubhiDixit09/mygsoc) | private | README | [2026-11-05](https://github.com/ShubhiDixit09/mygsoc/commit/e3df5865) | GSoC 2027 research and contribution record |
 | [rasta-delhi-ncr-copy](https://github.com/ShubhiDixit09/rasta-delhi-ncr-copy) | public | README | [2026-11-11](https://github.com/ShubhiDixit09/rasta-delhi-ncr-copy/commit/a9fa9db2) | Ghar Tak night-time route comparisons |
