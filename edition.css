@@ -248,3 +248,9 @@
   .contribution-body { grid-column: 1 / -1; }
   .contribution-status { grid-column: 2; grid-row: 1; max-width: 105px; }
 }
+
+.github-activity { margin-top: 52px; }
+.github-activity h2 { margin: 0 0 14px; }
+.github-activity-scroll { overflow-x: auto; border: 1px solid var(--rule); background: var(--surface); }
+.github-activity-scroll img { display: block; width: 100%; min-width: 670px; height: auto; }
+.github-activity > a { display: inline-block; margin-top: 12px; }

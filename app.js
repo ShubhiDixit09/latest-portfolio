@@ -352,3 +352,10 @@ renderContributions();
 renderCredentials();
 navigate();
 
+
+const activityImage = document.querySelector("#github-activity-image");
+const latestActivity = new Image();
+latestActivity.addEventListener("load", () => {
+  activityImage.src = latestActivity.src;
+}, {once: true});
+latestActivity.src = "https://raw.githubusercontent.com/ShubhiDixit09/latest-portfolio/main/assets/github-activity.svg";
