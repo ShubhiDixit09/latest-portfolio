@@ -4,7 +4,6 @@ const dialog = document.querySelector("#detail");
 const detailContent = document.querySelector("#detail-content");
 const caseView = document.querySelector("#case");
 const projectList = document.querySelector("#project-list");
-const featureIds = ["taal", "dharti", "muskmelon", "chiraag", "grove-vcr"];
 const views = ["work", "case", "record", "about", "contact"];
 const categories = ["All", ...new Set(projects.map(project => project.category))];
 const credentialTypes = ["All", ...new Set(credentials.map(credential => credential[4]))];
@@ -49,20 +48,6 @@ function projectArt(project, lazy = false) {
   return '<div class="project-art" data-theme="' + theme + '" aria-hidden="true">' +
     '<div class="art-grid"></div><i></i><i></i><i></i>' +
     '<span>' + escapeText(project.stack[0]) + '</span></div>';
-}
-
-function renderFeature(id) {
-  const project = caseById(id);
-  const notes = caseNotes[id];
-  document.querySelector("#bench-stage").innerHTML =
-    '<a class="spotlight" data-open-project="' + id + '" href="#project/' + id + '" data-theme="' + notes.theme + '">' +
-    '<div class="spotlight-copy"><p class="eyebrow">' + escapeText(project.category) + ' / ' + escapeText(project.kind) +
-    '</p><h2>' + escapeText(project.title) + '</h2><p class="spotlight-summary">' + escapeText(project.summary) +
-    '</p><span class="spotlight-action">Case study <span aria-hidden="true">↗</span></span></div>' +
-    '<div class="spotlight-art">' + projectArt(project) + '</div></a>';
-  for (const tab of document.querySelectorAll("[data-feature]")) {
-    tab.setAttribute("aria-pressed", String(tab.dataset.feature === id));
-  }
 }
 
 function projectMatches() {
@@ -278,9 +263,6 @@ function updatePressed(container, selected, selector) {
   for (const button of container.querySelectorAll(selector)) button.setAttribute("aria-pressed", String(button === selected));
 }
 
-document.querySelector("#featured-controls").innerHTML = featureIds.map(id =>
-  '<button type="button" data-feature="' + id + '">' + escapeText(caseById(id).name) + '</button>'
-).join("");
 document.querySelector("#milestones").innerHTML = milestones.map(([value, title, context, group]) =>
   '<article class="milestone"><span class="eyebrow">' + escapeText(group) + '</span><b>' + escapeText(value) +
   '</b><h3>' + escapeText(title) + '</h3><p>' + escapeText(context) + '</p></article>'
@@ -309,10 +291,6 @@ document.querySelector("#layouts").addEventListener("click", event => {
   activeLayout = button.dataset.layout;
   updatePressed(event.currentTarget, button, "[data-layout]");
   renderProjects();
-});
-document.querySelector("#featured-controls").addEventListener("click", event => {
-  const button = event.target.closest("[data-feature]");
-  if (button && button.getAttribute("aria-pressed") !== "true") renderFeature(button.dataset.feature);
 });
 
 main.addEventListener("click", event => {
@@ -359,7 +337,6 @@ dialog.addEventListener("close", () => {
 
 window.addEventListener("hashchange", navigate);
 
-renderFeature(featureIds[0]);
 document.querySelector("#competition-list").innerHTML = kaggleCompetitions.map(entry => catalogCard(entry, true)).join("");
 renderProjects();
 renderContributions();

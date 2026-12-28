@@ -20,13 +20,6 @@
 .intro-summary { padding: 0 0 5px; justify-self: end; }
 .intro-copy { max-width: 39ch; font-size: clamp(.98rem, 1.4vw, 1.2rem); }
 .intro-actions { margin-top: 8px; gap: 16px; }
-.workbench { padding: 0; box-shadow: none; background: transparent; color: var(--ink); }
-.feature-tabs { display: flex; flex-wrap: wrap; gap: 0; border-top: 1px solid var(--rule); }
-.feature-tabs button { flex: 1 1 110px; color: var(--soft); background: transparent; border: 0; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); min-height: 37px; font: 700 .7rem var(--mono); }
-.feature-tabs button:last-child { border-right: 0; }
-.feature-tabs button:not([aria-pressed="true"]):hover { background: var(--mint); }
-.feature-tabs button[aria-pressed="true"] { color: var(--paper); background: var(--deep); position: relative; }
-.feature-tabs button[aria-pressed="true"]::before { content: ""; display: inline-block; height: .45em; width: .45em; margin-right: .6em; border-radius: 50%; vertical-align: .12em; background: var(--accent); }
 [data-theme] { --tone: #c9e1cb; --pigment: #1c5245; }
 [data-theme="city"] { --tone: #e4edab; --pigment: #425322; }
 [data-theme="time"] { --tone: #e9dcee; --pigment: #5e3e70; }
@@ -34,16 +27,6 @@
 [data-theme="vision"] { --tone: #deddfa; --pigment: #46478e; }
 [data-theme="network"] { --tone: #f7dfc7; --pigment: #8a4a27; }
 [data-theme="source"] { --tone: #dfead6; --pigment: #3e5e36; }
-.spotlight { text-decoration: none; display: grid; grid-template-columns: minmax(235px, .85fr) minmax(0, 1.35fr); min-height: 300px; color: var(--surface); background: var(--deep); }
-.spotlight-copy { display: grid; align-content: center; gap: 12px; padding: clamp(20px, 4vw, 50px); }
-.spotlight-copy .eyebrow { color: var(--tone); }
-.spotlight-copy h2 { max-width: 16ch; font: 400 clamp(1.8rem, 4vw, 4rem)/.97 var(--display); letter-spacing: -.06em; }
-.spotlight-summary { color: #d0ddd4; margin: 0; max-width: 40ch; line-height: 1.5; font-size: .93rem; }
-.spotlight-action { margin-top: 6px; color: var(--accent); width: max-content; border-bottom: 1px solid var(--accent); font-size: .89rem; font-weight: 700; padding-bottom: 3px; }
-.spotlight:hover .spotlight-action { color: white; border-color: white; }
-.spotlight-art { display: grid; place-items: center; min-width: 0; overflow: hidden; background: var(--tone); padding: clamp(13px, 2.3vw, 25px); }
-.spotlight-art img { display: block; width: 100%; max-height: 320px; aspect-ratio: 1.94; object-fit: cover; object-position: top; box-shadow: 0 10px 30px #17272326; }
-.spotlight-art .project-art { min-height: 100%; width: 100%; }
 .academic-strip { text-decoration: none; display: grid; grid-template-columns: 1fr 1fr auto; align-items: center; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--rule); color: var(--soft); font-size: .78rem; }
 .academic-strip b { margin-right: 3px; color: var(--ink); font: 400 1.3rem var(--display); }
 .academic-link { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
@@ -136,8 +119,6 @@
 .credential-arrow { position: absolute; top: 9px; right: 9px; }
 @media (max-width: 790px) {
   .intro h1 { font-size: clamp(3.1rem, 8.5vw, 6rem); }
-  .spotlight { grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); min-height: 240px; }
-  .spotlight-copy { padding: 17px; }
   .project-list[data-layout="grid"] { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .case-body { grid-template-columns: minmax(0,1fr) minmax(195px,.7fr); }
 }
@@ -146,14 +127,6 @@
   .intro { grid-template-columns: 1fr; gap: 9px; padding-bottom: 15px; }
   .intro-summary { justify-self: start; }
   .intro h1 { font-size: clamp(3.3rem, 11.5vw, 4.55rem); margin: 6px 0 0; }
-  .feature-tabs { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); }
-  .feature-tabs button { min-height: 34px; font-size: .57rem; padding: 4px 2px; overflow-wrap: anywhere; }
-  .feature-tabs button[aria-pressed="true"]::before { display: none; }
-  .spotlight { grid-template-columns: 1fr; }
-  .spotlight-copy { gap: 8px; }
-  .spotlight-copy h2 { max-width: 22ch; }
-  .spotlight-art { padding: 8px; }
-  .spotlight-art img { max-height: 205px; }
   .academic-strip { font-size: .69rem; gap: 5px; }
   .academic-strip b { display: block; font-size: 1.15rem; }
   .project-list[data-layout="grid"] { gap: 7px; }
