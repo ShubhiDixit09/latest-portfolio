@@ -94,7 +94,7 @@ h1 span { color: var(--orange); margin-left: .02em; }
 .milestone { padding: 12px 10px 17px; border-bottom: 1px solid var(--rule); }
 .milestone h3 { font-size: .95rem; }
 .milestone p { margin: 4px 0 0; font-size: .86rem; color: var(--soft); }
-.milestone b { display: block; font: 400 clamp(2rem,5vw,4.4rem)/1 var(--display); letter-spacing: -.06em; color: var(--orange); margin: 5px 0; }
+.milestone b { display: block; font: 400 clamp(2rem,5vw,4.4rem)/1 Arial, var(--sans); font-variant-numeric: lining-nums; letter-spacing: -.04em; color: var(--orange); margin: 5px 0; }
 .certificate-head p { margin: 0; color: var(--soft); font-size: .88rem; }
 .credentials { display: grid; grid-template-columns: repeat(3,1fr); border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
 .credential { border: 0; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); background: transparent; padding: 13px 16px; text-align: left; min-height: 104px; }
