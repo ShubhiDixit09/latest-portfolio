@@ -182,3 +182,6 @@
 .bar-track > * { position: absolute; inset: 0 auto 0 0; background: var(--pigment); }
 .bar-track > span { opacity: .44; }
 .case-data .metric-caption { font-size: .72rem; }
+
+.competition-index { border-top: 1px solid var(--rule); }
+#kaggle .catalog-art { aspect-ratio: 3; }

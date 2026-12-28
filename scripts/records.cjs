@@ -10,9 +10,9 @@ const local = file => path.join(root, file);
 const load = file => fs.readFileSync(local(file), "utf8");
 const fileIsPresent = file => assert(fs.statSync(local(file)).size > 0, file);
 
-const {projects, milestones, credentials, caseNotes} = vm.runInNewContext(
+const {projects, kaggleCompetitions, milestones, credentials, caseNotes} = vm.runInNewContext(
   ["data.js", "case-notes.js"].map(load).join("\n") +
-    "\n({projects, milestones, credentials, caseNotes})"
+    "\n({projects, kaggleCompetitions, milestones, credentials, caseNotes})"
 );
 
 const types = {
@@ -20,8 +20,10 @@ const types = {
   milestone: ["result", "title", "description", "category"]
 };
 const entries = (keys, values) => Object.fromEntries(keys.map((key, index) => [key, values[index]]));
+const withWalkthrough = entry => ({...entry, walkthrough: caseNotes[entry.id] ?? null});
 const records = {
-  projects: projects.map(project => ({...project, walkthrough: caseNotes[project.id] ?? null})),
+  projects: projects.map(withWalkthrough),
+  kaggleCompetitions: kaggleCompetitions.map(withWalkthrough),
   milestones: milestones.map(row => entries(types.milestone, row)),
   credentials: credentials.map(row => entries(types.credential, row))
 };
@@ -30,10 +32,11 @@ const snapshot = "records/portfolio.json";
 if (process.argv.includes("--write")) fs.writeFileSync(local(snapshot), contents, "utf8");
 assert.deepEqual(JSON.parse(load(snapshot)), JSON.parse(contents), "Refresh records/portfolio.json with --write.");
 
-const ids = new Set(projects.map(project => project.id));
-assert.equal(ids.size, projects.length, "Project IDs must be unique.");
+const allEntries = [...projects, ...kaggleCompetitions];
+const ids = new Set(allEntries.map(entry => entry.id));
+assert.equal(ids.size, allEntries.length, "Catalog IDs must be unique.");
 for (const id of Object.keys(caseNotes)) assert(ids.has(id), "Walkthrough has no project: " + id);
-for (const project of projects) {
+for (const project of allEntries) {
   assert(project.links.length, project.id + " requires a source or demo link.");
   if (project.image) fileIsPresent("assets/" + project.image + ".webp");
   for (const [, url] of project.links) assert.equal(new URL(url).protocol, "https:");
@@ -49,5 +52,6 @@ for (const item of JSON.parse(load("records/certificate-sources.json")).original
 for (const file of ["index.html", "styles.css", "edition.css", "app.js", "assets/shubhi-dixit-resume.pdf"]) {
   fileIsPresent(file);
 }
-console.log("Verified " + projects.length + " projects, " + credentials.length +
+console.log("Verified " + projects.length + " projects, " + kaggleCompetitions.length +
+  " Kaggle competitions, " + credentials.length +
   " credential entries, and their local records and previews.");

@@ -722,28 +722,6 @@
       "walkthrough": null
     },
     {
-      "id": "ntl",
-      "name": "Name That LLM",
-      "category": "Research",
-      "kind": "Kaggle competition",
-      "title": "Identify a model from its response.",
-      "summary": "Versioned model attribution experiments, baselines, and validation decisions.",
-      "build": "The research workflow compares prompt-sensitive diagnostics, held-out evaluation, correction rules, and provenance of public baselines.",
-      "evidence": "See the competition for task and submission rules. Research and competition results use different evaluation sets.",
-      "stack": [
-        "Python",
-        "Kaggle",
-        "Model evaluation"
-      ],
-      "links": [
-        [
-          "View competition",
-          "https://www.kaggle.com/competitions/name-that-llm"
-        ]
-      ],
-      "walkthrough": null
-    },
-    {
       "id": "ntl-study",
       "name": "LLM Attribution Study",
       "category": "Research",
@@ -788,58 +766,10 @@
       }
     },
     {
-      "id": "casmi",
-      "name": "CASMI ’26",
-      "category": "Research",
-      "kind": "Kaggle competition",
-      "title": "Rank molecules from mass spectra.",
-      "summary": "A workspace that ranks molecules from mass spectra, with pinned experiments and a submission ledger.",
-      "build": "Uses candidate ranking and MRR@25, with reproducibility notes for baseline and ensemble experiments.",
-      "evidence": "The master tracker distinguishes offline tests, team scores, and public reproductions.",
-      "stack": [
-        "Python",
-        "RDKit",
-        "Ranking"
-      ],
-      "links": [
-        [
-          "See the repo",
-          "https://github.com/ShubhiDixit09/casmi"
-        ],
-        [
-          "View experiment ledger",
-          "https://github.com/ShubhiDixit09/casmi/blob/main/casmi26/MASTER_TRACKER.md"
-        ]
-      ],
-      "walkthrough": {
-        "theme": "vision",
-        "ask": "Which molecular candidates best explain the mass spectrum?",
-        "fact": [
-          "MRR@25",
-          "Competition metric"
-        ],
-        "figure": "Ranking workflow",
-        "steps": [
-          [
-            "Read spectra",
-            "Start with precursor and fragmentation evidence."
-          ],
-          [
-            "Rank candidates",
-            "Compare candidate connectivities with reproducible ranking experiments."
-          ],
-          [
-            "Log results",
-            "Separate offline checks, team leaderboard scores and upstream reproductions."
-          ]
-        ]
-      }
-    },
-    {
       "id": "gemma-agent",
       "name": "Gemma Developer Agent",
       "category": "Research",
-      "kind": "Kaggle competition",
+      "kind": "Agent development",
       "title": "Measure a coding agent’s budget trade-offs.",
       "summary": "Experiments across model sizes, tool budgets, runtime, and verification.",
       "build": "The project preserves agent manifests, experiment records, and tests for comparing model and tool settings.",
@@ -853,28 +783,6 @@
         [
           "See the repo",
           "https://github.com/ShubhiDixit09/kgl.gma"
-        ]
-      ],
-      "walkthrough": null
-    },
-    {
-      "id": "santaelf",
-      "name": "Santa Elf",
-      "category": "Research",
-      "kind": "Kaggle competition",
-      "title": "Optimize and replay puzzle solutions.",
-      "summary": "Solver experiments with independent Python and C++ verifiers.",
-      "build": "Candidates are replayed across the complete puzzle set, with ablations and source provenance recorded in the repo.",
-      "evidence": "The repo identifies 127648 as a verified candidate and documents its source-data improvement separately.",
-      "stack": [
-        "C++",
-        "Python",
-        "Optimization"
-      ],
-      "links": [
-        [
-          "See the repo",
-          "https://github.com/ShubhiDixit09/santaelf"
         ]
       ],
       "walkthrough": null
@@ -998,6 +906,100 @@
         ]
       ],
       "walkthrough": null
+    }
+  ],
+  "kaggleCompetitions": [
+    {
+      "id": "ntl",
+      "name": "Name That LLM",
+      "category": "Model attribution",
+      "kind": "Kaggle competition",
+      "title": "Identify a model from its response.",
+      "summary": "Versioned model attribution experiments, baselines, and validation decisions.",
+      "build": "The research workflow compares prompt-sensitive diagnostics, held-out evaluation, correction rules, and provenance of public baselines.",
+      "evidence": "See the competition for task and submission rules. Research and competition results use different evaluation sets.",
+      "stack": [
+        "Python",
+        "Kaggle",
+        "Model evaluation"
+      ],
+      "links": [
+        [
+          "View competition",
+          "https://www.kaggle.com/competitions/name-that-llm"
+        ]
+      ],
+      "walkthrough": null
+    },
+    {
+      "id": "santaelf",
+      "name": "Santa Elf",
+      "category": "Optimization",
+      "kind": "Kaggle competition",
+      "title": "Optimize and replay puzzle solutions.",
+      "summary": "Solver experiments with independent Python and C++ verifiers.",
+      "build": "Candidates are replayed across the complete puzzle set, with ablations and source provenance recorded in the repo.",
+      "evidence": "The repo identifies 127648 as a verified candidate and documents its source-data improvement separately.",
+      "stack": [
+        "C++",
+        "Python",
+        "Optimization"
+      ],
+      "links": [
+        [
+          "See the repo",
+          "https://github.com/ShubhiDixit09/santaelf"
+        ]
+      ],
+      "walkthrough": null
+    },
+    {
+      "id": "casmi",
+      "name": "CASMI ’26",
+      "category": "Molecule identification",
+      "kind": "Kaggle competition",
+      "title": "Rank molecules from mass spectra.",
+      "summary": "A workspace that ranks molecules from mass spectra, with pinned experiments and a submission ledger.",
+      "build": "Uses candidate ranking and MRR@25, with reproducibility notes for baseline and ensemble experiments.",
+      "evidence": "The master tracker distinguishes offline tests, team scores, and public reproductions.",
+      "stack": [
+        "Python",
+        "RDKit",
+        "Ranking"
+      ],
+      "links": [
+        [
+          "See the repo",
+          "https://github.com/ShubhiDixit09/casmi"
+        ],
+        [
+          "View experiment ledger",
+          "https://github.com/ShubhiDixit09/casmi/blob/main/casmi26/MASTER_TRACKER.md"
+        ]
+      ],
+      "walkthrough": {
+        "theme": "vision",
+        "ask": "Which molecular candidates best explain the mass spectrum?",
+        "fact": [
+          "MRR@25",
+          "Competition metric"
+        ],
+        "figure": "Ranking workflow",
+        "steps": [
+          [
+            "Read spectra",
+            "Start with precursor and fragmentation evidence."
+          ],
+          [
+            "Rank candidates",
+            "Compare candidate connectivities with reproducible ranking experiments."
+          ],
+          [
+            "Log results",
+            "Separate offline checks, team leaderboard scores and upstream reproductions."
+          ]
+        ]
+      }
     }
   ],
   "milestones": [

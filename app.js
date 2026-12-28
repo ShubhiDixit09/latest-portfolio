@@ -22,8 +22,16 @@ function escapeText(value) {
   })[character]);
 }
 
+function isCompetition(entry) {
+  return entry.kind === "Kaggle competition";
+}
+
+function casePath(entry) {
+  return (isCompetition(entry) ? "#competition/" : "#project/") + entry.id;
+}
+
 function themeFor(project) {
-  return caseNotes[project.id]?.theme ?? ({
+  return caseNotes[project.id]?.theme ?? (isCompetition(project) ? "vision" : undefined) ?? ({
     "AI & ML": "time", "Civic tech": "map", "Systems": "system",
     "Research": "vision", "Creative": "network", "Open source": "source"
   })[project.category];
@@ -70,14 +78,17 @@ function renderProjects() {
   const results = projectMatches();
   document.querySelector("#result-count").textContent = results.length + (results.length === 1 ? " project" : " projects");
   projectList.dataset.layout = activeLayout;
-  projectList.innerHTML = results.map(project => {
-    const art = activeLayout === "grid" ? '<div class="catalog-art">' + projectArt(project, true) + '</div>' : "";
-    return '<a class="project-entry" data-open-project="' + project.id + '" href="#project/' + project.id +
-      '" data-theme="' + themeFor(project) + '">' + art +
-      '<div class="entry-copy"><span class="entry-category">' + escapeText(project.category) +
-      '</span><h3>' + escapeText(project.name) + '</h3><p>' + escapeText(project.summary) +
-      '</p><span class="entry-open" aria-hidden="true">↗</span></div></a>';
-  }).join("") || '<p class="empty">No matches. Clear the search or switch to All.</p>';
+  projectList.innerHTML = results.map(project => catalogCard(project, activeLayout === "grid")).join("") ||
+    '<p class="empty">No matches. Clear the search or switch to All.</p>';
+}
+
+function catalogCard(entry, showArt) {
+  const art = showArt ? '<div class="catalog-art">' + projectArt(entry, true) + '</div>' : "";
+  return '<a class="project-entry" data-open-project="' + entry.id + '" href="' + casePath(entry) +
+    '" data-theme="' + themeFor(entry) + '">' + art +
+    '<div class="entry-copy"><span class="entry-category">' + escapeText(entry.category) +
+    '</span><h3>' + escapeText(entry.name) + '</h3><p>' + escapeText(entry.summary) +
+    '</p><span class="entry-open" aria-hidden="true">↗</span></div></a>';
 }
 
 function showView(view) {
@@ -92,6 +103,7 @@ function showView(view) {
 }
 
 function caseSequence(project) {
+  if (isCompetition(project)) return kaggleCompetitions;
   const related = projects.filter(item => item.category === project.category);
   return related.length > 1 ? related : projects;
 }
@@ -133,13 +145,17 @@ function renderCase(project) {
   const index = sequence.indexOf(project);
   const prev = sequence[(index - 1 + sequence.length) % sequence.length];
   const next = sequence[(index + 1) % sequence.length];
-  const returnPath = returnPosition?.path || "#index";
+  const competition = isCompetition(project);
+  const returnPath = returnPosition?.path || (competition ? "#kaggle" : "#index");
+  const backLabel = competition ? "Back to Kaggle competitions" :
+    (returnPath === "#work" ? "Back to work" : "Back to projects");
+  const navLabel = competition ? "competition" : "project";
   const image = project.image
     ? '<figure class="case-image">' + imageMarkup(project.image, project.name + " interface") +
       '<figcaption>' + escapeText(project.name) + ' interface</figcaption></figure>'
     : "";
   const back = '<a class="case-back" href="' + escapeText(returnPath) + '" data-return>← ' +
-    (returnPath === "#work" ? "Back to work" : "Back to projects") + '</a>';
+    backLabel + '</a>';
 
   caseView.innerHTML = '<article class="case-article" data-theme="' + theme + '">' +
     '<div class="case-bar">' + back + '<span class="eyebrow">' + escapeText(project.category) + ' / ' + escapeText(project.kind) + '</span></div>' +
@@ -153,9 +169,9 @@ function renderCase(project) {
     '<section><h2>Evidence &amp; scope</h2><p>' + escapeText(project.evidence) +
     '</p></section><section><h2>Technologies</h2><ul class="stack">' +
     project.stack.map(item => '<li>' + escapeText(item) + '</li>').join("") + '</ul></section></div></div>' +
-    '<nav class="case-pagination" aria-label="More projects in ' + escapeText(project.category) + '">' +
-    '<a href="#project/' + prev.id + '" data-open-project="' + prev.id + '"><small>← Previous project</small><strong>' + escapeText(prev.name) + '</strong></a>' +
-    '<a href="#project/' + next.id + '" data-open-project="' + next.id + '"><small>Next project →</small><strong>' + escapeText(next.name) + '</strong></a>' +
+    '<nav class="case-pagination" aria-label="More ' + navLabel + 's">' +
+    '<a href="' + casePath(prev) + '" data-open-project="' + prev.id + '"><small>← Previous ' + navLabel + '</small><strong>' + escapeText(prev.name) + '</strong></a>' +
+    '<a href="' + casePath(next) + '" data-open-project="' + next.id + '"><small>Next ' + navLabel + ' →</small><strong>' + escapeText(next.name) + '</strong></a>' +
     '</nav></article>';
 }
 
@@ -187,9 +203,12 @@ function openCredential(index) {
 function navigate() {
   const path = window.location.hash.slice(1);
   if (path === "main") return;
-  const project = path.startsWith("project/") ? caseById(path.slice(8)) : undefined;
+  const route = path.match(/^(project|competition)\/([^/]+)$/);
+  let project = route ? caseById(route[2]) : undefined;
+  if (project && route[1] === "competition" && !isCompetition(project)) project = undefined;
 
   if (project) {
+    if (window.location.hash !== casePath(project)) history.replaceState(history.state, "", casePath(project));
     const changed = activeCase !== project.id || activeView !== "case";
     showView("case");
     renderCase(project);
@@ -211,8 +230,8 @@ function navigate() {
     window.scrollTo({top: returnPosition.top, behavior: "instant"});
     returnPosition.control?.focus({preventScroll: true});
     returnPosition = undefined;
-  } else if (path === "index") {
-    document.querySelector("#index").scrollIntoView();
+  } else if (path === "index" || path === "kaggle") {
+    document.getElementById(path).scrollIntoView();
   } else if (changed) {
     window.scrollTo({top: 0, behavior: "instant"});
   }
@@ -309,6 +328,7 @@ dialog.addEventListener("close", () => {
 window.addEventListener("hashchange", navigate);
 
 renderFeature(featureIds[0]);
+document.querySelector("#competition-list").innerHTML = kaggleCompetitions.map(entry => catalogCard(entry, true)).join("");
 renderProjects();
 renderCredentials();
 navigate();
