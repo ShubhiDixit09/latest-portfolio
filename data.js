@@ -125,7 +125,7 @@ const milestones = [
   ["1st","Guessapalooza","IEEE DTU INVICTUS · ₹3,000 prize.","Competition"],
   ["2nd","State mental maths","State-level mental mathematics competition · ₹10,500 prize.","Mathematics"],
   ["4th","VibeWright","MuskMelon · NSUT Oblivion ’26.","Hackathon"],
-  ["200+","DSA problems solved","Count recorded on the supplied résumé.","Problem-solving"]
+  ["200+","DSA problems solved","Count recorded on the supplied resume.","Problem-solving"]
 ];
 const credentials = [
   [

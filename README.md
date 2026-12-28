@@ -25,10 +25,10 @@ Then open [the loopback preview](http://127.0.0.1:8765/).
 | [records/certificates](records/certificates) | All 16 original files from the updated Drive folder |
 | [records/certificate-sources.json](records/certificate-sources.json) | Original filenames, Drive source links, gallery previews, and checksums |
 | [records/project-images](records/project-images) | Original project screenshots used in the current site |
-| [assets](assets) | Website-ready previews, certificate thumbnails, and the résumé PDF |
+| [assets](assets) | Website-ready previews, certificate thumbnails, and the resume PDF |
 | [docs/design-research.md](docs/design-research.md) | Reference research for the original portfolio build |
 
-Fifteen gallery entries represent 16 source files because the McKinsey Forward badge and certificate share one entry. This repository is private and contains the original credentials, résumé, and project history. A public deployment should use a separately reviewed set of web assets.
+Fifteen gallery entries represent 16 source files because the McKinsey Forward badge and certificate share one entry. This repository is private and contains the original credentials, resume, and project history. A public deployment should use a separately reviewed set of web assets.
 
 ## Update and verify
 

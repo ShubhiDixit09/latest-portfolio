@@ -5,7 +5,7 @@ const openSourceContributions = [
     "repository": "BhaveshBhardwaj/Job-recommender-system",
     "group": "Open pull requests",
     "status": "Open PR",
-    "summary": "Proposed improvements to skill extraction, multi-source ranking, résumé matching, the results UI, and tests.",
+    "summary": "Proposed improvements to skill extraction, multi-source ranking, resume matching, the results UI, and tests.",
     "links": [
       [
         "View PR #1",
