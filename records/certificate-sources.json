@@ -1,0 +1,133 @@
+{
+  "driveFolder": "https://drive.google.com/drive/folders/1MMyuaeB_ZWM7Mh-UPqUqEcTLnRihyLjE",
+  "originalFiles": [
+    {
+      "originalName": "INFRASHIFT.pdf",
+      "sourceUrl": "https://drive.google.com/file/d/1Ugy1zVRED0IJ9dpRX0V2L03weY_hcTS6/view",
+      "sourceMimeType": "application/pdf",
+      "preview": "assets/drive-infrashift.webp",
+      "file": "records/certificates/INFRASHIFT.pdf",
+      "sha256": "079d14b91d30fa0d3a3b915c3e5c0db061f2284da3cfb4fa1aaf3a515e599945"
+    },
+    {
+      "originalName": "VihaanX.pdf",
+      "sourceUrl": "https://drive.google.com/file/d/1MDtMuzJRqdDrxfqZK5rZvpQVLVlXqqcm/view",
+      "sourceMimeType": "application/pdf",
+      "preview": "assets/drive-vihaan.webp",
+      "file": "records/certificates/VihaanX.pdf",
+      "sha256": "aab4efaca47cf7fe94baa8bf559961dc8bab87479065d0579b4e228aa46b1fac"
+    },
+    {
+      "originalName": "mckinsey-org-forward-program.png",
+      "sourceUrl": "https://drive.google.com/file/d/1H3yrZDBuSfyHi9BhKUntvWCJFa4nzyB_/view",
+      "sourceMimeType": "image/png",
+      "preview": "assets/drive-forward-badge.webp",
+      "file": "records/certificates/mckinsey-org-forward-program.png",
+      "sha256": "326a4a79a5bbb7ddf89c51a188626f725b8a03fae7e01988250236abc6f9f7a1"
+    },
+    {
+      "originalName": "Forward20261216-20-u20402.pdf",
+      "sourceUrl": "https://drive.google.com/file/d/1LPidnY2cXWTOGx1wupm8aFcA8x-uIPpo/view",
+      "sourceMimeType": "application/pdf",
+      "preview": "assets/drive-forward.webp",
+      "file": "records/certificates/Forward20261216-20-u20402.pdf",
+      "sha256": "3b81c27c500e73b172cb38e152aecbe0f3bd3777cdc7b90d55047a59df7ed533"
+    },
+    {
+      "originalName": "Adobe.pdf",
+      "sourceUrl": "https://drive.google.com/file/d/16CN9Do2HXKqVgVVlFOBVeoxzBNHKH-vb/view",
+      "sourceMimeType": "application/pdf",
+      "preview": "assets/adobe.webp",
+      "file": "records/certificates/Adobe.pdf",
+      "sha256": "e7c9f427c06008ae239a4dbcb1ea952535930c2df8ca0407cfce3c68205a24da"
+    },
+    {
+      "originalName": "Viberight.pdf",
+      "sourceUrl": "https://drive.google.com/file/d/1l3Q5MVlDtuqpl-YFlkQZbRLiDtqLGdjL/view",
+      "sourceMimeType": "application/pdf",
+      "preview": "assets/viberight.webp",
+      "file": "records/certificates/Viberight.pdf",
+      "sha256": "022c5c4b87d660f1d4d81f99ddc41bada27f12e5a3644e9fe696e1bd31b0dd12"
+    },
+    {
+      "originalName": "CoBuild.pdf",
+      "sourceUrl": "https://drive.google.com/file/d/1GaOFCXa8ox_btYNFujTIeFP1Pwqusz6m/view",
+      "sourceMimeType": "application/pdf",
+      "preview": "assets/cobuild.webp",
+      "file": "records/certificates/CoBuild.pdf",
+      "sha256": "429bd634084a046c9d96102cc9349dfb116663e186610c78454698f0f5487311"
+    },
+    {
+      "originalName": "_Shubhi Dixit__Certificate.pdf",
+      "sourceUrl": "https://drive.google.com/file/d/1qRgg4lHGuckFIFSrWSwL4bdaJdF8AIfo/view",
+      "sourceMimeType": "application/pdf",
+      "preview": "assets/invictus_dtu.webp",
+      "file": "records/certificates/_Shubhi Dixit__Certificate.pdf",
+      "sha256": "5b957112f4a897686a77278e3bec7e03b845bf5f391830a24aa3451834f29bdf"
+    },
+    {
+      "originalName": "generated-certificate-wwm26-noi-g-t042-m05_page-0001.jpg",
+      "sourceUrl": "https://drive.google.com/file/d/1078zxQ9H9iMiNcX2nSzrZtWOwIMZpXQc/view",
+      "sourceMimeType": "image/jpeg",
+      "preview": "assets/logitech_excellence.webp",
+      "file": "records/certificates/generated-certificate-wwm26-noi-g-t042-m05_page-0001.jpg",
+      "sha256": "b5f72aef8e24fa769ba942515b862de9c5f866914501b779a2b10a6d7ae7784c"
+    },
+    {
+      "originalName": "WWM26-NOI-G-T042-M05_Shubhi-Dixit.jpg",
+      "sourceUrl": "https://drive.google.com/file/d/1bGPgN5X8K93Kr4Fc-rAWnYv4LderkmJI/view",
+      "sourceMimeType": "image/jpeg",
+      "preview": "assets/logitech_zonal.webp",
+      "file": "records/certificates/WWM26-NOI-G-T042-M05_Shubhi-Dixit.jpg",
+      "sha256": "0bba4327d0ece48ab4b621e168359abb0585a626fc21750176e092b7fdd2773b"
+    },
+    {
+      "originalName": "INVICTUS-DTU.jpeg",
+      "sourceUrl": "https://drive.google.com/file/d/1_NH_GkupGj4SgaIgToJKnMqmMnB5XcAn/view",
+      "sourceMimeType": "image/jpeg",
+      "preview": "assets/invictus_winner.webp",
+      "file": "records/certificates/INVICTUS-DTU.jpeg",
+      "sha256": "c9bf08440c04070c076cbc309ce8ea34b6e16a71f9c3ddda03570cab65a3cc5d"
+    },
+    {
+      "originalName": "Master WEBD-MERN_ShubhiDixit.jpeg",
+      "sourceUrl": "https://drive.google.com/file/d/1E7C2OZ-ZQFdCVsuw8spIQIa7wZMSmHia/view",
+      "sourceMimeType": "image/jpeg",
+      "preview": "assets/cb_mern.webp",
+      "file": "records/certificates/Master WEBD-MERN_ShubhiDixit.jpeg",
+      "sha256": "5d47f4649c1c012075c9b52722cde2cacd6c836925095c77925cb8378f485123"
+    },
+    {
+      "originalName": "Master DSA-C++_ShubhiDixit.jpeg",
+      "sourceUrl": "https://drive.google.com/file/d/1UxUr06Qys9dQX3uqMYwKTvaY-qcXCHyj/view",
+      "sourceMimeType": "image/jpeg",
+      "preview": "assets/cb_dsa.webp",
+      "file": "records/certificates/Master DSA-C++_ShubhiDixit.jpeg",
+      "sha256": "540b4ff702ab9f911ba2f81dba1fc3e680cda60bf806228d4a4524afbb587d92"
+    },
+    {
+      "originalName": "python_certification.jpg",
+      "sourceUrl": "https://drive.google.com/file/d/1P0B3SL5N-7bWBVdGGQu9sIP2Qf4T_tFh/view",
+      "sourceMimeType": "image/jpeg",
+      "preview": "assets/hackerrank_python.webp",
+      "file": "records/certificates/python_certification.jpg",
+      "sha256": "3ae5720309c7db31441bff13b639949c327ac1ae9fe0e3572a88692da8e64dad"
+    },
+    {
+      "originalName": "Shubhi Dixit - Intermediate Machine Learning.png",
+      "sourceUrl": "https://drive.google.com/file/d/1nxTmBik_VR2WrOTjid9bMWagHBRs6z1z/view",
+      "sourceMimeType": "image/png",
+      "preview": "assets/kaggle_intermediate_ml.webp",
+      "file": "records/certificates/Shubhi Dixit - Intermediate Machine Learning.png",
+      "sha256": "561d0f8f5223118d6d2369b1e132455128fc7e42e32aa7486fe80a3dc1b1629f"
+    },
+    {
+      "originalName": "Shubhi Dixit - Intro to Machine Learning.png",
+      "sourceUrl": "https://drive.google.com/file/d/1ZJOyQ2KWY2GxorSi_3S7PhijgP_8RITR/view",
+      "sourceMimeType": "image/png",
+      "preview": "assets/kaggle_intro_ml.webp",
+      "file": "records/certificates/Shubhi Dixit - Intro to Machine Learning.png",
+      "sha256": "776553810db2dd2cf1b8c5aff0479f27e06747991580b4b5ffa04c702ba9c74b"
+    }
+  ]
+}
