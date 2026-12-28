@@ -55,6 +55,103 @@
       }
     },
     {
+      "id": "dharti",
+      "name": "DHARTI",
+      "category": "Civic tech",
+      "kind": "SIH prototype",
+      "title": "Land acquisition with an evidence trail.",
+      "summary": "A workflow prototype for tracking corridor readiness and the evidence behind each decision.",
+      "stack": [
+        "C++",
+        "FastAPI",
+        "PostGIS"
+      ],
+      "links": [
+        [
+          "See the repo",
+          "https://github.com/BhaveshBhardwaj/DHARTI"
+        ],
+        [
+          "View merged work",
+          "https://github.com/BhaveshBhardwaj/DHARTI/pull/34"
+        ]
+      ],
+      "build": "I built much of the internal SIH prototype and pitch, then worked on the demo, UI, features, and fixes. Later engineering added a FastAPI/PostGIS backend and improvements to evidence handling and frontend integration.",
+      "evidence": "Team ShriHariVansh qualified at DTU’s internal stage for PS26016. Upstream PR #34 merged in December 2026.",
+      "walkthrough": {
+        "theme": "system",
+        "ask": "How can reviewers trace the evidence behind readiness decisions along a corridor?",
+        "fact": [
+          "Merged",
+          "Upstream PR #34"
+        ],
+        "figure": "Evidence workflow",
+        "steps": [
+          [
+            "Record evidence",
+            "Organize acquisition records and submitted evidence by corridor segment."
+          ],
+          [
+            "Review gates",
+            "Check readiness requirements and surface where evidence is missing."
+          ],
+          [
+            "Publish a trace",
+            "The prototype records review decisions. December work integrated FastAPI, PostGIS, and frontend changes."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "ghartak",
+      "name": "Ghar Tak",
+      "category": "Civic tech",
+      "kind": "Team project",
+      "image": "ghartak-dashboard-light",
+      "title": "Compare the late-night trip home.",
+      "summary": "A collaborative Delhi NCR route explorer with time-sensitive route comparisons.",
+      "stack": [
+        "TypeScript",
+        "MapLibre",
+        "Geospatial UI"
+      ],
+      "links": [
+        [
+          "See the repo",
+          "https://github.com/ShubhiDixit09/rasta-delhi-ncr-copy"
+        ],
+        [
+          "View merged work",
+          "https://github.com/ShubhiDixit09/rasta-delhi-ncr-copy/commit/a9fa9db2"
+        ]
+      ],
+      "build": "My documented contributions focused on map visibility, light and dark themes, mobile viewport behavior, and map interactions. The project compares routes using mapped features, time, and mode.",
+      "evidence": "The public repository contains the project documentation and team demo. Crowd activity is represented through proxies.",
+      "walkthrough": {
+        "theme": "map",
+        "ask": "How can mobile map interactions support a clearer late-night route comparison?",
+        "fact": [
+          "Team project",
+          "Map and mobile interface contributions"
+        ],
+        "figure": "Route comparison",
+        "steps": [
+          [
+            "Choose a trip",
+            "Compare alternatives by time, mode and available route features."
+          ],
+          [
+            "Keep the map usable",
+            "Viewport and theme behavior help keep route visibility consistent on mobile."
+          ],
+          [
+            "Review context",
+            "Mapped features and activity proxies contextualize the route comparison."
+          ]
+        ]
+      }
+    },
+    {
       "id": "muskmelon",
       "name": "MuskMelon",
       "category": "AI & ML",
@@ -104,6 +201,56 @@
           [
             "Inspect receipts",
             "Answer Receipts surface the evidence the model used, with an explicit boundary around missing information."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "pramaanbot",
+      "name": "PramaanBot",
+      "category": "AI & ML",
+      "kind": "Legal workspace",
+      "image": "pramaanbot-dashboard",
+      "title": "Keep the case and its sources together.",
+      "summary": "A privacy-first case workspace for Indian legal research, evidence, and draft preparation.",
+      "stack": [
+        "TypeScript",
+        "React",
+        "Retrieval",
+        "Gemini"
+      ],
+      "links": [
+        [
+          "Try it",
+          "https://pramaan-bot-shubhidixit09.vercel.app/"
+        ],
+        [
+          "See the repo",
+          "https://github.com/ShubhiDixit09/PramaanBot"
+        ]
+      ],
+      "build": "Organizes case facts, drafts, and supporting statutory sources in a browser-based workspace. The December updates cover Hinglish normalization, corpus hashes and dates, encrypted vault handling, and checks on generated output.",
+      "evidence": "The linked app and repository illustrate the workspace. It provides information and drafting support.",
+      "walkthrough": {
+        "theme": "system",
+        "ask": "How do you keep a legal draft grounded in statutes and case facts?",
+        "fact": [
+          "Local vault",
+          "Browser case workspace"
+        ],
+        "figure": "Case workflow",
+        "steps": [
+          [
+            "Collect facts",
+            "Store case material and separate it from statutory references."
+          ],
+          [
+            "Retrieve sources",
+            "Normalize Hinglish input and connect it with the relevant legal corpus."
+          ],
+          [
+            "Draft and check",
+            "Use the case and cited material to prepare structured drafts and review generated output."
           ]
         ]
       }
@@ -176,54 +323,6 @@
       }
     },
     {
-      "id": "dharti",
-      "name": "DHARTI",
-      "category": "Civic tech",
-      "kind": "SIH prototype",
-      "title": "Land acquisition with an evidence trail.",
-      "summary": "A workflow prototype for tracking corridor readiness and the evidence behind each decision.",
-      "stack": [
-        "C++",
-        "FastAPI",
-        "PostGIS"
-      ],
-      "links": [
-        [
-          "See the repo",
-          "https://github.com/BhaveshBhardwaj/DHARTI"
-        ],
-        [
-          "View merged work",
-          "https://github.com/BhaveshBhardwaj/DHARTI/pull/34"
-        ]
-      ],
-      "build": "I built much of the internal SIH prototype and pitch, then worked on the demo, UI, features, and fixes. Later engineering added a FastAPI/PostGIS backend and improvements to evidence handling and frontend integration.",
-      "evidence": "Team ShriHariVansh qualified at DTU’s internal stage for PS26016. Upstream PR #34 merged in December 2026.",
-      "walkthrough": {
-        "theme": "system",
-        "ask": "How can reviewers trace the evidence behind readiness decisions along a corridor?",
-        "fact": [
-          "Merged",
-          "Upstream PR #34"
-        ],
-        "figure": "Evidence workflow",
-        "steps": [
-          [
-            "Record evidence",
-            "Organize acquisition records and submitted evidence by corridor segment."
-          ],
-          [
-            "Review gates",
-            "Check readiness requirements and surface where evidence is missing."
-          ],
-          [
-            "Publish a trace",
-            "The prototype records review decisions. December work integrated FastAPI, PostGIS, and frontend changes."
-          ]
-        ]
-      }
-    },
-    {
       "id": "grove-vcr",
       "name": "GROVE-VCR",
       "category": "AI & ML",
@@ -292,56 +391,6 @@
             ]
           ]
         }
-      }
-    },
-    {
-      "id": "pramaanbot",
-      "name": "PramaanBot",
-      "category": "AI & ML",
-      "kind": "Legal workspace",
-      "image": "pramaanbot-dashboard",
-      "title": "Keep the case and its sources together.",
-      "summary": "A privacy-first case workspace for Indian legal research, evidence, and draft preparation.",
-      "stack": [
-        "TypeScript",
-        "React",
-        "Retrieval",
-        "Gemini"
-      ],
-      "links": [
-        [
-          "Try it",
-          "https://pramaan-bot-shubhidixit09.vercel.app/"
-        ],
-        [
-          "See the repo",
-          "https://github.com/ShubhiDixit09/PramaanBot"
-        ]
-      ],
-      "build": "Organizes case facts, drafts, and supporting statutory sources in a browser-based workspace. The December updates cover Hinglish normalization, corpus hashes and dates, encrypted vault handling, and checks on generated output.",
-      "evidence": "The linked app and repository illustrate the workspace. It provides information and drafting support.",
-      "walkthrough": {
-        "theme": "system",
-        "ask": "How do you keep a legal draft grounded in statutes and case facts?",
-        "fact": [
-          "Local vault",
-          "Browser case workspace"
-        ],
-        "figure": "Case workflow",
-        "steps": [
-          [
-            "Collect facts",
-            "Store case material and separate it from statutory references."
-          ],
-          [
-            "Retrieve sources",
-            "Normalize Hinglish input and connect it with the relevant legal corpus."
-          ],
-          [
-            "Draft and check",
-            "Use the case and cited material to prepare structured drafts and review generated output."
-          ]
-        ]
       }
     },
     {
@@ -493,55 +542,6 @@
           [
             "Store the result",
             "SQLite transactions preserve case state during workflow actions."
-          ]
-        ]
-      }
-    },
-    {
-      "id": "ghartak",
-      "name": "Ghar Tak",
-      "category": "Civic tech",
-      "kind": "Team project",
-      "image": "ghartak-dashboard-light",
-      "title": "Compare the late-night trip home.",
-      "summary": "A collaborative Delhi NCR route explorer with time-sensitive route comparisons.",
-      "stack": [
-        "TypeScript",
-        "MapLibre",
-        "Geospatial UI"
-      ],
-      "links": [
-        [
-          "See the repo",
-          "https://github.com/ShubhiDixit09/rasta-delhi-ncr-copy"
-        ],
-        [
-          "View merged work",
-          "https://github.com/ShubhiDixit09/rasta-delhi-ncr-copy/commit/a9fa9db2"
-        ]
-      ],
-      "build": "My documented contributions focused on map visibility, light and dark themes, mobile viewport behavior, and map interactions. The project compares routes using mapped features, time, and mode.",
-      "evidence": "The public repository contains the project documentation and team demo. Crowd activity is represented through proxies.",
-      "walkthrough": {
-        "theme": "map",
-        "ask": "How can mobile map interactions support a clearer late-night route comparison?",
-        "fact": [
-          "Team project",
-          "Map and mobile interface contributions"
-        ],
-        "figure": "Route comparison",
-        "steps": [
-          [
-            "Choose a trip",
-            "Compare alternatives by time, mode and available route features."
-          ],
-          [
-            "Keep the map usable",
-            "Viewport and theme behavior help keep route visibility consistent on mobile."
-          ],
-          [
-            "Review context",
-            "Mapped features and activity proxies contextualize the route comparison."
           ]
         ]
       }

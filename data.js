@@ -11,11 +11,32 @@ const projects = [
     evidence: "Built for Seva First Innovation Challenge 2026. The repository documents synthetic experiments and a working prototype. Field impact and competition placement are unverified."
   },
   {
+    id: "dharti", name: "DHARTI", category: "Civic tech", kind: "SIH prototype",
+    title: "Land acquisition with an evidence trail.", summary: "A workflow prototype for tracking corridor readiness and the evidence behind each decision.",
+    stack: ["C++", "FastAPI", "PostGIS"], links: [["See the repo", "https://github.com/BhaveshBhardwaj/DHARTI"], ["View merged work", "https://github.com/BhaveshBhardwaj/DHARTI/pull/34"]],
+    build: "I built much of the internal SIH prototype and pitch, then worked on the demo, UI, features, and fixes. Later engineering added a FastAPI/PostGIS backend and improvements to evidence handling and frontend integration.",
+    evidence: "Team ShriHariVansh qualified at DTU’s internal stage for PS26016. Upstream PR #34 merged in December 2026."
+  },
+  {
+    id: "ghartak", name: "Ghar Tak", category: "Civic tech", kind: "Team project", image: "ghartak-dashboard-light",
+    title: "Compare the late-night trip home.", summary: "A collaborative Delhi NCR route explorer with time-sensitive route comparisons.",
+    stack: ["TypeScript", "MapLibre", "Geospatial UI"], links: [["See the repo", repo("rasta-delhi-ncr-copy")], ["View merged work", "https://github.com/ShubhiDixit09/rasta-delhi-ncr-copy/commit/a9fa9db2"]],
+    build: "My documented contributions focused on map visibility, light and dark themes, mobile viewport behavior, and map interactions. The project compares routes using mapped features, time, and mode.",
+    evidence: "The public repository contains the project documentation and team demo. Crowd activity is represented through proxies."
+  },
+  {
     id: "muskmelon", name: "MuskMelon", category: "AI & ML", kind: "Hackathon project", image: "muskmelon",
     title: "A knowledge twin with a sense of time.", summary: "Temporal RAG that traces how documented positions change over time.",
     stack: ["Next.js", "TypeScript", "Temporal RAG", "Weaviate"], links: [["Try it", "https://muskmelon-shubhidixit09.vercel.app/"], ["See the repo", repo("muskmelon")], ["Alternate build", repo("musk-melon")]],
     build: "Knowledge Commits preserve dated source material. Time Lens and Belief Diff let readers compare positions across time, while Answer Receipts show the evidence available to the model. December work added retrieval evaluation and temporal-leakage checks.",
     evidence: "Fourth at VibeWright, NSUT Oblivion ’26. The hosted version uses a bundled archive. Source citations require independent verification."
+  },
+  {
+    id: "pramaanbot", name: "PramaanBot", category: "AI & ML", kind: "Legal workspace", image: "pramaanbot-dashboard",
+    title: "Keep the case and its sources together.", summary: "A privacy-first case workspace for Indian legal research, evidence, and draft preparation.",
+    stack: ["TypeScript", "React", "Retrieval", "Gemini"], links: [["Try it", "https://pramaan-bot-shubhidixit09.vercel.app/"], ["See the repo", repo("PramaanBot")]],
+    build: "Organizes case facts, drafts, and supporting statutory sources in a browser-based workspace. The December updates cover Hinglish normalization, corpus hashes and dates, encrypted vault handling, and checks on generated output.",
+    evidence: "The linked app and repository illustrate the workspace. It provides information and drafting support."
   },
   {
     id: "chiraag", name: "CHIRAAG", category: "Civic tech", kind: "Archived data pilot", image: "chiraag-dashboard",
@@ -25,25 +46,11 @@ const projects = [
     evidence: "The documented 50-journey pilot found lower-exposure alternatives in 72% of journeys, with a median 136 m of unlit road avoided. These are archived pilot results from 3,970 segments and 7,120 mapped lamps."
   },
   {
-    id: "dharti", name: "DHARTI", category: "Civic tech", kind: "SIH prototype",
-    title: "Land acquisition with an evidence trail.", summary: "A workflow prototype for tracking corridor readiness and the evidence behind each decision.",
-    stack: ["C++", "FastAPI", "PostGIS"], links: [["See the repo", "https://github.com/BhaveshBhardwaj/DHARTI"], ["View merged work", "https://github.com/BhaveshBhardwaj/DHARTI/pull/34"]],
-    build: "I built much of the internal SIH prototype and pitch, then worked on the demo, UI, features, and fixes. Later engineering added a FastAPI/PostGIS backend and improvements to evidence handling and frontend integration.",
-    evidence: "Team ShriHariVansh qualified at DTU’s internal stage for PS26016. Upstream PR #34 merged in December 2026."
-  },
-  {
     id: "grove-vcr", name: "GROVE-VCR", category: "AI & ML", kind: "Research prototype", image: "vcr",
     title: "Ground visual reasoning in the image.", summary: "A two-stage visual commonsense model that chooses an answer and ranks rationales.",
     stack: ["Python", "PyTorch", "Qwen2.5-VL", "Grouped validation"], links: [["See the repo", repo("updated_VCR_AIMS_R2")], ["Original work", repo("VCR-Model-R2-AIMS-")]],
     build: "Combines the full frame and a question-guided crop around referenced objects. A constrained answer stage locks the choice before a feature-based ranker compares supplied rationales.",
     evidence: "On a 20-question image-disjoint internal holdout, answer accuracy moved 60% → 80%, rationale accuracy 40% → 55%, and joint accuracy 15% → 40%."
-  },
-  {
-    id: "pramaanbot", name: "PramaanBot", category: "AI & ML", kind: "Legal workspace", image: "pramaanbot-dashboard",
-    title: "Keep the case and its sources together.", summary: "A privacy-first case workspace for Indian legal research, evidence, and draft preparation.",
-    stack: ["TypeScript", "React", "Retrieval", "Gemini"], links: [["Try it", "https://pramaan-bot-shubhidixit09.vercel.app/"], ["See the repo", repo("PramaanBot")]],
-    build: "Organizes case facts, drafts, and supporting statutory sources in a browser-based workspace. The December updates cover Hinglish normalization, corpus hashes and dates, encrypted vault handling, and checks on generated output.",
-    evidence: "The linked app and repository illustrate the workspace. It provides information and drafting support."
   },
   {
     id: "jeevanmesh", name: "JeevanMesh", category: "Systems", kind: "Simulation", image: "jeevanmesh",
@@ -65,13 +72,6 @@ const projects = [
     stack: ["Gemma", "Ollama", "ChromaDB", "SQLite"], links: [["See the repo", repo("NyayaBot.ShieldAI")], ["AIMS Gemma work", repo("Gemma-AIMS")]],
     build: "A hierarchical Act-to-Section index supplies citations. An eight-tool ReAct workflow coordinates case operations through SQLite, with verification and transactional writes.",
     evidence: "The repository describes an offline MVP and a sub-6 GB VRAM target for its chosen model configuration."
-  },
-  {
-    id: "ghartak", name: "Ghar Tak", category: "Civic tech", kind: "Team project", image: "ghartak-dashboard-light",
-    title: "Compare the late-night trip home.", summary: "A collaborative Delhi NCR route explorer with time-sensitive route comparisons.",
-    stack: ["TypeScript", "MapLibre", "Geospatial UI"], links: [["See the repo", repo("rasta-delhi-ncr-copy")], ["View merged work", "https://github.com/ShubhiDixit09/rasta-delhi-ncr-copy/commit/a9fa9db2"]],
-    build: "My documented contributions focused on map visibility, light and dark themes, mobile viewport behavior, and map interactions. The project compares routes using mapped features, time, and mode.",
-    evidence: "The public repository contains the project documentation and team demo. Crowd activity is represented through proxies."
   },
   {
     id: "oon-nirnay", name: "Oon Nirnay", category: "Civic tech", kind: "Zonal round entry", image: "oon-nirnay",
