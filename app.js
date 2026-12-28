@@ -190,16 +190,10 @@ function renderContributions() {
 
   function renderEntry(entry) {
     const links = entry.links.map(([label, url]) => proofLink(label, url)).join("");
-    const related = entry.related?.length
-      ? '<details class="contribution-history"><summary>' + entry.related.length + ' earlier merged PRs</summary>' +
-        '<ul>' + entry.related.map(item => '<li>' + proofLink(item.title, item.url) +
-          ' <time datetime="' + escapeText(item.mergedAt.slice(0, 10)) + '">' +
-          escapeText(item.mergedAt.slice(0, 10)) + '</time></li>').join("") + '</ul></details>'
-      : "";
     return '<article class="contribution-entry"><div><p class="contribution-repo">' + escapeText(entry.repository) +
       '</p><h4>' + escapeText(entry.name) + '</h4></div><div class="contribution-body">' +
       '<p>' + escapeText(entry.summary) + '</p><div class="contribution-links">' + links + '</div>' +
-      related + '</div><p class="contribution-status">' + escapeText(entry.status) + '</p></article>';
+      '</div><p class="contribution-status">' + escapeText(entry.status) + '</p></article>';
   }
 
   document.querySelector("#contribution-list").innerHTML = Array.from(groups, ([group, entries]) =>

@@ -48,7 +48,6 @@ for (const entry of openSourceContributions) {
   assert(!ids.has(entry.id), "A contribution also appears in the project or competition catalog: " + entry.id);
   assert(entry.links.length > 0, entry.id + " requires GitHub evidence.");
   for (const [, url] of entry.links) assert.equal(new URL(url).origin, "https://github.com");
-  for (const link of entry.related ?? []) assert.equal(new URL(link.url).origin, "https://github.com");
 }
 for (const [, , , image, , , badge] of credentials) {
   for (const name of [image, image + "-thumb", badge].filter(Boolean)) fileIsPresent("assets/" + name + ".webp");
