@@ -12,6 +12,7 @@
 }
 .masthead, main, footer { max-width: 1330px; }
 .masthead { min-height: 65px; }
+.masthead nav { gap: clamp(12px, 2.1vw, 30px); }
 .masthead a:not(.brand) { font-weight: 600; }
 .brand span { border-radius: 50%; }
 .masthead-actions {
@@ -31,7 +32,7 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-@media (max-width: 700px) {
+@media (max-width: 900px) {
   .masthead {
     grid-template-columns: auto minmax(0, 1fr);
     gap: 0 8px;
@@ -41,8 +42,11 @@
     grid-column: 1 / -1;
     grid-row: 2;
     justify-content: center;
+    flex-wrap: wrap;
+    gap: 0 clamp(8px, 2.5vw, 20px);
     min-height: 44px;
   }
+  .masthead nav a { min-height: 40px; }
   .masthead-actions {
     grid-column: 2;
     grid-row: 1;
@@ -231,10 +235,10 @@
 .bar-track > span { opacity: .44; }
 .case-data .metric-caption { font-size: .72rem; }
 
-.competition-index { border-top: 1px solid var(--rule); }
+.section-view { padding: clamp(26px, 5vw, 62px) 0 56px; }
+.section-view .section-head h1 { margin: 0; font-size: clamp(2.25rem, 5vw, 4.5rem); }
 #kaggle .catalog-art { aspect-ratio: 3; }
 
-.contribution-index { border-top: 1px solid var(--rule); }
 .contribution-group { margin-top: 19px; }
 .contribution-group h3 { margin: 0 0 7px; font: 700 .74rem var(--mono); color: var(--soft); }
 .contribution-entry { display: grid; grid-template-columns: minmax(155px,.85fr) minmax(0,1.6fr) minmax(110px,.45fr); gap: 8px 18px; padding: 13px 0; border-top: 1px solid var(--rule); }

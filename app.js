@@ -4,7 +4,7 @@ const dialog = document.querySelector("#detail");
 const detailContent = document.querySelector("#detail-content");
 const caseView = document.querySelector("#case");
 const projectList = document.querySelector("#project-list");
-const views = ["work", "case", "record", "about", "contact"];
+const views = ["work", "kaggle", "open-source", "case", "record", "about", "contact"];
 const categories = ["All", ...new Set(projects.map(project => project.category))];
 const credentialTypes = ["All", ...new Set(credentials.map(credential => credential[4]))];
 let activeCategory = "All";
@@ -85,10 +85,8 @@ function catalogCard(entry, showArt) {
     '"><span aria-hidden="true">' + (demo ? '&#9654;' : '&lt;/&gt;') + '</span></a></div>';
 }
 
-function showView(view) {
-  if (view === activeView) return;
+function showView(view, navigationView = view) {
   for (const name of views) document.getElementById(name).hidden = name !== view;
-  const navigationView = view === "case" ? "work" : view;
   for (const link of document.querySelectorAll("[data-view]")) {
     if (link.dataset.view === navigationView) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
@@ -236,7 +234,7 @@ function navigate() {
   if (project) {
     if (window.location.hash !== casePath(project)) history.replaceState(history.state, "", casePath(project));
     const changed = activeCase !== project.id || activeView !== "case";
-    showView("case");
+    showView("case", isCompetition(project) ? "kaggle" : "work");
     renderCase(project);
     document.title = project.name + " — Shubhi Dixit";
     if (changed) {
@@ -252,11 +250,11 @@ function navigate() {
   showView(view);
   document.title = "Shubhi Dixit — Project portfolio";
 
-  if (returnPosition && changed && view === "work" && window.location.hash === returnPosition.path) {
+  if (returnPosition && changed && window.location.hash === returnPosition.path) {
     window.scrollTo({top: returnPosition.top, behavior: "instant"});
     returnPosition.control?.focus({preventScroll: true});
     returnPosition = undefined;
-  } else if (path === "index" || path === "kaggle" || path === "open-source") {
+  } else if (path === "index") {
     document.getElementById(path).scrollIntoView();
   } else if (changed) {
     window.scrollTo({top: 0, behavior: "instant"});
@@ -306,7 +304,7 @@ main.addEventListener("click", event => {
   const link = event.target.closest("[data-open-project]");
   if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
     event.preventDefault();
-    if (activeView === "work") {
+    if (activeView === "work" || activeView === "kaggle") {
       const path = window.location.hash || "#work";
       returnPosition = {path, top: window.scrollY, control: link};
       if (!window.location.hash) history.replaceState(null, "", path);
