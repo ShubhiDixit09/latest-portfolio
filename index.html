@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Shubhi Dixit, Computer Science student at DTU. Explore projects in AI, civic technology, algorithms, and software engineering.">
+<meta name="theme-color" content="#f3f0e8">
+<title>Shubhi Dixit — Project portfolio</title>
+<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="edition.css?v=3">
+<script src="data.js?v=3" defer></script>
+<script src="case-notes.js?v=3" defer></script>
+<script src="app.js?v=3" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <a class="brand" href="#work" aria-label="Shubhi Dixit, work"><span aria-hidden="true">sd.</span> Shubhi Dixit</a>
+  <nav aria-label="Portfolio">
+    <a href="#work" data-view="work" aria-current="page">Work</a>
+    <a href="#record" data-view="record">Achievements</a>
+    <a href="#about" data-view="about">About</a>
+  </nav>
+  <a class="contact-link" href="#contact" data-view="contact">Contact <span aria-hidden="true">↗</span></a>
+</header>
+
+<main id="main" tabindex="-1">
+  <section id="work" class="view" aria-label="Work">
+
+    <div class="hero">
+      <div class="intro">
+        <div>
+          <p class="eyebrow">COMPUTER SCIENCE · DTU ’29</p>
+          <h1>Shubhi Dixit<span>.</span></h1>
+        </div>
+        <div class="intro-summary">
+          <p class="intro-copy">I build software for problems I want to understand better, from <strong>how a city moves</strong> to <strong>how a model reasons</strong>.</p>
+          <div class="intro-actions"><a class="text-link" href="#index">Browse projects ↓</a><a class="text-link" href="assets/shubhi-dixit-resume.pdf">Résumé ↗</a></div>
+        </div>
+      </div>
+      <section class="workbench" aria-label="Selected projects">
+        <div id="featured-controls" class="feature-tabs" aria-label="Select a project"></div>
+        <div class="bench-stage" id="bench-stage"></div>
+      </section>
+      <a class="academic-strip" href="#record"><span><b>99.08</b> JEE Main percentile</span><span><b>12th</b> MVPP scholarship rank</span><span class="academic-link">Achievements <span aria-hidden="true">↗</span></span></a>
+    </div>
+    <section id="index" class="work-index" aria-labelledby="index-heading">
+      <div class="section-head">
+        <h2 id="index-heading">Project index</h2>
+        <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Find a project or technology" aria-label="Find a project or technology"></label>
+      </div>
+      <div class="catalog-toolbar">
+        <div id="filters" class="filters" aria-label="Filter projects"></div>
+        <div id="layouts" class="layouts" aria-label="Project layout"><button type="button" data-layout="grid" aria-pressed="true">Gallery</button><button type="button" data-layout="list" aria-pressed="false">List</button></div>
+      </div>
+      <p id="result-count" class="result-count" role="status"></p>
+      <div id="project-list" class="project-list"></div>
+    </section>
+  </section>
+
+  <section id="case" class="view case-view" aria-label="Project case study" hidden></section>
+  <section id="record" class="view inner" hidden>
+    <p class="eyebrow">EDUCATION &amp; ACHIEVEMENTS</p>
+    <h1>The record<span>.</span></h1>
+    <div class="education">
+      <div class="current-study"><p class="eyebrow">2025–2029</p><h2>Delhi Technological University</h2><p>B.Tech, Computer Science and Engineering</p></div>
+      <div class="school-scores"><p><strong>95.8%</strong><span>CBSE Class X</span></p><p><strong>89.8%</strong><span>CBSE Class XII</span></p></div>
+    </div>
+    <h2 class="subheading">Academic &amp; competition milestones</h2>
+    <div id="milestones" class="milestones"></div>
+    <div class="section-head certificate-head"><h2>Certificates</h2><p>Open a credential to inspect its certificate.</p></div>
+    <div id="credential-filters" class="filters" aria-label="Filter certificates"></div>
+    <div id="credentials" class="credentials"></div>
+  </section>
+
+  <section id="about" class="view inner" hidden>
+    <p class="eyebrow">ABOUT</p>
+    <h1>Curious about<br>how things work<span>.</span></h1>
+    <div class="about-grid">
+      <div class="about-copy">
+        <p>I’m Shubhi, a Computer Science and Engineering student at Delhi Technological University. I’ve always been drawn to mathematics and problem-solving. I bring that curiosity to software, especially when a project forces me to understand someone else’s problem in detail.</p>
+        <p>I’ve explored temporal retrieval, visual reasoning, distributed coordination, and routing algorithms through research experiments and hackathons. At DTU Times I contribute to the student publication’s web platforms and have worked on editorial and collaboration tools.</p>
+        <p>I also enjoy competitive programming and have volunteered with NSS on educational outreach.</p>
+        <a class="text-link" href="assets/shubhi-dixit-resume.pdf">Read my résumé ↗</a>
+      </div>
+      <div class="skills" aria-label="Technical skills">
+        <h2>Tools &amp; foundations</h2>
+        <dl>
+          <dt>Languages</dt><dd>C++, Python, JavaScript, TypeScript, SQL</dd>
+          <dt>Machine learning</dt><dd>PyTorch, LLMs, retrieval-augmented generation, multimodal reasoning, model evaluation</dd>
+          <dt>Software engineering</dt><dd>React, Next.js, FastAPI, Express, MongoDB, SQLite, Git</dd>
+          <dt>Computer science</dt><dd>Data structures, algorithms, OOP, operating systems, optimization</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="view inner contact-page" hidden>
+    <p class="eyebrow">CONTACT</p>
+    <h1>Get in touch<span>.</span></h1>
+    <p>For internships, research, open-source work, or a project you think I’d enjoy.</p>
+    <div class="contact-list">
+      <a href="mailto:shubhi.dixit.dtu@gmail.com"><span>Email</span><span class="contact-detail">shubhi.dixit.dtu@gmail.com</span><span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/ShubhiDixit09"><span>GitHub</span><span class="contact-detail">ShubhiDixit09</span><span aria-hidden="true">↗</span></a>
+      <a href="https://www.linkedin.com/in/shubhi-dixit-dtu/"><span>LinkedIn</span><span class="contact-detail">shubhi-dixit-dtu</span><span aria-hidden="true">↗</span></a>
+      <a href="https://leetcode.com/u/shubhi_dixit_09/"><span>LeetCode</span><span class="contact-detail">shubhi_dixit_09</span><span aria-hidden="true">↗</span></a>
+      <a href="https://codeforces.com/profile/shubhi.dixit.dtu"><span>Codeforces</span><span class="contact-detail">shubhi.dixit.dtu</span><span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</main>
+<footer><a href="#work">Shubhi Dixit</a><span>Delhi, India</span><a href="https://github.com/ShubhiDixit09">GitHub ↗</a></footer>
+<dialog id="detail" aria-labelledby="detail-title">
+  <div class="dialog-frame">
+    <div class="dialog-top"><span id="detail-kind" class="eyebrow"></span><form method="dialog"><button class="close" aria-label="Close details" autofocus>×</button></form></div>
+    <div id="detail-content"></div>
+  </div>
+</dialog>
+<noscript><p class="noscript">Enable JavaScript to browse the project catalog and certificate previews. <a href="https://github.com/ShubhiDixit09">Browse projects on GitHub</a>.</p></noscript>
+</body>
+</html>
+
