@@ -767,50 +767,6 @@
       }
     },
     {
-      "id": "gemma-agent",
-      "name": "Gemma Developer Agent",
-      "category": "Research",
-      "kind": "Agent development",
-      "title": "Measure a coding agent’s budget trade-offs.",
-      "summary": "Experiments across model sizes, tool budgets, runtime, and verification.",
-      "build": "The project preserves agent manifests, experiment records, and tests for comparing model and tool settings.",
-      "evidence": "The repository separates baseline scores from rejected candidates.",
-      "stack": [
-        "Gemma",
-        "Python",
-        "Agent evaluation"
-      ],
-      "links": [
-        [
-          "See the repo",
-          "https://github.com/ShubhiDixit09/kgl.gma"
-        ]
-      ],
-      "walkthrough": null
-    },
-    {
-      "id": "mykgl",
-      "name": "Dataset QA Toolkit",
-      "category": "Research",
-      "kind": "Learning tools",
-      "title": "Make tabular quality checks repeatable.",
-      "summary": "Synthetic dataset quality checks, example notebooks, and regression tests.",
-      "build": "Packages reproducible tabular checks and notebook walkthroughs for exploratory data validation.",
-      "evidence": "The repository preserves tests and deterministic outputs.",
-      "stack": [
-        "Python",
-        "Kaggle",
-        "Data validation"
-      ],
-      "links": [
-        [
-          "See the repo",
-          "https://github.com/ShubhiDixit09/mykgl"
-        ]
-      ],
-      "walkthrough": null
-    },
-    {
       "id": "mirror-duel",
       "name": "ME VS ME · Mirror Duel",
       "category": "Creative",
@@ -955,6 +911,28 @@
           ]
         ]
       }
+    },
+    {
+      "id": "gemma-agent",
+      "name": "Gemma Developer Agent",
+      "category": "Agent evaluation",
+      "kind": "Kaggle competition",
+      "title": "Measure a coding agent’s budget trade-offs.",
+      "summary": "Experiments across model sizes, tool budgets, runtime, and verification.",
+      "build": "The project preserves agent manifests, experiment records, and tests for comparing model and tool settings.",
+      "evidence": "The repository separates baseline scores from rejected candidates.",
+      "stack": [
+        "Gemma",
+        "Python",
+        "Agent evaluation"
+      ],
+      "links": [
+        [
+          "See the repo",
+          "https://github.com/ShubhiDixit09/kgl.gma"
+        ]
+      ],
+      "walkthrough": null
     }
   ],
   "openSourceContributions": [
