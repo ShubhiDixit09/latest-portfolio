@@ -2,11 +2,14 @@
 
 from datetime import date
 from html.parser import HTMLParser
+import json
 from pathlib import Path
 import re
+from urllib.error import URLError
 from urllib.request import Request, urlopen
 
 URL = "https://github.com/users/ShubhiDixit09/contributions"
+PUBLIC_API = "https://github-contributions-api.jogruber.de/v4/ShubhiDixit09?y=last"
 COLORS = ("#e4e7de", "#c1d9b4", "#8ebf80", "#4d8e56", "#246641")
 OUTPUT = Path(__file__).resolve().parents[1] / "assets/github-activity.svg"
 
@@ -39,8 +42,8 @@ class Calendar(HTMLParser):
             self.tooltip = None
 
 
-def render(calendar):
-    days = sorted((day, level, calendar.counts[key]) for key, (day, level) in calendar.cells.items())
+def render(days):
+    days = sorted(days)
     if not 350 <= len(days) <= 375 or (days[-1][0] - days[0][0]).days != len(days) - 1:
         raise ValueError("Expected a complete year of daily contributions")
     total = sum(count for _, _, count in days)
@@ -71,9 +74,29 @@ def render(calendar):
     return "\n".join(svg) + "\n"
 
 
-if __name__ == "__main__":
-    calendar = Calendar()
-    request = Request(URL, headers={"User-Agent": "ShubhiDixit09 portfolio calendar"})
+def fetch(url):
+    request = Request(url, headers={"User-Agent": "ShubhiDixit09 portfolio calendar"})
     with urlopen(request, timeout=30) as response:
-        calendar.feed(response.read().decode("utf-8"))
-    OUTPUT.write_text(render(calendar), encoding="utf-8", newline="\n")
+        return response.read().decode("utf-8")
+
+
+def fetch_github_calendar():
+    calendar = Calendar()
+    calendar.feed(fetch(URL))
+    return [(day, level, calendar.counts[key]) for key, (day, level) in calendar.cells.items()]
+
+
+def fetch_public_api_calendar():
+    print("Using the public contribution calendar API.")
+    return [
+        (date.fromisoformat(day["date"]), day["level"], day["count"])
+        for day in json.loads(fetch(PUBLIC_API))["contributions"]
+    ]
+
+
+if __name__ == "__main__":
+    try:
+        image = render(fetch_github_calendar())
+    except (URLError, KeyError, ValueError, IndexError):
+        image = render(fetch_public_api_calendar())
+    OUTPUT.write_text(image, encoding="utf-8", newline="\n")
