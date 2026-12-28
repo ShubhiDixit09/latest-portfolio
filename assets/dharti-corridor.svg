@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 400">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#93b595" stroke-opacity=".16"/>
+    </pattern>
+  </defs>
+  <path fill="#172c27" d="M0 0h912v400H0z"/>
+  <path fill="url(#grid)" d="M0 0h912v400H0z"/>
+  <g fill="#325346" stroke="#72917c" stroke-width="2" stroke-linejoin="round">
+    <path d="m365 22 143 32-24 95-169-33Zm158 36 135 29-29 91-131-26Zm150 34 149 31-26 91-151-33Z"/>
+    <path d="m312 131 168 33-28 104-186-39Zm184 36 129 26-27 110-132-32Zm145 30 151 32-39 111-140-33Z"/>
+    <path d="m259 244 189 40-27 100-201-48Zm204 44 130 32-22 80H433Zm146 36 138 33-13 43H587Z"/>
+  </g>
+  <path d="M212 309 358 237 513 248 631 147 744 172 850 116" fill="none" stroke="#bce298" stroke-opacity=".22" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M212 309 358 237 513 248 631 147 744 172 850 116" fill="none" stroke="#cced9b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#cced9b" stroke="#172c27" stroke-width="4">
+    <circle cx="358" cy="237" r="9"/><circle cx="513" cy="248" r="9"/><circle cx="744" cy="172" r="9"/>
+  </g>
+  <path d="M631 105a24 24 0 0 0-24 24c0 17 24 38 24 38s24-21 24-38a24 24 0 0 0-24-24Z" fill="#ffba82" stroke="#172c27" stroke-width="4"/>
+  <circle cx="631" cy="129" r="8" fill="#172c27"/>
+  <g fill="#e9f0d9">
+    <text x="44" y="66" font-family="monospace" font-size="18" letter-spacing="3">CORRIDOR MAP</text>
+    <text x="42" y="129" font-family="Georgia, serif" font-size="54">DHARTI</text>
+  </g>
+  <path d="M44 151h72" stroke="#ffba82" stroke-width="3"/>
+</svg>

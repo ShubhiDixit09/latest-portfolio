@@ -43,6 +43,9 @@ function imageMarkup(name, description, classes = "", lazy = false) {
 }
 
 function projectArt(project, lazy = false) {
+  if (project.id === "dharti") {
+    return '<img src="assets/dharti-corridor.svg" alt=""' + (lazy ? ' loading="lazy"' : "") + ">";
+  }
   if (project.image) return imageMarkup(project.image, project.name + " interface preview", "", lazy);
   const theme = themeFor(project);
   return '<div class="project-art" data-theme="' + theme + '" aria-hidden="true">' +
