@@ -3,7 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "node scripts/work.mjs",
     "dev": "vite",
+    "prebuild": "node scripts/work.mjs",
     "build": "tsc --noEmit && vite build",
     "data": "node scripts/build-data.mjs"
   },

@@ -1,27 +1,12 @@
-// Builds public/chiraag.json from CHIRAAG's archived pilot dump, and public/work.json from data.js.
+// Builds public/chiraag.json from CHIRAAG's archived pilot dump (and runs work.mjs).
 // Usage: node scripts/build-data.mjs <path to chiraag_data.sql>
 import fs from 'node:fs';
-import vm from 'node:vm';
 
 const root = new URL('..', import.meta.url);
-
-const ctx = {};
-vm.createContext(ctx);
-vm.runInContext(fs.readFileSync(new URL('../data.js', root), 'utf8') +
-  ';this.out={projects,kaggle:kaggleCompetitions}', ctx);
-vm.runInContext(fs.readFileSync(new URL('../contributions.js', root), 'utf8') +
-  ';this.open=openSourceContributions', ctx);
-// Content and order are fixed: they come straight from the current site's data files.
-const slim = group => p => ({ group, id: p.id, name: p.name, summary: p.summary, links: p.links });
-fs.writeFileSync(new URL('public/work.json', root),
-  JSON.stringify([
-    ...ctx.out.projects.map(slim('Projects')),
-    ...ctx.out.kaggle.map(slim('Kaggle Competitions')),
-    ...ctx.open.map(slim('Open Source Contributions')),
-  ]));
+await import('./work.mjs');
 
 const sqlPath = process.argv[2];
-if (!sqlPath) { console.log('work.json written; no SQL path, chiraag.json unchanged'); process.exit(0); }
+if (!sqlPath) { console.log('No SQL path: chiraag.json unchanged'); process.exit(0); }
 
 function table(lines, name) {
   const start = lines.findIndex(l => l.startsWith(`COPY public.${name} (`));
