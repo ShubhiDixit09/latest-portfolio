@@ -1,0 +1,22 @@
+{
+  "name": "portfolio-next",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/work.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/work.mjs",
+    "build": "tsc --noEmit && vite build",
+    "data": "node scripts/build-data.mjs",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "dependencies": {
+    "@fontsource-variable/anek-latin": "^6.0.3",
+    "@fontsource-variable/bricolage-grotesque": "^6.0.3",
+    "@fontsource/stix-two-text": "^6.0.2"
+  }
+}

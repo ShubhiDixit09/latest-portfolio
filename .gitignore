@@ -4,3 +4,8 @@ Desktop.ini
 node_modules/
 .env
 .env.*
+next/node_modules/
+next/dist/
+next/public/work.json
+next/public/record.json
+next/public/assets/
