@@ -1,5 +1,5 @@
 // A made-up corridor of 100 m parcels. The road can only be built across unbroken, fully documented land.
-import { $, N, boxOf, font, put, rng, type Rgb, type World } from '../util';
+import { $, N, boxOf, font, put, rng, still, type Rgb, type World } from '../util';
 
 const SEGMENTS = 40; // 4 km
 const DOCS = ['Gazette notification', 'Survey sketch', 'Payment advice', 'Possession record'];
@@ -73,7 +73,7 @@ export function dharti(): World {
         const k = Math.floor(i / PER), s = seg[k];
         const open = k < fromStart, dir = Math.floor(k / cols) % 2 ? -1 : 1;
         // Traffic moves along the buildable road and halts at the first missing paper.
-        const u = open ? (jx[i] + now / 2600) % 1 : jx[i];
+        const u = open && !still ? (jx[i] + now / 2600) % 1 : jx[i];
         const colour = !r[k] ? CUT : open ? ROAD : BEYOND;
         put(out, i, s.x + (dir > 0 ? u : 1 - u) * s.w, s.y + s.h / 2 + jy[i] * s.h * (r[k] ? 1 : 1.5), colour, r[k] ? (open ? 0.95 : 0.55) : 0.9, open ? 3.2 : 2.6);
       }
@@ -81,10 +81,19 @@ export function dharti(): World {
     draw(ctx) {
       font(ctx, 12);
       ctx.textAlign = 'left';
+      const line = (x1: number, y1: number, x2: number, y2: number) => { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); };
+      // U-turns join the rows into one road.
+      for (let k = cols - 1; k < SEGMENTS - 1; k += cols) {
+        const a = seg[k], b = seg[k + 1], side = Math.floor(k / cols) % 2 ? -1 : 1, x = side > 0 ? a.x + a.w : a.x, bulge = Math.min(26, (side > 0 ? innerWidth - x : x) / 0.8);
+        ctx.strokeStyle = 'rgba(150,146,214,.35)'; ctx.lineWidth = Math.min(14, a.h * 0.4);
+        ctx.beginPath(); ctx.moveTo(x, a.y + a.h / 2); ctx.bezierCurveTo(x + side * bulge, a.y + a.h / 2, x + side * bulge, b.y + b.h / 2, x, b.y + b.h / 2); ctx.stroke();
+      }
       seg.forEach((s, k) => {
-        ctx.strokeStyle = k === selected ? '#f4efff' : 'rgba(150,146,214,.28)';
-        ctx.lineWidth = k === selected ? 2.5 : 1;
-        ctx.strokeRect(s.x + 1, s.y - 8, s.w - 2, s.h + 16);
+        ctx.strokeStyle = 'rgba(201,197,240,.55)'; ctx.lineWidth = 1.5;
+        line(s.x, s.y - 5, s.x + s.w, s.y - 5); line(s.x, s.y + s.h + 5, s.x + s.w, s.y + s.h + 5);
+        ctx.setLineDash([9, 9]); ctx.strokeStyle = 'rgba(244,239,255,.4)'; line(s.x, s.y + s.h / 2, s.x + s.w, s.y + s.h / 2); ctx.setLineDash([]);
+        ctx.strokeStyle = 'rgba(150,146,214,.3)'; ctx.lineWidth = 1; line(s.x, s.y - 5, s.x, s.y + s.h + 5);
+        if (k === selected) { ctx.strokeStyle = '#f4efff'; ctx.lineWidth = 2.5; ctx.strokeRect(s.x + 1, s.y - 9, s.w - 2, s.h + 18); }
         if (k % cols === 0) {
           const right = Math.floor(k / cols) % 2;
           ctx.fillStyle = '#c9c5f0'; ctx.textAlign = right ? 'right' : 'left';

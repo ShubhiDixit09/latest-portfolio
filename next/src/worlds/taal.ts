@@ -128,6 +128,11 @@ export function taal(): World {
       ctx.font = '600 13px "Bricolage Grotesque Variable", sans-serif';
       ctx.textBaseline = 'alphabetic';
       ctx.fillStyle = '#c9c5f0';
+      // The fort's battlements along the top of the crowd.
+      const wall = w * 0.24, merlon = wall / 12, base = box.y + 30;
+      ctx.beginPath(); ctx.moveTo(x - 6, box.y + crowdH); ctx.lineTo(x - 6, base); ctx.lineTo(x, base);
+      for (let i = 0; i < 12; i += 2) { const a = x + i * merlon; ctx.lineTo(a, base - 9); ctx.quadraticCurveTo(a + merlon / 2, base - 15, a + merlon, base - 9); ctx.lineTo(a + merlon, base); ctx.lineTo(a + 2 * merlon, base); }
+      ctx.strokeStyle = 'rgba(255,138,112,.8)'; ctx.lineWidth = 2; ctx.stroke();
       ctx.textAlign = 'left';
       ctx.fillText('Red Fort', x, box.y + 10);
       ctx.fillText('Gate', x + w * 0.66 - 14, box.y + 10);

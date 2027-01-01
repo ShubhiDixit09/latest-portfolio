@@ -30,6 +30,10 @@ export function jeevanmesh(): World {
     cut = !cut; t = 0;
     button.textContent = cut ? 'Restore the radio link' : 'Cut the radio link';
     if (!cut) { delivered += waiting + carried; waiting = carried = 0; }
+    // With reduced motion, show the outcome at once: the carrier on its way, some reports still waiting.
+    if (still) {
+      if (cut) { waiting = 2; carried = 4; pos[3] = { x: 0.46, y: 0.14 }; } else pos[3] = { x: 0.56, y: 0.5 };
+    }
     report(); world.dirty = true;
   });
 

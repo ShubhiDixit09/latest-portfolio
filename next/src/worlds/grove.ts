@@ -1,6 +1,6 @@
 // GROVE-VCR's 20 held-out questions, one disc each. Per-question results are the recorded ones.
 import results from '../data/grove.csv?raw';
-import { $, N, boxOf, font, put, rng, type Rgb, type World } from '../util';
+import { $, N, boxOf, font, put, rng, still, type Rgb, type World } from '../util';
 
 // outputs/locked_20_grove_recovered_results.csv from the project's repository, in question order.
 const rows = results.trim().split(/\r?\n/).slice(1).map(line => line.split(','));
@@ -61,7 +61,7 @@ export function grove(): World {
         // A right answer fills its disc. A wrong one stays a ring.
         const r = radius * (ok ? Math.sqrt(d[i]) : 0.86 + d[i] * 0.14);
         const colour = changed ? (ok ? GAINED : LOST) : ok ? RIGHT : WRONG;
-        const pulse = changed ? 1 + Math.sin(now / 260) * 0.12 : 1;
+        const pulse = changed && !still ? 1 + Math.sin(now / 260) * 0.12 : 1;
         put(out, i, discs[k][0] + Math.cos(a[i]) * r * pulse, discs[k][1] + Math.sin(a[i]) * r * pulse, colour, ok || changed ? 0.95 : 0.8, 2.6);
       }
     },
