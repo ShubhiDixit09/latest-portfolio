@@ -31,3 +31,15 @@ What each station runs:
 GitHub Pages still publishes the root of `main`. To publish this build: merge `rebuild` into `main`, set
 Settings → Pages → Source to "GitHub Actions", then run "Deploy the rebuilt site". The hourly activity
 workflow is unchanged, and the site reads its calendar straight from `main`.
+
+## Stage 4: critique pass
+
+- Email is back in the header, and the opening screen names the first three stations.
+- The line ends in "More", which lists the ten projects that have no station.
+- Popups for the seven station projects offer "Operate it here".
+- A phone held sideways gets the panel on the left and the drawing on the right.
+- Each view has its own tab title and one `h1`; a station reached from a button takes focus.
+- Reduced motion also stills the DHARTI and GROVE-VCR pulses and shows JeevanMesh's outcome at once.
+- Devices with four cores or fewer and 4 GB or less draw every second point.
+
+To try the production build: `npm run build`, then `npm run preview`.
