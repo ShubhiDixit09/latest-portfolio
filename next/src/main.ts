@@ -3,45 +3,106 @@ import './site.css';
 import { engine } from './engine';
 import { list } from './list';
 import { metro, WORLDS } from './metro';
+import { pages } from './pages';
 import { popup } from './popup';
-import { work } from './work';
-import { chiraag } from './worlds/chiraag';
+import { $ } from './util';
+import { outside, recordData, work } from './work';
 import { home } from './worlds/home';
-import { taal } from './worlds/taal';
+
+const STATIONS = [...WORLDS, 'record'];
+const PAGES = ['certificates', 'kaggle', 'open-source', 'about', 'contact'];
 
 async function start() {
-  const items = await work;
+  const [items, data] = await Promise.all([work, recordData]);
   await document.fonts.load('800 100px "Bricolage Grotesque Variable"');
   await document.fonts.ready;
 
   list(items);
+  pages(items, data);
+  // Try it, See the repo and the other links come from the same data as the popups.
+  for (const box of document.querySelectorAll<HTMLElement>('[data-links]')) {
+    const id = box.dataset.links!, w = items.find(p => p.id === id)!;
+    const details = Object.assign(document.createElement('a'), { className: 'secondary', href: `#project/${id}`, textContent: 'Details' });
+    box.prepend(...w.links.map(([label, url]) => outside(label, url, label === 'Try it' ? 'primary' : 'secondary')), details);
+  }
+
   const move = metro(items);
-  const worlds = engine({ home: home(), taal: taal(), chiraag: chiraag() }, move);
-  let station = 'home', inside = false, onPopup = false, moved = false;
-  const project = popup(items, () => {
-    // Opened from within the site: go back. Opened from a shared link: stay on the station.
-    if (inside) history.back(); else location.hash = station;
+  // Each station's code arrives when someone first visits it.
+  const worlds = engine({
+    home: async () => home(),
+    taal: () => import('./worlds/taal').then(m => m.taal()),
+    dharti: () => import('./worlds/dharti').then(m => m.dharti()),
+    muskmelon: () => import('./worlds/muskmelon').then(m => m.muskmelon()),
+    chiraag: () => import('./worlds/chiraag').then(m => m.chiraag()),
+    'grove-vcr': () => import('./worlds/grove').then(m => m.grove()),
+    jeevanmesh: () => import('./worlds/jeevanmesh').then(m => m.jeevanmesh()),
+    chronosync: () => import('./worlds/chronosync').then(m => m.chronosync()),
+    record: () => import('./worlds/record').then(m => m.record(data)),
+  }, move);
+
+  // On a wide screen the page links sit in the header; on a narrow one they fold into a menu.
+  const menu = $<HTMLDetailsElement>('#menu'), wide = matchMedia('(min-width: 1000px)');
+  const fold = () => { menu.open = wide.matches; };
+  wide.addEventListener('change', fold);
+  fold();
+
+  let station = 'home', under = '#home', inside = false, onPopup = false, moved = false;
+  const project = popup(items, data.credentials, () => {
+    // Opened from within the site: go back. Opened from a shared link: stay where we are.
+    if (inside) history.back(); else location.hash = under;
   });
 
-  function route() {
-    const [kind, id] = location.hash.slice(1).split('/');
-    if ((kind === 'project' || kind === 'competition') && project.has(id)) {
-      if (!document.body.dataset.screen) worlds.go(station = WORLDS.includes(id) ? id : 'home');
-      // Only a popup reached from a station can be closed by going back.
-      if (!onPopup) inside = moved;
-      onPopup = true;
-      project.open(id);
-    } else {
-      onPopup = false;
-      project.close();
-      worlds.go(station = WORLDS.includes(kind) ? kind : 'home');
+  function showPage(id: string) {
+    for (const p of document.querySelectorAll<HTMLElement>('.page')) p.hidden = p.id !== id;
+    if (id) document.body.dataset.page = id; else delete document.body.dataset.page;
+    worlds.pause(!!id);
+    for (const a of document.querySelectorAll('header nav a[href^="#"]')) {
+      const target = a.getAttribute('href')!.slice(1);
+      if (target === (id || station)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     }
   }
-  // Registered after the worlds' own listeners would run, so they read the new screen here.
-  addEventListener('hashchange', () => { moved = true; route(); dispatchEvent(new Event('stationchange')); });
-  route();
-  dispatchEvent(new Event('stationchange'));
+
+  function route() {
+    let [kind, id] = location.hash.slice(1).split('/');
+    if (kind === 'project' && id === 'mergetober') { location.replace('#open-source'); return; }
+    if (project.has(kind, id)) {
+      // A shared link: put something behind the popup.
+      if (!document.body.dataset.screen) {
+        worlds.go(station = WORLDS.includes(id) ? id : 'home');
+        if (kind === 'certificate') showPage('certificates');
+        under = kind === 'certificate' ? '#certificates' : `#${station}`;
+      }
+      // Only a popup reached from within the site can be closed by going back.
+      if (!onPopup) inside = moved;
+      onPopup = true;
+      project.open(kind, id);
+      return;
+    }
+    onPopup = false;
+    project.close();
+    // Addresses used by the previous version of the site.
+    const openList = kind === 'index' || kind === 'work';
+    if (PAGES.includes(kind)) {
+      if (!document.body.dataset.screen) worlds.go(station);
+      // Closing a popup returns to the same page, where focus and scroll position stay put.
+      const arriving = document.body.dataset.page !== kind;
+      showPage(kind);
+      if (arriving) {
+        document.getElementById(kind)!.scrollTop = 0;
+        document.getElementById(kind)!.focus({ preventScroll: true });
+      }
+    } else {
+      station = STATIONS.includes(kind) ? kind : 'home';
+      showPage('');
+      worlds.go(station);
+    }
+    under = location.hash || '#home';
+    if (openList) $<HTMLButtonElement>('header [data-work]').click();
+  }
+  addEventListener('hashchange', () => { moved = true; fold(); route(); });
   document.body.classList.add('ready');
   worlds.start();
+  route();
 }
-start();
+// If anything fails, fall back to the plain page.
+start().catch(error => { console.error(error); document.documentElement.classList.remove('js'); });

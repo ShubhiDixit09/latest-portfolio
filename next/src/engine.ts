@@ -2,7 +2,7 @@
 import { Field } from './field';
 import { $, N, STRIDE, clamp, ease, still, type World } from './util';
 
-export function engine(worlds: Record<string, World>, onScreen: (id: string) => void) {
+export function engine(load: Record<string, () => Promise<World>>, onScreen: (id: string) => void) {
   const canvas = $<HTMLCanvasElement>('#map'), ctx = canvas.getContext('2d')!;
   let field: Field | null = null;
   try { field = new Field($<HTMLCanvasElement>('#field'), N, true); }
@@ -16,24 +16,31 @@ export function engine(worlds: Record<string, World>, onScreen: (id: string) => 
     swirl[2 * i] = Math.cos(a) * d; swirl[2 * i + 1] = Math.sin(a) * d;
   }
 
-  let current = '', world: World, t = 1, W = 0, H = 0, last = performance.now();
+  const built = new Map<string, World>();
+  let current = '', world: World | undefined, paused = false, t = 1, W = 0, H = 0, last = performance.now();
   const laidOut = new Set<string>();
 
   function layoutCurrent() {
     if (laidOut.has(current)) return;
     laidOut.add(current);
-    world.layout();
+    world!.layout();
   }
 
-  function go(id: string) {
+  // A station's code is built the first time it is visited.
+  async function go(id: string) {
     if (id === current) return;
     const first = !current;
-    current = id; world = worlds[id];
+    current = id;
     document.body.dataset.screen = id;
-    for (const s of document.querySelectorAll<HTMLElement>('.screen')) s.inert = s.id !== id;
+    for (const s of document.querySelectorAll<HTMLElement>('.screen')) { s.inert = s.id !== id; s.classList.toggle('on', s.id === id); }
     onScreen(id);
+    let next = built.get(id);
+    if (!next) built.set(id, next = await load[id]());
+    if (current !== id) return;
+    world = next;
     if (field) from.set(field.data);
     t = first || still ? 1 : 0;
+    laidOut.delete(id);
     layoutCurrent();
     world.enter();
     world.dirty = true;
@@ -60,6 +67,7 @@ export function engine(worlds: Record<string, World>, onScreen: (id: string) => 
     // Follow elapsed time, so a slow device shows fewer frames and not slower motion.
     const dt = Math.max(0, Math.min(0.5, (now - last) / 1000)); last = now;
     const began = performance.now();
+    if (!world || paused) { requestAnimationFrame(tick); return; }
     t = clamp(t + dt / 1.3);
     world.frame(now, dt, target);
     if (field) {
@@ -86,5 +94,10 @@ export function engine(worlds: Record<string, World>, onScreen: (id: string) => 
     requestAnimationFrame(tick);
   }
 
-  return { go, start: () => requestAnimationFrame(tick) };
+  return {
+    go,
+    // Reading pages cover the field, so stop drawing it.
+    pause(value: boolean) { paused = value; if (!value && world) world.dirty = true; },
+    start: () => requestAnimationFrame(tick),
+  };
 }

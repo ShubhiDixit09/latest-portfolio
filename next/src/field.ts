@@ -6,17 +6,24 @@ void main(){ float d = length(gl_PointCoord - 0.5); float a = v.a * smoothstep(0
 
 export class Field {
   data: Float32Array; // x, y, r, g, b, a, size
-  private gl: WebGLRenderingContext;
-  private res: WebGLUniformLocation;
-  private dpr: WebGLUniformLocation;
+  private gl: WebGLRenderingContext | null;
+  private flat: CanvasRenderingContext2D | null = null;
+  private res!: WebGLUniformLocation;
+  private dpr!: WebGLUniformLocation;
   private canvas: HTMLCanvasElement;
   readonly count: number;
 
   constructor(canvas: HTMLCanvasElement, count: number, additive: boolean) {
     this.canvas = canvas; this.count = count;
     const gl = canvas.getContext('webgl', { premultipliedAlpha: true });
-    if (!gl) throw new Error('no webgl');
     this.gl = gl;
+    this.data = new Float32Array(count * 7);
+    if (!gl) {
+      // No WebGL: draw the same points as small squares on a 2D canvas.
+      this.flat = canvas.getContext('2d');
+      if (!this.flat) throw new Error('no canvas');
+      return;
+    }
     const program = gl.createProgram()!;
     for (const [type, src] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]] as const) {
       const sh = gl.createShader(type)!;
@@ -24,7 +31,6 @@ export class Field {
     }
     gl.linkProgram(program); gl.useProgram(program);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    this.data = new Float32Array(count * 7);
     for (const [name, size, off] of [['p', 2, 0], ['c', 4, 2], ['s', 1, 6]] as const) {
       const at = gl.getAttribLocation(program, name);
       gl.enableVertexAttribArray(at);
@@ -39,12 +45,24 @@ export class Field {
   resize(w: number, h: number) {
     const dpr = Math.min(devicePixelRatio, 2);
     this.canvas.width = w * dpr; this.canvas.height = h * dpr;
+    if (!this.gl) { this.flat!.setTransform(dpr, 0, 0, dpr, 0, 0); return; }
     this.gl.viewport(0, 0, this.canvas.width, this.canvas.height);
     this.gl.uniform2f(this.res, w, h);
     this.gl.uniform1f(this.dpr, dpr);
   }
 
   draw() {
+    if (!this.gl) {
+      const ctx = this.flat!, d = this.data;
+      ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+      for (let o = 0; o < d.length; o += 7) {
+        if (d[o + 5] < 0.05) continue;
+        ctx.fillStyle = `rgba(${d[o + 2] * 255 | 0},${d[o + 3] * 255 | 0},${d[o + 4] * 255 | 0},${d[o + 5]})`;
+        const s = d[o + 6] * 0.75;
+        ctx.fillRect(d[o] - s / 2, d[o + 1] - s / 2, s, s);
+      }
+      return;
+    }
     this.gl.clear(this.gl.COLOR_BUFFER_BIT);
     this.gl.bufferData(this.gl.ARRAY_BUFFER, this.data, this.gl.DYNAMIC_DRAW);
     this.gl.drawArrays(this.gl.POINTS, 0, this.count);

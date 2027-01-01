@@ -13,17 +13,16 @@ export function home(): World {
     spread[i] = 8 + Math.random() ** 2 * 90;
     angle[i] = Math.random() * Math.PI * 2;
   }
-  let targets: Float32Array = new Float32Array(N * 2), r = 1, psi = 0, ticks = 0, active = false;
+  let targets: Float32Array = new Float32Array(N * 2), r = 1, psi = 0, ticks = 0;
 
   function disturb(x: number, y: number, radius: number) {
-    if (!active || still) return;
+    if (document.body.dataset.screen !== 'home' || still) return;
     for (let i = 0; i < N; i++)
       if (Math.hypot(targets[2 * i] - x, targets[2 * i + 1] - y) < radius)
         theta[i] = psi + (Math.random() - 0.5) * Math.PI * 1.9;
   }
   addEventListener('pointermove', e => disturb(e.clientX, e.clientY, 46));
   addEventListener('pointerdown', e => disturb(e.clientX, e.clientY, 90));
-  addEventListener('stationchange', () => { active = document.body.dataset.screen === 'home'; });
   $('#scatter').addEventListener('click', () => {
     for (let i = 0; i < N; i++) theta[i] = (Math.random() - 0.5) * Math.PI * 2;
   });
@@ -31,7 +30,7 @@ export function home(): World {
   return {
     dirty: false,
     layout() { targets = textTargets([...document.querySelectorAll<HTMLElement>('#name span')], N); },
-    enter() { active = true; },
+    enter() {},
     draw() {},
     frame(_now, dt, out) {
       const K = 4, steps = Math.max(1, Math.ceil(dt / 0.05));

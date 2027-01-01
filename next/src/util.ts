@@ -21,3 +21,14 @@ export interface World {
   dirty: boolean;
   draw(ctx: CanvasRenderingContext2D, now: number): void;
 }
+
+export function rng(seed: number) {
+  return () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+}
+export const boxOf = (s: string) => {
+  const r = $(s).getBoundingClientRect();
+  return { x: r.left, y: r.top, w: r.width, h: r.height };
+};
+export const font = (ctx: CanvasRenderingContext2D, size: number, weight = 600) => {
+  ctx.font = `${weight} ${size}px "Bricolage Grotesque Variable", sans-serif`;
+};

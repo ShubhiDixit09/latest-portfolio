@@ -1,8 +1,8 @@
 // One popup per project, each with its own address.
-import { el, outside, pathOf, type Work } from './work';
+import { el, outside, pathOf, type Record_, type Work } from './work';
 import { $ } from './util';
 
-export function popup(items: Work[], onClose: () => void) {
+export function popup(items: Work[], certificates: Record_['credentials'], onClose: () => void) {
   const dialog = $<HTMLDialogElement>('#project'), body = $('#project-body');
   const withPage = items.filter(w => w.group !== 'Open Source Contributions');
   let opener: HTMLElement | null = null, shown = '';
@@ -34,6 +34,25 @@ export function popup(items: Work[], onClose: () => void) {
     dialog.scrollTop = 0;
   }
 
+  function renderCertificate([title, issuer, date, image, kind, status, badge]: Record_['credentials'][number]) {
+    const full = (name: string) => `./assets/${name}.webp`;
+    body.replaceChildren(
+      el('p', { class: 'kind' }, `${kind} · ${status}`),
+      el('h2', { id: 'project-name', class: 'certificate-title' }, title),
+      el('p', {}, [issuer, date].filter(Boolean).join(' · ')),
+      el('img', { src: full(image), alt: `${title} certificate` }),
+      el('div', { class: 'actions' }, outside('Open full image', full(image), 'primary'), badge ? outside('View badge', full(badge), 'secondary') : ''),
+    );
+    dialog.scrollTop = 0;
+  }
+
+  function show(id: string, title: string, draw: () => void) {
+    if (id !== shown) draw();
+    shown = id;
+    document.title = `${title} — Shubhi Dixit`;
+    if (!dialog.open) { opener = document.activeElement as HTMLElement; dialog.showModal(); }
+  }
+
   // Paging replaces the history entry, so Close and Back return to where the visitor was.
   body.addEventListener('click', e => {
     const link = (e.target as Element).closest('.pager a');
@@ -44,13 +63,16 @@ export function popup(items: Work[], onClose: () => void) {
   $('#project-close').addEventListener('click', onClose);
 
   return {
-    has: (id: string) => withPage.some(w => w.id === id),
-    open(id: string) {
-      const w = withPage.find(p => p.id === id)!;
-      if (id !== shown) render(w);
-      shown = id;
-      document.title = `${w.name} — Shubhi Dixit`;
-      if (!dialog.open) { opener = document.activeElement as HTMLElement; dialog.showModal(); }
+    has: (kind: string, id: string) => (kind === 'certificate' ? certificates.some(c => c[3] === id)
+      : (kind === 'project' || kind === 'competition') && withPage.some(w => w.id === id)),
+    open(kind: string, id: string) {
+      if (kind === 'certificate') {
+        const c = certificates.find(x => x[3] === id)!;
+        show(id, c[0], () => renderCertificate(c));
+      } else {
+        const w = withPage.find(p => p.id === id)!;
+        show(id, w.name, () => render(w));
+      }
     },
     close() {
       if (!dialog.open) return;
