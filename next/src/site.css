@@ -150,8 +150,13 @@ dialog[open] { animation: rise .35s cubic-bezier(.2, .8, .2, 1); }
   #work-list li { grid-template-columns: 1fr; }
   #work-list div { grid-column: 1; grid-row: auto; justify-content: start; max-width: none; padding-top: 5px; }
 }
+/* Small screens keep everything on the opening screen and scroll to it. */
+@media (max-width: 900px), (max-height: 520px) {
+  #home { overflow-y: auto; align-content: safe end; pointer-events: auto; padding-top: 64px; }
+}
 @media (max-height: 700px) and (max-width: 900px) {
-  aside h2, aside p:not(.fine) { display: none; }
+  #home { gap: 2vh; }
+  #name { font-size: clamp(3.4rem, min(22vw, 13vh), 12rem); }
 }
 @media (prefers-reduced-motion: reduce) { *, dialog[open] { transition: none !important; animation: none !important; } }
 
@@ -270,8 +275,7 @@ html:not(.js) #home { opacity: 1; visibility: visible; }
   .card { left: 0; right: auto; top: 44px; bottom: 0; width: 48%; max-height: none; border-radius: 0 16px 16px 0; padding: 12px 14px; gap: 7px; align-content: start; }
   .card h1 { font-size: 1.6rem; }
   .stage, #mapbox { top: 50px; left: 51%; right: 10px; bottom: 8px; }
-  #home { grid-template-columns: 1fr; align-content: end; padding: 0 20px 10px; gap: 0; }
-  #home aside { display: none; }
+  #home { grid-template-columns: 1fr; align-content: safe end; padding: 52px 20px 12px; gap: 12px; }
   .eyebrow { margin-bottom: 4px; }
   #name { display: flex; gap: .24em; font-size: min(12.5vw, 30vh); }
   .line { margin: 10px 0; font-size: 1.05rem; }
@@ -280,4 +284,9 @@ html:not(.js) #home { opacity: 1; visibility: visible; }
   #stations li::before { top: 13px; }
   #stations a::before { top: 7px; }
   #train { top: 3px; }
+}
+@media (max-width: 360px) {
+  header { padding-inline: 10px; gap: 6px; }
+  header nav { gap: 7px; font-size: .76rem; white-space: nowrap; }
+  .brand { font-size: .8rem; }
 }

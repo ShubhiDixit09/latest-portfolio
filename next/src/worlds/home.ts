@@ -18,7 +18,7 @@ export function home(): World {
   function disturb(x: number, y: number, radius: number) {
     if (document.body.dataset.screen !== 'home' || still) return;
     for (let i = 0; i < N; i++)
-      if (Math.hypot(targets[2 * i] - x, targets[2 * i + 1] - y) < radius)
+      if (Math.hypot(targets[2 * i] - x, targets[2 * i + 1] + at - $('#home').scrollTop - y) < radius)
         theta[i] = psi + (Math.random() - 0.5) * Math.PI * 1.9;
   }
   addEventListener('pointermove', e => disturb(e.clientX, e.clientY, 46));
@@ -27,9 +27,13 @@ export function home(): World {
     for (let i = 0; i < N; i++) theta[i] = (Math.random() - 0.5) * Math.PI * 2;
   });
 
+  let at = 0;
   return {
     dirty: false,
-    layout() { targets = textTargets([...document.querySelectorAll<HTMLElement>('#name span')], N); },
+    layout() {
+      at = $('#home').scrollTop;
+      targets = textTargets([...document.querySelectorAll<HTMLElement>('#name span')], N);
+    },
     enter() {},
     draw() {},
     frame(_now, dt, out) {
@@ -41,11 +45,13 @@ export function home(): World {
         for (let i = 0; i < N; i++) theta[i] += (omega[i] + K * r * Math.sin(psi - theta[i])) * dt / steps;
       }
       const size = innerWidth < 700 ? 2.7 : 4.3;
+      // The points stay on the letters when the opening screen is scrolled.
+      const lift = at - $('#home').scrollTop;
       for (let i = 0; i < N; i++) {
         // Zero offset when a point is in phase with the rest.
         const rel = theta[i] - psi, ox = (Math.cos(rel) - 1) * spread[i], oy = Math.sin(rel) * spread[i];
         const ca = Math.cos(angle[i]), sa = Math.sin(angle[i]);
-        put(out, i, targets[2 * i] + ox * ca - oy * sa, targets[2 * i + 1] + ox * sa + oy * ca, COLOURS[i % 4], 1, size);
+        put(out, i, targets[2 * i] + ox * ca - oy * sa, targets[2 * i + 1] + lift + ox * sa + oy * ca, COLOURS[i % 4], 1, size);
       }
       if (ticks++ % 6 === 0) $('#sync').textContent = r.toFixed(3);
     },
