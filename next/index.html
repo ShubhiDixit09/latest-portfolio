@@ -1,9 +1,108 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Stage 1: three directions</title>
-<style>body{font:18px/1.6 system-ui,sans-serif;max-width:40rem;margin:10vh auto;padding:0 20px}a{display:block;padding:14px 0;border-top:1px solid #ccc}</style></head>
-<body><h1>Three directions</h1>
-<a href="./night.html">A. Night survey: Delhi after dark</a>
-<a href="./plate.html">B. Plates: a mathematics book</a>
-<a href="./line.html">C. The line: the site as a metro route</a>
-</body></html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Shubhi Dixit, Computer Science student at DTU. I build full-stack tools and test how AI behaves.">
+<meta name="theme-color" content="#17184a">
+<title>Shubhi Dixit — Project portfolio</title>
+</head>
+<body>
+<canvas id="map" role="img" aria-label="Drawing for the current station. The text panel beside it gives the same figures."></canvas>
+<canvas id="field" aria-hidden="true"></canvas>
+<header>
+  <a class="brand" href="#home">Shubhi Dixit</a>
+  <nav aria-label="Main">
+    <button type="button" data-work>All work</button>
+    <a href="./assets/shubhi-dixit-resume.pdf" target="_blank" rel="noopener">Resume</a>
+    <a href="mailto:shubhi.dixit.dtu@gmail.com">Email</a>
+  </nav>
+</header>
+
+<main>
+<section id="home" class="screen">
+  <div class="hello">
+    <p class="eyebrow">Computer Science · DTU ’29</p>
+    <h1 id="name"><span>Shubhi</span><span>Dixit</span></h1>
+    <p class="line">I build full-stack tools and test how AI behaves.</p>
+    <div class="actions">
+      <a class="primary" href="#taal">Ride to TAAL</a>
+      <button type="button" class="secondary" data-work>See all work</button>
+      <button type="button" id="scatter">Scatter the lights</button>
+    </div>
+  </div>
+  <aside>
+    <h2>What I’m working on</h2>
+    <p>I approach software with an engineer’s attention to how it works and a researcher’s curiosity about why. I build systems end to end, test the assumptions behind them, and use what I learn to make them more reliable.</p>
+    <p class="fine">7,120 points, one for each mapped lamp in the CHIRAAG night-walking pilot. Move through my name. Sync <b id="sync">1.000</b></p>
+  </aside>
+</section>
+
+<section id="taal" class="screen" aria-labelledby="taal-name">
+  <div id="taalbox" aria-hidden="true"></div>
+  <div class="card">
+    <h2 id="taal-name">TAAL</h2>
+    <p class="notice">A show ends and 6,000 people leave the Red Fort at once. Ask some of them to wait, and watch the queue shrink.</p>
+    <label for="t-share">Visitors who agree to stagger <output id="t-share-value">0%</output></label>
+    <input id="t-share" type="range" min="0" max="80" step="5" value="0">
+    <dl class="readout">
+      <div><dt>Busiest minute</dt><dd id="t-inflow">–</dd></div>
+      <div><dt>Longest queue</dt><dd id="t-queue">–</dd></div>
+      <div><dt>Longest wait</dt><dd id="t-wait">–</dd></div>
+      <div><dt>Decision-Phase Index</dt><dd id="t-index">–</dd></div>
+      <div><dt>In queue at <span id="t-clock">21:00</span></dt><dd id="t-now">–</dd></div>
+    </dl>
+    <p class="key"><span style="--k:#ff805c">Leaving now</span><span style="--k:#7fd6be">Agreed to wait</span></p>
+    <div class="actions">
+      <a class="primary" href="https://taal-uznh.onrender.com/" target="_blank" rel="noopener noreferrer">Try it</a>
+      <a class="secondary" href="https://github.com/ShubhiDixit09/taal" target="_blank" rel="noopener noreferrer">See the repo</a>
+      <a class="secondary" href="#project/taal">Details</a>
+      <button type="button" id="t-pause">Pause</button>
+    </div>
+    <p class="fine">Simplified from TAAL’s model with synthetic data: a 150-per-minute gate and four waves, 12 minutes apart. Those who agree leave 18 minutes later on average. The live app may take a few seconds to wake. Team project.</p>
+  </div>
+</section>
+
+<section id="chiraag" class="screen" aria-labelledby="chiraag-name">
+  <div id="mapbox" aria-hidden="true"></div>
+  <div class="card">
+    <h2 id="chiraag-name">CHIRAAG</h2>
+    <p class="notice">Allow a few more steps and watch the route leave the dark streets.</p>
+    <label for="detour">How much extra walking is OK? <output id="detour-value">0%</output></label>
+    <input id="detour" type="range" min="0" max="20" step="1" value="0">
+    <dl class="readout">
+      <div><dt>Walk</dt><dd id="r-length">–</dd></div>
+      <div><dt>Unlit, estimated</dt><dd id="r-unlit">–</dd></div>
+      <div><dt>Unlit avoided</dt><dd id="r-avoided">–</dd></div>
+      <div><dt>Extra distance</dt><dd id="r-extra">–</dd></div>
+      <div><dt>Not surveyed</dt><dd id="r-unknown">–</dd></div>
+    </dl>
+    <p class="key"><span style="--k:#ffd27a">Route for you</span><span style="--k:#8f8cc4">Shortest</span><span style="--k:#05030f">Mostly unlit</span><span class="dashed" style="--k:#7476c0">Not surveyed</span></p>
+    <div class="actions">
+      <a class="primary" href="https://chiraag-shubhidixit09.vercel.app/" target="_blank" rel="noopener noreferrer">Try it</a>
+      <a class="secondary" href="https://github.com/ShubhiDixit09/chiraag-ig" target="_blank" rel="noopener noreferrer">See the repo</a>
+      <a class="secondary" href="#project/chiraag">Details</a>
+      <button type="button" id="shuffle">Another destination</button>
+      <button type="button" id="reset">Reset</button>
+    </div>
+    <p class="fine">Archived 4 September 2026 pilot data, not live lighting or a safety guarantee. Unsurveyed road counts as 25% unlit, the survey average. The demo also tries stronger weights than the app’s night setting. Tap a junction to move B. Map data © OpenStreetMap contributors. Team project.</p>
+  </div>
+</section>
+</main>
+
+<nav id="line" aria-label="Projects on the line">
+  <div class="track"><span id="train" aria-hidden="true"></span><ol id="stations"></ol></div>
+</nav>
+
+<dialog id="work" aria-labelledby="work-title">
+  <div class="dialog-head"><h2 id="work-title">All work</h2><form method="dialog"><button class="secondary">Close</button></form></div>
+  <ul id="work-list"></ul>
+</dialog>
+<dialog id="project" aria-labelledby="project-name">
+  <button type="button" id="project-close" class="secondary" autofocus>Close</button>
+  <div id="project-body"></div>
+</dialog>
+<noscript><p class="noscript">This preview needs JavaScript. <a href="https://github.com/ShubhiDixit09">Browse my projects on GitHub</a>.</p></noscript>
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>

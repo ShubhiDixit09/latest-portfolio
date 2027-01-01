@@ -1,16 +1,22 @@
-# Rebuild previews
+# Portfolio rebuild (Stage 2)
 
-Stage 1: three directions for the new portfolio. The live site at the repository root is unchanged.
+Direction A, "Night survey", with a Delhi metro line as the way between projects.
 
-```powershell
-npm install --prefix next
+```sh
+npm install
+npm run dev     # copies content from ../data.js first, then serves
+npm run build   # type-checks and writes dist/
 ```
 
-```powershell
-npm run dev --prefix next -- --port 5173
-```
+Built: the opening, the TAAL and CHIRAAG stations, the move between them, a popup with its own
+address for every project and Kaggle entry, and the "All work" list. Still to do: the other
+stations, certificates, achievements, skills, about, contact, and a page that works without JavaScript.
 
-Open `/night.html`, `/plate.html` or `/line.html`. Screenshots are in `docs/stage1/`.
+Content comes from `../data.js`, `../case-notes.js` and `../contributions.js`, in the same order.
+`node scripts/build-data.mjs <path to chiraag_data.sql>` regenerates the CHIRAAG street data.
 
-- `scripts/build-data.mjs` builds `public/work.json` from the site's data files (same content, same order). Given the path to `chiraag_data.sql` from the `chiraag-ig` repository, it also rebuilds `public/chiraag.json`.
-- Map data © OpenStreetMap contributors. Lamp positions come from the CHIRAAG pilot snapshot of 4 September 2026.
+- TAAL: arrival, queue and Decision-Phase Index formulas follow `backend/simulation.py` in the taal repository,
+  simplified, with its synthetic "event conclusion" scenario.
+- CHIRAAG: archived pilot data of 4 September 2026. Map data © OpenStreetMap contributors.
+
+GitHub Pages still publishes the root of `main`; nothing here changes the live site.
