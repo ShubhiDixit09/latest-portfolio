@@ -3,7 +3,7 @@ import { textTargets } from '../field';
 import { $, N, boxOf, put, rng, still, type Rgb, type World } from '../util';
 import type { Record_ } from '../work';
 
-const GOLD: Rgb[] = [[255, 208, 110], [255, 180, 80], [255, 232, 170]];
+const GOLD: Rgb[] = [[184, 112, 0], [148, 90, 0], [214, 138, 10]];
 
 export function record(data: Record_): World {
   const word = $('#r-word');

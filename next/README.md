@@ -43,3 +43,9 @@ workflow is unchanged, and the site reads its calendar straight from `main`.
 - Devices with four cores or fewer and 4 GB or less draw every second point.
 
 To try the production build: `npm run build`, then `npm run preview`.
+
+## Stage 5
+
+- The train on the metro line can be held and slid; letting go stops at the nearest station.
+- Light colour theme. Station colours are darkened for contrast.
+- The opening panel is "What I’m working on" alone, at a larger size.

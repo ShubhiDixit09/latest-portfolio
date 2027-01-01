@@ -3,7 +3,7 @@ import { adjacency, candidates, within, type Graph, type Route } from '../route'
 import { $, N, clamp, ease, put, still, type Rgb, type World } from '../util';
 
 type Data = Graph & { lamps: number[]; journey: [number, number] };
-const LAMP: Rgb = [255, 190, 92];
+const LAMP: Rgb = [214, 128, 0];
 
 export function chiraag(): World {
   let map: Data | null = null, adj: ReturnType<typeof adjacency>, order: number[] = [];
@@ -110,9 +110,9 @@ export function chiraag(): World {
         ctx.setLineDash([]);
       };
       const groups: [string, number, number[], (d: number) => boolean][] = [
-        ['#4a4d9a', 1, [], d => d >= 0 && d < 0.5],
-        ['#37387a', 1, [2, 5], d => d < 0],
-        ['#0b0820', 3.5, [], d => d >= 0.5],
+        ['#a4a9d2', 1, [], d => d >= 0 && d < 0.5],
+        ['#b9bdde', 1, [2, 5], d => d < 0],
+        ['#3a3d63', 3.5, [], d => d >= 0.5],
       ];
       for (const [style, width, dash, test] of groups) {
         ctx.strokeStyle = style; ctx.lineWidth = width; ctx.setLineDash(dash);
@@ -122,14 +122,14 @@ export function chiraag(): World {
       }
       ctx.setLineDash([]);
       const upto = still ? 1 : ease(clamp((now - drawStart) / 700));
-      ctx.strokeStyle = '#8f8cc4'; ctx.lineWidth = 3; routePath(routes[0], 1);
+      ctx.strokeStyle = '#5a5e9a'; ctx.lineWidth = 3; routePath(routes[0], 1);
       ctx.save();
-      ctx.shadowColor = ctx.strokeStyle = '#ffd27a'; ctx.shadowBlur = 18; ctx.lineWidth = 6;
+      ctx.shadowColor = ctx.strokeStyle = '#f3a21b'; ctx.shadowBlur = 18; ctx.lineWidth = 6;
       if (upto > 0) routePath(chosen, upto);
       ctx.restore();
       for (const [n, label] of [[origin, 'A'], [dest, 'B']] as const) {
         const [x, y] = project(...map.nodes[n]);
-        ctx.fillStyle = '#ff5d7d'; ctx.beginPath(); ctx.arc(x, y, 11, 0, 7); ctx.fill();
+        ctx.fillStyle = '#e6395f'; ctx.beginPath(); ctx.arc(x, y, 11, 0, 7); ctx.fill();
         ctx.fillStyle = '#fff'; ctx.font = '700 12px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillText(label, x, y + 0.5);
       }

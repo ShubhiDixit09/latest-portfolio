@@ -12,7 +12,7 @@ const BOTH = { off: column(4), on: column(5) };
 const changedTo = (right: boolean) => RATIONALE.on.flatMap((ok, q) => (ok === right && RATIONALE.off[q] !== right ? [q + 1] : [])).join(' and ');
 // The first prototype has totals only.
 const FIRST = [12, 8, 3];
-const RIGHT: Rgb = [190, 160, 255], WRONG: Rgb = [96, 92, 160], GAINED: Rgb = [127, 240, 200], LOST: Rgb = [255, 93, 125];
+const RIGHT: Rgb = [106, 61, 200], WRONG: Rgb = [170, 172, 204], GAINED: Rgb = [10, 145, 100], LOST: Rgb = [214, 40, 84];
 const ROWS = ['Answer', 'Rationale', 'Both'];
 
 export function grove(): World {
@@ -67,7 +67,7 @@ export function grove(): World {
     },
     draw(ctx) {
       font(ctx, 14);
-      ctx.fillStyle = '#c9c5f0'; ctx.textAlign = 'left';
+      ctx.fillStyle = '#50547d'; ctx.textAlign = 'left';
       ROWS.forEach((name, row) => ctx.fillText(name, box.x, box.y + (row * box.h) / 3 + 16));
     },
   };

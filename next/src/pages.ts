@@ -55,9 +55,6 @@ export function pages(items: Work[], data: Record_) {
       el('p', {}, w.summary),
       el('div', { class: 'links' }, ...w.links.map(([label, url]) => outside(label, url))))));
 
-  // The first three stations, within reach of the opening screen.
-  $('#start').append(...all.filter(w => STOPS.includes(w.id)).slice(0, 3).map(w => el('a', { href: `#${w.id}` }, el('b', {}, w.name), el('span', {}, w.summary))));
-
   const live = new Image();
   live.addEventListener('load', () => $<HTMLImageElement>('#activity').src = live.src, { once: true });
   live.src = 'https://raw.githubusercontent.com/ShubhiDixit09/latest-portfolio/main/assets/github-activity.svg';

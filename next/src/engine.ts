@@ -5,7 +5,7 @@ import { $, N, STRIDE, clamp, ease, still, type World } from './util';
 export function engine(load: Record<string, () => Promise<World>>, onScreen: (id: string) => void) {
   const canvas = $<HTMLCanvasElement>('#map'), ctx = canvas.getContext('2d')!;
   let field: Field | null = null;
-  try { field = new Field($<HTMLCanvasElement>('#field'), N, true); }
+  try { field = new Field($<HTMLCanvasElement>('#field'), N, false); }
   catch { document.body.classList.add('no-field'); }
 
   const target = new Float32Array(N * STRIDE), from = new Float32Array(N * STRIDE);
