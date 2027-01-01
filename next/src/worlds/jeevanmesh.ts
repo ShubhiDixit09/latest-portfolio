@@ -2,7 +2,7 @@
 // and when the ridge cuts the radio, one drone carries their messages across.
 import { $, N, boxOf, font, put, rng, still, type Rgb, type World } from '../util';
 
-const TEAL: Rgb = [110, 226, 232], AMBER: Rgb = [255, 190, 92], ROCK: Rgb = [122, 112, 176], WHITE: Rgb = [244, 239, 255];
+const TEAL: Rgb = [8, 128, 140], AMBER: Rgb = [214, 128, 0], ROCK: Rgb = [138, 128, 176], WHITE: Rgb = [24, 27, 66];
 const DRONES = 5, PER_DRONE = 420, TRAIL = 2400, CAMP = 500, PACKETS = 900;
 type P = { x: number; y: number };
 
@@ -104,7 +104,7 @@ export function jeevanmesh(): World {
       else { link(camp, pos[2]); link(pos[0], pos[1]); }
       ctx.setLineDash([]);
       const size = Math.max(8, Math.min(box.w, box.h) * 0.035);
-      font(ctx, 12); ctx.textAlign = 'center'; ctx.fillStyle = '#f4efff';
+      font(ctx, 12); ctx.textAlign = 'center'; ctx.fillStyle = '#181b42';
       pos.forEach((p, d) => { const u = at(p.x, p.y); ctx.fillText(names[d], u.x, u.y - size - 8); });
       const c = at(camp.x, camp.y); ctx.fillText('Camp', c.x, c.y - size * 1.7 - 8);
       world.dirty = true;

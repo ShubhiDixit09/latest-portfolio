@@ -2,7 +2,7 @@
 import { textTargets } from '../field';
 import { $, N, put, still, type Rgb, type World } from '../util';
 
-const COLOURS: Rgb[] = [[255, 178, 74], [255, 196, 110], [255, 166, 60], [186, 214, 255]];
+const COLOURS: Rgb[] = [[52, 56, 180], [59, 64, 196], [66, 72, 204], [224, 134, 0]];
 
 export function home(): World {
   const theta = new Float32Array(N), omega = new Float32Array(N), spread = new Float32Array(N), angle = new Float32Array(N);
@@ -40,7 +40,7 @@ export function home(): World {
         r = Math.hypot(sx, sy) / N; psi = Math.atan2(sy, sx);
         for (let i = 0; i < N; i++) theta[i] += (omega[i] + K * r * Math.sin(psi - theta[i])) * dt / steps;
       }
-      const size = innerWidth < 700 ? 3 : 3.6;
+      const size = innerWidth < 700 ? 2.7 : 4.3;
       for (let i = 0; i < N; i++) {
         // Zero offset when a point is in phase with the rest.
         const rel = theta[i] - psi, ox = (Math.cos(rel) - 1) * spread[i], oy = Math.sin(rel) * spread[i];

@@ -1,6 +1,6 @@
 // A few thousand points drawn with WebGL. Positions are CSS pixels.
 const VERT = `attribute vec2 p; attribute vec4 c; attribute float s; uniform vec2 res; uniform float dpr; varying vec4 v;
-void main(){ vec2 n = p / res * 2.0 - 1.0; gl_Position = vec4(n.x, -n.y, 0.0, 1.0); gl_PointSize = s * dpr; v = c; }`;
+void main(){ vec2 n = p / res * 2.0 - 1.0; gl_Position = vec4(n.x, -n.y, 0.0, 1.0); gl_PointSize = s * dpr * 1.3; v = vec4(c.rgb, min(1.0, c.a * 1.25)); }`;
 const FRAG = `precision mediump float; varying vec4 v;
 void main(){ float d = length(gl_PointCoord - 0.5); float a = v.a * smoothstep(0.5, 0.22, d); if (a < 0.01) discard; gl_FragColor = vec4(v.rgb * a, a); }`;
 
@@ -64,7 +64,7 @@ export class Field {
       for (let o = 0; o < d.length; o += 7 * EVERY) {
         if (d[o + 5] < 0.05) continue;
         ctx.fillStyle = `rgba(${d[o + 2] * 255 | 0},${d[o + 3] * 255 | 0},${d[o + 4] * 255 | 0},${d[o + 5]})`;
-        const s = d[o + 6] * 0.75;
+        const s = d[o + 6];
         ctx.fillRect(d[o] - s / 2, d[o + 1] - s / 2, s, s);
       }
       return;

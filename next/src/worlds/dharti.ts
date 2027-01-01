@@ -3,7 +3,7 @@ import { $, N, boxOf, font, put, rng, still, type Rgb, type World } from '../uti
 
 const SEGMENTS = 40; // 4 km
 const DOCS = ['Gazette notification', 'Survey sketch', 'Payment advice', 'Possession record'];
-const ROAD: Rgb = [140, 226, 170], CUT: Rgb = [255, 93, 125], BEYOND: Rgb = [122, 120, 190];
+const ROAD: Rgb = [18, 138, 85], CUT: Rgb = [214, 40, 84], BEYOND: Rgb = [140, 144, 190];
 const PER = N / SEGMENTS;
 
 // The sweep from DHARTI's pci_engine: the longest unbroken ready run over the corridor length.
@@ -89,14 +89,14 @@ export function dharti(): World {
         ctx.beginPath(); ctx.moveTo(x, a.y + a.h / 2); ctx.bezierCurveTo(x + side * bulge, a.y + a.h / 2, x + side * bulge, b.y + b.h / 2, x, b.y + b.h / 2); ctx.stroke();
       }
       seg.forEach((s, k) => {
-        ctx.strokeStyle = 'rgba(201,197,240,.55)'; ctx.lineWidth = 1.5;
+        ctx.strokeStyle = 'rgba(80,84,125,.5)'; ctx.lineWidth = 1.5;
         line(s.x, s.y - 5, s.x + s.w, s.y - 5); line(s.x, s.y + s.h + 5, s.x + s.w, s.y + s.h + 5);
-        ctx.setLineDash([9, 9]); ctx.strokeStyle = 'rgba(244,239,255,.4)'; line(s.x, s.y + s.h / 2, s.x + s.w, s.y + s.h / 2); ctx.setLineDash([]);
+        ctx.setLineDash([9, 9]); ctx.strokeStyle = 'rgba(80,84,125,.35)'; line(s.x, s.y + s.h / 2, s.x + s.w, s.y + s.h / 2); ctx.setLineDash([]);
         ctx.strokeStyle = 'rgba(150,146,214,.3)'; ctx.lineWidth = 1; line(s.x, s.y - 5, s.x, s.y + s.h + 5);
-        if (k === selected) { ctx.strokeStyle = '#f4efff'; ctx.lineWidth = 2.5; ctx.strokeRect(s.x + 1, s.y - 9, s.w - 2, s.h + 18); }
+        if (k === selected) { ctx.strokeStyle = '#181b42'; ctx.lineWidth = 2.5; ctx.strokeRect(s.x + 1, s.y - 9, s.w - 2, s.h + 18); }
         if (k % cols === 0) {
           const right = Math.floor(k / cols) % 2;
-          ctx.fillStyle = '#c9c5f0'; ctx.textAlign = right ? 'right' : 'left';
+          ctx.fillStyle = '#50547d'; ctx.textAlign = right ? 'right' : 'left';
           ctx.fillText(`${(k / 10).toFixed(1)} km`, right ? s.x + s.w : s.x, s.y - 15);
         }
       });

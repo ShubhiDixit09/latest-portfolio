@@ -2,7 +2,7 @@
 import { GATE, GAP, HORIZON, PEAK_AT, SPREAD, VISITORS, WAVES, run } from '../taal-model';
 import { $, N, put, still, type Rgb, type World } from '../util';
 
-const INSIDE: Rgb = [214, 96, 86], WAITING: Rgb = [255, 128, 92], LATER: Rgb = [127, 214, 190], GONE: Rgb = [255, 214, 150], WALL: Rgb = [150, 146, 214];
+const INSIDE: Rgb = [170, 62, 52], WAITING: Rgb = [214, 72, 38], LATER: Rgb = [10, 132, 106], GONE: Rgb = [196, 126, 20], WALL: Rgb = [110, 114, 114];
 const WALK = 4; // sim minutes from the fort to the gate, and from the gate to the metro
 
 // Inverse normal CDF (Acklam's approximation), so departure times follow the same pulse.
@@ -127,12 +127,12 @@ export function taal(): World {
       const X = (t: number) => x + (t / end) * w, Y = (v: number) => top + height - (v / max) * height;
       ctx.font = '600 13px "Bricolage Grotesque Variable", sans-serif';
       ctx.textBaseline = 'alphabetic';
-      ctx.fillStyle = '#c9c5f0';
+      ctx.fillStyle = '#50547d';
       // The fort's battlements along the top of the crowd.
       const wall = w * 0.24, merlon = wall / 12, base = box.y + 30;
       ctx.beginPath(); ctx.moveTo(x - 6, box.y + crowdH); ctx.lineTo(x - 6, base); ctx.lineTo(x, base);
       for (let i = 0; i < 12; i += 2) { const a = x + i * merlon; ctx.lineTo(a, base - 9); ctx.quadraticCurveTo(a + merlon / 2, base - 15, a + merlon, base - 9); ctx.lineTo(a + merlon, base); ctx.lineTo(a + 2 * merlon, base); }
-      ctx.strokeStyle = 'rgba(255,138,112,.8)'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.strokeStyle = 'rgba(189,59,36,.8)'; ctx.lineWidth = 2; ctx.stroke();
       ctx.textAlign = 'left';
       ctx.fillText('Red Fort', x, box.y + 10);
       ctx.fillText('Gate', x + w * 0.66 - 14, box.y + 10);
@@ -148,13 +148,13 @@ export function taal(): World {
         ctx.fillStyle = fill; ctx.fill();
         ctx.setLineDash(dash); ctx.strokeStyle = stroke; ctx.lineWidth = 2; ctx.stroke(); ctx.setLineDash([]);
       };
-      area(unison.arrivals, 'rgba(214,96,86,.14)', 'rgba(255,150,130,.55)', [4, 4]);
-      area(result.arrivals, 'rgba(255,190,92,.28)', '#ffbe5c', []);
-      ctx.strokeStyle = '#9fd0ff'; ctx.lineWidth = 1.5;
+      area(unison.arrivals, 'rgba(170,62,52,.10)', 'rgba(170,62,52,.55)', [4, 4]);
+      area(result.arrivals, 'rgba(243,162,27,.28)', '#c97a00', []);
+      ctx.strokeStyle = '#1d5bbf'; ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.moveTo(x, Y(GATE)); ctx.lineTo(x + w, Y(GATE)); ctx.stroke();
-      ctx.fillStyle = '#9fd0ff'; ctx.textAlign = 'right';
+      ctx.fillStyle = '#1d5bbf'; ctx.textAlign = 'right';
       ctx.fillText(`Gate capacity ${GATE}/min`, x + w, Y(GATE) - 6);
-      ctx.strokeStyle = '#f4efff'; ctx.lineWidth = 1;
+      ctx.strokeStyle = '#181b42'; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(X(clock), top); ctx.lineTo(X(clock), top + height); ctx.stroke();
     },
   };

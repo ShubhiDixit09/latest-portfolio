@@ -2,7 +2,7 @@
 import type { Ask, Lesson, Reply } from './chronosync.worker';
 import { $, N, boxOf, font, put, rng, still, type Rgb, type World } from '../util';
 
-const COLOURS: Record<string, Rgb> = { blue: [130, 180, 255], amber: [255, 196, 100], sage: [150, 220, 160], violet: [190, 160, 255], sand: [226, 200, 160], rose: [255, 150, 180] };
+const COLOURS: Record<string, Rgb> = { blue: [46, 104, 208], amber: [204, 124, 0], sage: [34, 138, 74], violet: [112, 72, 204], sand: [150, 112, 56], rose: [196, 58, 104] };
 const CLASH: Rgb = [255, 70, 90];
 
 export function chronosync(): World {
@@ -107,7 +107,7 @@ export function chronosync(): World {
     },
     draw(ctx) {
       const { w, h } = cell();
-      font(ctx, 12); ctx.fillStyle = '#c9c5f0'; ctx.strokeStyle = 'rgba(150,146,214,.25)'; ctx.lineWidth = 1;
+      font(ctx, 12); ctx.fillStyle = '#50547d'; ctx.strokeStyle = 'rgba(150,146,214,.25)'; ctx.lineWidth = 1;
       ctx.textAlign = 'center';
       days.forEach((d, i) => ctx.fillText(d.slice(0, 3), box.x + side + i * w + w / 2, box.y + 12));
       ctx.textAlign = 'left';
@@ -116,7 +116,7 @@ export function chronosync(): World {
         ctx.fillText(s, box.x, y + h / 2 + 4);
         for (let d = 0; d < days.length; d++) ctx.strokeRect(box.x + side + d * w + 1, y, w - 2, h);
       });
-      if (picked >= 0) { const r = rects[picked]; ctx.strokeStyle = '#f4efff'; ctx.lineWidth = 3; ctx.strokeRect(r.x - 2, r.y - 2, r.w + 4, r.h + 4); }
+      if (picked >= 0) { const r = rects[picked]; ctx.strokeStyle = '#181b42'; ctx.lineWidth = 3; ctx.strokeRect(r.x - 2, r.y - 2, r.w + 4, r.h + 4); }
     },
   };
   return world;

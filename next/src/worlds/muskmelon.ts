@@ -4,7 +4,7 @@ import { $, N, boxOf, font, put, rng, type Rgb, type World } from '../util';
 
 type Rec = { d: string; k?: string; text?: string; source?: string };
 const LANES = [['ai', 'AI'], ['mars', 'Mars'], ['crypto', 'Crypto'], ['', 'Other']];
-const KNOWN: Rgb = [196, 232, 112], PICK: Rgb = [255, 255, 255], LATER: Rgb = [104, 100, 170];
+const KNOWN: Rgb = [90, 128, 0], PICK: Rgb = [24, 27, 66], LATER: Rgb = [158, 160, 196];
 const month = (d: string) => (+d.slice(0, 4) - 2010) * 12 + +d.slice(5, 7) - 1;
 const LAST = 15 * 12 + 11;
 
@@ -60,15 +60,15 @@ export function muskmelon(): World {
       font(ctx, 13);
       ctx.textAlign = 'left';
       LANES.forEach(([id, name], l) => {
-        ctx.fillStyle = id === topic ? '#f4efff' : '#8f8cc4';
+        ctx.fillStyle = id === topic ? '#181b42' : '#6d7099';
         ctx.fillText(name, box.x, Y(l) + 4);
         ctx.strokeStyle = 'rgba(150,146,214,.2)'; ctx.lineWidth = 1;
         ctx.beginPath(); ctx.moveTo(X(0), Y(l)); ctx.lineTo(X(LAST), Y(l)); ctx.stroke();
       });
       const x = X(+slider.value);
-      ctx.strokeStyle = '#c4e870'; ctx.lineWidth = 2;
+      ctx.strokeStyle = '#5a8000'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(x, box.y); ctx.lineTo(x, box.y + box.h - 24); ctx.stroke();
-      ctx.fillStyle = '#8f8cc4'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#6d7099'; ctx.textAlign = 'center';
       for (const year of [2010, 2015, 2020, 2025]) ctx.fillText(String(year), X((year - 2010) * 12), box.y + box.h + 8);
     },
   };
