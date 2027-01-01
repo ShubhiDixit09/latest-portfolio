@@ -7,4 +7,5 @@ node_modules/
 next/node_modules/
 next/dist/
 next/public/work.json
+next/public/record.json
 next/public/assets/

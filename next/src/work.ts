@@ -6,7 +6,13 @@ export type Work = {
     detail?: { heading: string; caption?: string; metrics?: [string, string][]; measures?: [string, number, number][] };
   };
 };
+export type Record_ = {
+  milestones: [string, string, string, string][];
+  // title, issuer, date, image, kind, status, badge image
+  credentials: [string, string, string, string, string, string, string?][];
+};
 export const work: Promise<Work[]> = fetch('./work.json').then(r => r.json());
+export const recordData: Promise<Record_> = fetch('./record.json').then(r => r.json());
 export const pathOf = (w: Work) => `#${w.group === 'Kaggle Competitions' ? 'competition' : 'project'}/${w.id}`;
 
 type Child = Node | string | null | undefined | false;
