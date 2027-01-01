@@ -26,6 +26,7 @@ summary::after { content: ' ▾'; }
 
 .screen { position: fixed; inset: 0 0 var(--line-h); z-index: 2; pointer-events: none; transition: opacity .45s, visibility .45s; }
 .screen :is(a, button, input, label, .card, aside, p, h1, h2, dl) { pointer-events: auto; }
+.screen.on { transition: opacity .45s; } /* visible at once, so it can take focus */
 .screen:not(.on), body[data-page] .screen { opacity: 0; visibility: hidden; }
 body[data-page] :is(canvas#map, canvas#field) { visibility: hidden; }
 
@@ -45,16 +46,16 @@ aside p { line-height: 1.5; color: var(--soft); }
 .secondary { border-color: #8e8ad0; }
 .primary:hover { background: #ffd28e; }
 .secondary:hover { background: #34337a; }
-.fine { font-size: .74rem; line-height: 1.5; color: var(--soft); }
+.fine { font-size: .78rem; line-height: 1.5; color: var(--soft); }
 
 .card { position: absolute; left: clamp(12px, 3vw, 40px); bottom: 14px; width: min(430px, 40vw); max-height: calc(100% - 74px); overflow-y: auto; display: grid; gap: 12px; padding: 22px; border-radius: 22px; background: rgb(28 28 82 / .94); }
-.card h2 { font-size: 3rem; line-height: .95; font-weight: 800; color: var(--accent); }
-#taal .card h2 { color: #ff8a70; }
-#dharti .card h2 { color: #8ce2aa; }
-#muskmelon .card h2 { color: #c4e870; }
-#grove-vcr .card h2 { color: #bea0ff; }
-#jeevanmesh .card h2 { color: #6ee2e8; }
-#chronosync .card h2 { color: #82b4ff; }
+.card h1 { font-size: 3rem; line-height: .95; font-weight: 800; color: var(--accent); }
+#taal .card h1 { color: #ff8a70; }
+#dharti .card h1 { color: #8ce2aa; }
+#muskmelon .card h1 { color: #c4e870; }
+#grove-vcr .card h1 { color: #bea0ff; }
+#jeevanmesh .card h1 { color: #6ee2e8; }
+#chronosync .card h1 { color: #82b4ff; }
 .notice { font-size: 1rem; line-height: 1.4; }
 label { font-size: .95rem; }
 output { font-weight: 800; color: var(--accent); }
@@ -135,7 +136,7 @@ dialog[open] { animation: rise .35s cubic-bezier(.2, .8, .2, 1); }
   aside p { font-size: .88rem; }
   aside p.fine { font-size: .72rem; }
   .card { left: 0; right: 0; bottom: 0; width: auto; max-height: 56%; border-radius: 20px 20px 0 0; padding: 16px; gap: 9px; }
-  .card h2 { font-size: 2rem; }
+  .card h1 { font-size: 2rem; }
   .card .notice { font-size: .92rem; }
   #mapbox { top: 62px; left: 12px; right: 12px; bottom: 58%; }
   .stage { top: 62px; left: 14px; right: 14px; bottom: 57%; }
@@ -217,7 +218,7 @@ button:disabled { opacity: .5; cursor: default; }
 /* Without JavaScript the whole site is one plain document. */
 html.js #plain { display: none; }
 html:not(.js), html:not(.js) body { height: auto; overflow: auto; }
-html:not(.js) :is(canvas, #line, .screen:not(#home), #menu, [data-work], #scatter, #credential-filters, #competitions, #contributions, #certificates, #kaggle, #open-source, #home .fine, dialog) { display: none; }
+html:not(.js) :is(canvas, #line, .screen:not(#home), #menu, #more, [data-work], #scatter, #credential-filters, #competitions, #contributions, #certificates, #kaggle, #open-source, #home .fine, dialog) { display: none; }
 html:not(.js) :is(#home, .page, header) { position: static; display: block; padding: 20px; background: none; }
 html:not(.js) .page[hidden] { display: block; }
 html:not(.js) #home { opacity: 1; visibility: visible; }
@@ -234,4 +235,53 @@ html:not(.js) #home { opacity: 1; visibility: visible; }
   #r-list small { display: none; }
   #r-list button { grid-template-columns: 3.6rem 1fr; font-size: .8rem; align-items: center; }
   #r-list b { grid-row: auto; font-size: 1rem; }
+}
+
+.card h1:focus { outline: 0; }
+.card, .page, dialog { scrollbar-color: var(--rule) transparent; }
+#start { display: grid; gap: 2px; margin-bottom: 14px; }
+#start a { display: grid; grid-template-columns: 6.5rem 1fr; gap: 10px; align-items: baseline; padding: 7px 0; border-top: 1px solid var(--rule); text-decoration: none; font-size: .82rem; line-height: 1.35; color: var(--soft); }
+#start b { color: var(--ink); font-size: .95rem; }
+#start a:hover b { color: var(--accent); }
+#more-list { list-style: none; }
+#more-list li { position: relative; padding: 0 0 30px 44px; display: grid; gap: 4px; }
+#more-list li::before { content: ''; position: absolute; left: 0; top: 4px; width: 19px; height: 19px; border-radius: 50%; background: var(--bg); border: 3px solid var(--ink); z-index: 1; }
+#more-list li:not(:last-child)::after { content: ''; position: absolute; left: 7px; top: 16px; bottom: -8px; border-left: 5px solid var(--accent); }
+#more-list h2 { margin: 0; font-size: 1.6rem; line-height: 1.1; }
+#more-list h2 a { text-decoration: none; }
+#more-list h2 a:hover { text-decoration: underline; }
+
+/* Little room: the three names only. */
+@media (max-width: 900px), (max-height: 720px) {
+  #start { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; margin: 0; }
+  #start a { display: block; border: 0; padding: 4px 0; }
+  #start b { text-decoration: underline; text-underline-offset: 3px; }
+  #start span { display: none; }
+}
+@media (max-width: 440px) {
+  header { padding-inline: 14px; gap: 8px; }
+  header nav { gap: 10px; font-size: .84rem; }
+  .brand { font-size: .9rem; white-space: nowrap; }
+}
+@media (min-width: 901px) and (max-height: 720px) {
+  .card { gap: 8px; padding: 16px 20px; }
+  .card h1 { font-size: 2.3rem; }
+}
+/* A phone on its side: the panel takes the left, the drawing the right. */
+@media (orientation: landscape) and (max-height: 520px) {
+  :root { --line-h: 48px; }
+  header { padding-block: 8px 12px; }
+  .card { left: 0; right: auto; top: 44px; bottom: 0; width: 48%; max-height: none; border-radius: 0 16px 16px 0; padding: 12px 14px; gap: 7px; align-content: start; }
+  .card h1 { font-size: 1.6rem; }
+  .stage, #mapbox { top: 50px; left: 51%; right: 10px; bottom: 8px; }
+  #home { grid-template-columns: 1fr; align-content: end; padding: 0 20px 10px; gap: 0; }
+  #home aside { display: none; }
+  .eyebrow { margin-bottom: 4px; }
+  #name { display: flex; gap: .24em; font-size: min(12.5vw, 30vh); }
+  .line { margin: 10px 0; font-size: 1.05rem; }
+  .page { padding-top: 56px; }
+  #stations a { font-size: .7rem; padding-bottom: 3px; }
+  #stations li::before { top: 13px; }
+  #stations a::before { top: 7px; }
+  #train { top: 3px; }
 }

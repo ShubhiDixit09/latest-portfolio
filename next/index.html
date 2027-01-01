@@ -12,6 +12,7 @@
 <meta property="og:image" content="https://shubhidixit09.github.io/latest-portfolio/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <title>Shubhi Dixit — Project portfolio</title>
 </head>
 <body>
@@ -32,6 +33,7 @@
         <a href="#contact">Contact</a>
       </div>
     </details>
+    <a href="mailto:shubhi.dixit.dtu@gmail.com">Email</a>
     <a href="./assets/shubhi-dixit-resume.pdf" target="_blank" rel="noopener">Resume</a>
   </nav>
 </header>
@@ -49,16 +51,17 @@
     </div>
   </div>
   <aside>
+    <nav id="start" aria-label="Start with"></nav>
     <h2>What I’m working on</h2>
     <p>I approach software with an engineer’s attention to how it works and a researcher’s curiosity about why. I build systems end to end, test the assumptions behind them, and use what I learn to make them more reliable.</p>
-    <p class="fine">7,120 points, one for each mapped lamp in the CHIRAAG night-walking pilot. Move through my name. Sync <b id="sync">1.000</b></p>
+    <p class="fine"><span id="points">7,120 points, one for each mapped lamp</span> in the CHIRAAG night-walking pilot. Move through my name. Sync <b id="sync">1.000</b></p>
   </aside>
 </section>
 
 <section id="taal" class="screen" aria-labelledby="taal-name">
   <div id="taalbox" class="stage" aria-hidden="true"></div>
   <div class="card">
-    <h2 id="taal-name">TAAL</h2>
+    <h1 id="taal-name" tabindex="-1">TAAL</h1>
     <p class="notice">A show ends and 6,000 people leave the Red Fort at once. Ask some of them to wait, and watch the queue shrink.</p>
     <label for="t-share">Visitors who agree to stagger <output id="t-share-value">0%</output></label>
     <input id="t-share" type="range" min="0" max="80" step="5" value="0">
@@ -80,7 +83,7 @@
 <section id="dharti" class="screen" aria-labelledby="dharti-name">
   <div class="stage" aria-hidden="true"></div>
   <div class="card">
-    <h2 id="dharti-name">DHARTI</h2>
+    <h1 id="dharti-name" tabindex="-1">DHARTI</h1>
     <p class="notice">Take one paper away from one 100 m parcel. Most of the land stays ready, but the road stops there.</p>
     <div class="picker">
       <button type="button" id="d-prev" aria-label="Previous parcel">◀</button>
@@ -101,7 +104,7 @@
 <section id="muskmelon" class="screen" aria-labelledby="muskmelon-name">
   <div class="stage" aria-hidden="true"></div>
   <div class="card">
-    <h2 id="muskmelon-name">MuskMelon</h2>
+    <h1 id="muskmelon-name" tabindex="-1">MuskMelon</h1>
     <p class="notice">Drag the date back and the answer changes, because later records no longer exist.</p>
     <label for="m-date">Ask as of <output id="m-when">–</output></label>
     <input id="m-date" type="range" min="0" max="191" value="134">
@@ -120,7 +123,7 @@
 <section id="chiraag" class="screen" aria-labelledby="chiraag-name">
   <div id="mapbox" aria-hidden="true"></div>
   <div class="card">
-    <h2 id="chiraag-name">CHIRAAG</h2>
+    <h1 id="chiraag-name" tabindex="-1">CHIRAAG</h1>
     <p class="notice">Allow a few more steps and watch the route leave the dark streets.</p>
     <label for="detour">How much extra walking is OK? <output id="detour-value">0%</output></label>
     <input id="detour" type="range" min="0" max="20" step="1" value="0">
@@ -142,7 +145,7 @@
 <section id="grove-vcr" class="screen" aria-labelledby="grove-vcr-name">
   <div class="stage" aria-hidden="true"></div>
   <div class="card">
-    <h2 id="grove-vcr-name">GROVE-VCR</h2>
+    <h1 id="grove-vcr-name" tabindex="-1">GROVE-VCR</h1>
     <p class="notice">Switch the question-guided crop on. Two explanations turn right and one turns wrong.</p>
     <label class="switch"><input id="g-crop" type="checkbox"> Question-guided crop</label>
     <dl class="readout">
@@ -160,7 +163,7 @@
 <section id="jeevanmesh" class="screen" aria-labelledby="jeevanmesh-name">
   <div class="stage" aria-hidden="true"></div>
   <div class="card">
-    <h2 id="jeevanmesh-name">JeevanMesh</h2>
+    <h1 id="jeevanmesh-name" tabindex="-1">JeevanMesh</h1>
     <p class="notice">Cut the radio link. One drone stops relaying and starts carrying the messages across.</p>
     <button type="button" id="j-cut" class="secondary">Cut the radio link</button>
     <dl class="readout">
@@ -177,7 +180,7 @@
 <section id="chronosync" class="screen" aria-labelledby="chronosync-name">
   <div class="stage" aria-hidden="true"></div>
   <div class="card">
-    <h2 id="chronosync-name">ChronoSync</h2>
+    <h1 id="chronosync-name" tabindex="-1">ChronoSync</h1>
     <p class="notice">Put two classes on top of each other and watch the solver pull them apart.</p>
     <button type="button" id="c-clash" class="secondary" disabled>Make a clash</button>
     <p id="c-status" aria-live="polite">Building a week of classes…</p>
@@ -195,7 +198,7 @@
   <div class="stage" aria-hidden="true"></div>
   <span id="r-word" aria-hidden="true"></span>
   <div class="card">
-    <h1 id="record-name">Achievements</h1>
+    <h1 id="record-name" tabindex="-1">Achievements</h1>
     <div id="r-list"></div>
     <p class="school"><b>Delhi Technological University</b> · B.Tech, Computer Science and Engineering, 2025–2029<br>CBSE Class X <b>95.8%</b> · CBSE Class XII <b>89.8%</b></p>
     <div class="actions"><a class="primary" href="#certificates">See certificates</a></div>
@@ -204,6 +207,12 @@
 
 </main>
 <div id="pages">
+<section id="more" class="page" tabindex="-1" aria-labelledby="more-title" hidden>
+  <div class="sheet">
+    <h1 id="more-title">More projects</h1>
+    <ol id="more-list"></ol>
+  </div>
+</section>
 <section id="certificates" class="page" tabindex="-1" aria-labelledby="certificates-title" hidden>
   <div class="sheet">
     <h1 id="certificates-title">Certificates</h1>

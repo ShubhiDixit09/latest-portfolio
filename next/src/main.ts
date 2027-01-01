@@ -2,7 +2,7 @@ import '@fontsource-variable/bricolage-grotesque';
 import './site.css';
 import { engine } from './engine';
 import { list } from './list';
-import { metro, WORLDS } from './metro';
+import { metro, STOPS, WORLDS } from './metro';
 import { pages } from './pages';
 import { popup } from './popup';
 import { $ } from './util';
@@ -10,7 +10,7 @@ import { outside, recordData, work } from './work';
 import { home } from './worlds/home';
 
 const STATIONS = [...WORLDS, 'record'];
-const PAGES = ['certificates', 'kaggle', 'open-source', 'about', 'contact'];
+const PAGES = ['more', 'certificates', 'kaggle', 'open-source', 'about', 'contact'];
 
 async function start() {
   const [items, data] = await Promise.all([work, recordData]);
@@ -47,7 +47,7 @@ async function start() {
   fold();
 
   let station = 'home', under = '#home', inside = false, onPopup = false, moved = false;
-  const project = popup(items, data.credentials, () => {
+  const project = popup(items, data.credentials, STOPS, () => {
     // Opened from within the site: go back. Opened from a shared link: stay where we are.
     if (inside) history.back(); else location.hash = under;
   });
@@ -56,6 +56,9 @@ async function start() {
     for (const p of document.querySelectorAll<HTMLElement>('.page')) p.hidden = p.id !== id;
     if (id) document.body.dataset.page = id; else delete document.body.dataset.page;
     worlds.pause(!!id);
+    move(id === 'more' ? 'more' : station);
+    const heading = id ? $(`#${id} h1`).textContent : station === 'home' ? '' : $(`#${station} h1`).textContent;
+    document.title = heading ? `${heading.replace(/\.$/, '')} — Shubhi Dixit` : 'Shubhi Dixit — Project portfolio';
     for (const a of document.querySelectorAll('header nav a[href^="#"]')) {
       const target = a.getAttribute('href')!.slice(1);
       if (target === (id || station)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
@@ -69,7 +72,7 @@ async function start() {
       // A shared link: put something behind the popup.
       if (!document.body.dataset.screen) {
         worlds.go(station = WORLDS.includes(id) ? id : 'home');
-        if (kind === 'certificate') showPage('certificates');
+        showPage(kind === 'certificate' ? 'certificates' : '');
         under = kind === 'certificate' ? '#certificates' : `#${station}`;
       }
       // Only a popup reached from within the site can be closed by going back.
@@ -95,6 +98,11 @@ async function start() {
       station = STATIONS.includes(kind) ? kind : 'home';
       showPage('');
       worlds.go(station);
+      // If the control that was used has just left the screen, move to the new heading.
+      const held = document.activeElement;
+      if (moved && station !== 'home' && (!held || held === document.body || held.closest('.screen:not(.on), dialog:not([open])')))
+        // After a moment, once the panel has become visible enough to take focus.
+        setTimeout(() => $(`#${station} h1`).focus({ preventScroll: true }), 60);
     }
     under = location.hash || '#home';
     if (openList) $<HTMLButtonElement>('header [data-work]').click();

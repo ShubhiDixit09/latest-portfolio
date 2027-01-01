@@ -1,5 +1,6 @@
 // The reading pages: certificates, Kaggle, open source and the skills on the about page.
 import { el, outside, pathOf, type Record_, type Work } from './work';
+import { STOPS } from './metro';
 import { $ } from './util';
 
 export function pages(items: Work[], data: Record_) {
@@ -44,6 +45,18 @@ export function pages(items: Work[], data: Record_) {
     });
     if (used.length) dd.append(el('ul', {}, ...used));
   }
+
+  // Every project without a station, in the same order, as stops down one line.
+  const all = items.filter(w => w.group === 'Projects');
+  $('#more-list').append(...all.filter(w => !STOPS.includes(w.id)).map(w =>
+    el('li', {},
+      el('p', { class: 'fine' }, `${w.category} · ${w.kind}`),
+      el('h2', {}, el('a', { href: pathOf(w) }, w.name)),
+      el('p', {}, w.summary),
+      el('div', { class: 'links' }, ...w.links.map(([label, url]) => outside(label, url))))));
+
+  // The first three stations, within reach of the opening screen.
+  $('#start').append(...all.filter(w => STOPS.includes(w.id)).slice(0, 3).map(w => el('a', { href: `#${w.id}` }, el('b', {}, w.name), el('span', {}, w.summary))));
 
   const live = new Image();
   live.addEventListener('load', () => $<HTMLImageElement>('#activity').src = live.src, { once: true });

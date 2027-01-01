@@ -3,7 +3,7 @@ import { el, type Work } from './work';
 import { $ } from './util';
 
 // Flagship projects, in the order the site lists them.
-const STOPS = ['taal', 'dharti', 'muskmelon', 'chiraag', 'grove-vcr', 'jeevanmesh', 'chronosync'];
+export const STOPS = ['taal', 'dharti', 'muskmelon', 'chiraag', 'grove-vcr', 'jeevanmesh', 'chronosync'];
 export const WORLDS = ['home', ...STOPS];
 
 export function metro(items: Work[]) {
@@ -11,7 +11,7 @@ export function metro(items: Work[]) {
   const stops = [{ id: 'home', name: 'Start', href: '#home' }, ...STOPS.map(id => {
     const w = items.find(p => p.id === id)!;
     return { id, name: w.name, href: `#${id}` };
-  })];
+  }), { id: 'more', name: 'More', href: '#more' }];
   ol.append(...stops.map(s => el('li', { 'data-stop': s.id }, el('a', { href: s.href }, s.name))));
 
   let current = 'home';

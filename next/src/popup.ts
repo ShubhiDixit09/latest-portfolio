@@ -2,7 +2,7 @@
 import { el, outside, pathOf, type Record_, type Work } from './work';
 import { $ } from './util';
 
-export function popup(items: Work[], certificates: Record_['credentials'], onClose: () => void) {
+export function popup(items: Work[], certificates: Record_['credentials'], stations: string[], onClose: () => void) {
   const dialog = $<HTMLDialogElement>('#project'), body = $('#project-body');
   const withPage = items.filter(w => w.group !== 'Open Source Contributions');
   let opener: HTMLElement | null = null, shown = '';
@@ -17,7 +17,7 @@ export function popup(items: Work[], certificates: Record_['credentials'], onClo
       el('h2', { id: 'project-name' }, w.name),
       el('p', { class: 'ask' }, n?.ask ?? w.title ?? ''),
       el('p', {}, w.summary),
-      el('div', { class: 'actions' }, ...w.links.map(([label, url], i) => outside(label, url, i ? 'secondary' : 'primary'))),
+      el('div', { class: 'actions' }, stations.includes(w.id) ? el('a', { href: `#${w.id}`, class: 'primary' }, 'Operate it here') : '', ...w.links.map(([label, url], i) => outside(label, url, i || stations.includes(w.id) ? 'secondary' : 'primary'))),
       w.image ? el('img', { src: `./assets/${w.image}.webp`, alt: `${w.name} interface preview` }) : '',
       n ? el('p', { class: 'fact' }, el('b', {}, n.fact[0]), el('span', {}, n.fact[1])) : '',
       section('What I worked on', el('p', {}, w.build ?? '')),
@@ -77,7 +77,6 @@ export function popup(items: Work[], certificates: Record_['credentials'], onClo
     close() {
       if (!dialog.open) return;
       dialog.close(); shown = '';
-      document.title = 'Shubhi Dixit — Project portfolio';
       opener?.focus();
     },
   };
