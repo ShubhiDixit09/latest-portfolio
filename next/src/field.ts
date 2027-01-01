@@ -4,6 +4,10 @@ void main(){ vec2 n = p / res * 2.0 - 1.0; gl_Position = vec4(n.x, -n.y, 0.0, 1.
 const FRAG = `precision mediump float; varying vec4 v;
 void main(){ float d = length(gl_PointCoord - 0.5); float a = v.a * smoothstep(0.5, 0.22, d); if (a < 0.01) discard; gl_FragColor = vec4(v.rgb * a, a); }`;
 
+// Few cores and little memory: draw every second point.
+const weak = navigator.hardwareConcurrency <= 4 && ((navigator as { deviceMemory?: number }).deviceMemory ?? 8) <= 4;
+const EVERY = weak ? 2 : 1;
+
 export class Field {
   data: Float32Array; // x, y, r, g, b, a, size
   private gl: WebGLRenderingContext | null;
@@ -15,6 +19,8 @@ export class Field {
 
   constructor(canvas: HTMLCanvasElement, count: number, additive: boolean) {
     this.canvas = canvas; this.count = count;
+    const note = document.getElementById('points');
+    if (weak && note) note.textContent = `${(count / 2).toLocaleString('en')} points, one for every second mapped lamp`;
     const gl = canvas.getContext('webgl', { premultipliedAlpha: true });
     this.gl = gl;
     this.data = new Float32Array(count * 7);
@@ -34,7 +40,7 @@ export class Field {
     for (const [name, size, off] of [['p', 2, 0], ['c', 4, 2], ['s', 1, 6]] as const) {
       const at = gl.getAttribLocation(program, name);
       gl.enableVertexAttribArray(at);
-      gl.vertexAttribPointer(at, size, gl.FLOAT, false, 28, off * 4);
+      gl.vertexAttribPointer(at, size, gl.FLOAT, false, 28 * EVERY, off * 4);
     }
     this.res = gl.getUniformLocation(program, 'res')!;
     this.dpr = gl.getUniformLocation(program, 'dpr')!;
@@ -55,7 +61,7 @@ export class Field {
     if (!this.gl) {
       const ctx = this.flat!, d = this.data;
       ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-      for (let o = 0; o < d.length; o += 7) {
+      for (let o = 0; o < d.length; o += 7 * EVERY) {
         if (d[o + 5] < 0.05) continue;
         ctx.fillStyle = `rgba(${d[o + 2] * 255 | 0},${d[o + 3] * 255 | 0},${d[o + 4] * 255 | 0},${d[o + 5]})`;
         const s = d[o + 6] * 0.75;
@@ -65,7 +71,7 @@ export class Field {
     }
     this.gl.clear(this.gl.COLOR_BUFFER_BIT);
     this.gl.bufferData(this.gl.ARRAY_BUFFER, this.data, this.gl.DYNAMIC_DRAW);
-    this.gl.drawArrays(this.gl.POINTS, 0, this.count);
+    this.gl.drawArrays(this.gl.POINTS, 0, Math.floor(this.count / EVERY));
   }
 }
 
