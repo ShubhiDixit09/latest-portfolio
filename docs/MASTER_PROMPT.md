@@ -6,6 +6,10 @@ I'm Shubhi Dixit, a second-year Computer Science student at Delhi Technological 
 
 The current site (https://shubhidixit09.github.io/latest-portfolio/) is tidy, but it is a cream page with a serif headline, filter buttons and a grid of screenshot cards. Keep its facts. Replace its design, layout and interactions completely.
 
+## Content is fixed
+
+The current site's content stays as it is: the same projects in the same order, Kaggle and Open Source as their own sections, and the same certificates, achievements, About text and links. Change only the design and how things are presented. Where this brief suggests a content change, such as the link fixes or which achievements to show, ask me first.
+
 ## The idea: one field, many problems
 
 My projects look unrelated, but most of them are about many small things that have to coordinate: people leaving a monument, streetlights along a route, drones in a storm, classes in a timetable. Make that the site.
