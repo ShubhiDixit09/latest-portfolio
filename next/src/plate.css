@@ -1,0 +1,28 @@
+:root { --bg: #f7f9ff; --ink: #101a4d; --accent: #1628aa; --focus: #d62c6c; --paper: #fff;
+  --k-chosen: #d62c6c; --k-base: #6b76a8; --k-dark: #1b2350; --k-unknown: #9aa6cc; }
+body { font-family: 'STIX Two Text', Georgia, serif; color: var(--ink); background-color: var(--bg);
+  background-image: linear-gradient(#dfe5f6 1px, transparent 1px), linear-gradient(90deg, #dfe5f6 1px, transparent 1px);
+  background-size: 28px 28px; background-attachment: fixed; }
+header { border-bottom: 1.5px solid var(--ink); background: var(--bg); }
+.brand { font-style: italic; font-size: 1.15rem; }
+.plate-no { font-style: italic; color: #d62c6c; }
+#home { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.6vh; padding: 70px 18px 20px; text-align: center; }
+#name { display: flex; justify-content: center; gap: 0 .25em; font-size: clamp(3.4rem, 12.5vw, 11.5rem); line-height: 1.05; font-weight: 700; color: var(--accent); }
+.line { font-size: clamp(1.05rem, 1.8vw, 1.4rem); max-width: 46ch; }
+figure { display: grid; justify-items: center; gap: 6px; max-width: 520px; padding: 12px 18px; border: 1.5px solid var(--ink); background: var(--bg); }
+code { font: italic 1.05rem 'STIX Two Text', serif; }
+#plot { width: min(420px, 74vw); height: 60px; border-left: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+figcaption { font-size: .86rem; max-width: 46ch; }
+.primary { background: var(--accent); color: #fff; padding: 10px 20px; text-decoration: none; }
+.secondary { border: 1.5px solid var(--ink); padding: 9px 18px; text-decoration: none; }
+button:not(.primary, .secondary) { text-decoration: underline; text-underline-offset: 4px; font-style: italic; }
+.card h2 { font-size: 3rem; line-height: 1; }
+#chiraag .card { position: absolute; top: 61px; bottom: 0; left: 0; width: min(430px, 40vw); overflow-y: auto; display: flex; flex-direction: column; gap: 13px; padding: 24px clamp(16px, 2.4vw, 34px); background: var(--bg); border-right: 1.5px solid var(--ink); }
+#mapbox { position: absolute; top: 92px; right: 3vw; bottom: 34px; left: calc(min(430px, 40vw) + 3vw); }
+@media (max-width: 900px) {
+  header { padding-block: 14px; }
+  #name { flex-direction: column; align-items: center; font-size: 25vw; }
+  #chiraag .card { top: auto; right: 0; width: auto; max-height: 58svh; border-right: 0; border-top: 1.5px solid var(--ink); padding: 14px 16px; gap: 9px; }
+  .card h2 { font-size: 1.9rem; }
+  #mapbox { top: 70px; left: 12px; right: 12px; bottom: 60svh; }
+}

@@ -1,0 +1,33 @@
+:root { --bg: #ffc400; --ink: #261054; --accent: #261054; --focus: #e5296f; --paper: #fff6d6;
+  --k-chosen: #ffd60a; --k-base: #c7b8ff; --k-dark: #12062e; --k-unknown: #8f78d8; }
+body { font-family: 'Anek Latin Variable', sans-serif; color: var(--ink); background: var(--bg); transition: background-color .9s; }
+body[data-screen=chiraag] { --bg: #3a2080; --ink: #fff; --accent: #ffd60a; }
+.brand { font-weight: 800; font-size: 1.15rem; }
+header nav { font-weight: 700; }
+.route-map { position: fixed; z-index: 3; left: 0; right: 0; bottom: 0; display: flex; list-style: none; overflow-x: auto; padding: 14px clamp(12px, 3vw, 40px) 12px; background: #fff; color: #261054; }
+.route-map li { flex: 1 0 auto; min-width: 92px; position: relative; text-align: center; padding-top: 28px; font-weight: 700; font-size: .84rem; }
+.route-map li::before { content: ''; position: absolute; top: 6px; left: 0; right: 0; border-top: 6px solid #e5296f; }
+.route-map li::after { content: ''; position: absolute; top: 0; left: calc(50% - 9px); width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 5px solid #261054; }
+.route-map a { text-decoration: none; }
+body[data-screen=home] .route-map li:first-child::after, body[data-screen=chiraag] .route-map li:nth-child(4)::after { background: #e5296f; border-color: #e5296f; }
+#home { bottom: 66px; display: flex; flex-direction: column; justify-content: space-between; padding: 72px clamp(12px, 2.4vw, 34px) 18px; }
+#name { font-size: min(20vw, 30vh); line-height: .84; font-weight: 800; font-stretch: 75%; }
+#name span { margin-inline: auto; }
+header { background: var(--bg); transition: background-color .9s; }
+.strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.line { font-size: clamp(1.05rem, 1.7vw, 1.45rem); font-weight: 500; max-width: 34ch; }
+.primary { background: var(--accent); color: var(--bg); font-weight: 800; padding: 11px 20px; text-decoration: none; border-radius: 6px; }
+.secondary { border: 3px solid var(--ink); font-weight: 800; padding: 8px 18px; text-decoration: none; border-radius: 6px; }
+button:not(.primary, .secondary) { text-decoration: underline; text-underline-offset: 4px; }
+#mapbox { position: absolute; top: 84px; left: 3vw; bottom: 92px; right: calc(min(430px, 40vw) + 3vw); }
+.card { position: absolute; right: 0; top: 64px; bottom: 66px; width: min(430px, 40vw); overflow-y: auto; display: flex; flex-direction: column; justify-content: center; gap: 13px; padding: 20px clamp(16px, 2.4vw, 34px); background: #261054; }
+.card h2 { font-size: 4.4rem; line-height: .9; font-weight: 800; font-stretch: 75%; color: #ffd60a; }
+.notice { font-size: 1.1rem; line-height: 1.35; }
+@media (max-width: 900px) {
+  #name { font-size: 38vw; line-height: .86; }
+  .card { top: auto; left: 0; width: auto; max-height: 52svh; display: block; padding: 14px 16px; }
+  .card > * { margin-bottom: 10px; }
+  .card h2 { font-size: 2.6rem; }
+  #mapbox { top: 66px; left: 10px; right: 10px; bottom: calc(52svh + 72px); }
+  .strip .actions { font-size: .9rem; }
+}
