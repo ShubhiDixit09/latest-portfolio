@@ -8,8 +8,8 @@ npm run dev     # copies content from ../data.js first, then serves
 npm run build   # type-checks and writes dist/
 ```
 
-Stations: opening, TAAL, DHARTI, MuskMelon, CHIRAAG, GROVE-VCR, JeevanMesh, ChronoSync, achievements.
-Pages: certificates, Kaggle, open source, about, contact. Every project, Kaggle entry and certificate has
+Stations: opening, TAAL, DHARTI, Ghar Tak, MuskMelon, CHIRAAG, GROVE-VCR, ChronoSync, PramaanBot.
+Pages: achievements, more projects, certificates, Kaggle, open source, about, contact. Every project, Kaggle entry and certificate has
 its own address. Without JavaScript the build still contains the full list.
 
 Content comes from `../data.js`, `../case-notes.js` and `../contributions.js`, in the same order.
@@ -18,12 +18,12 @@ About and contact text is in `index.html`.
 What each station runs:
 
 - TAAL: arrival, queue and Decision-Phase Index formulas from `backend/simulation.py`, simplified, synthetic crowd.
-- DHARTI: the continuity sweep from `web/js/pci_engine.js` over a made-up corridor.
-- MuskMelon: date and topic filter over `data/musk/elon_musk_dataset_2010_2025.json` (`src/data/muskmelon.json`).
+- DHARTI: screens of the prototype (`public/shots`), and the continuity sweep from `web/js/pci_engine.js` over a made-up corridor.
+- Ghar Tak and MuskMelon: screens of the live apps. The Ghar Tak opening graphic is a drawing, not a map.
+- PramaanBot: the app’s retrieval code and corpus (`src/vendor/pramaan`), and its screens.
 - CHIRAAG: Dijkstra on the archived 4 September 2026 pilot graph. Map data © OpenStreetMap contributors.
   `node scripts/build-data.mjs <path to chiraag_data.sql>` regenerates it.
 - GROVE-VCR: the recorded per-question results (`src/data/grove.csv`).
-- JeevanMesh: a small model written for this page, not the project's simulator.
 - ChronoSync: the project's own solver (`src/vendor/chronosync`, MIT) in a Web Worker.
 
 ## Publishing (not switched on)
@@ -49,3 +49,10 @@ To try the production build: `npm run build`, then `npm run preview`.
 - The train on the metro line can be held and slid; letting go stops at the nearest station.
 - Light colour theme. Station colours are darkened for contrast.
 - The opening panel is "What I’m working on" alone, at a larger size.
+
+## Stage 6
+
+- The line is TAAL, DHARTI, Ghar Tak, MuskMelon, CHIRAAG, GROVE-VCR, ChronoSync, PramaanBot. JeevanMesh is under More.
+- Scrolling or swiping moves along the line; anything that can still scroll does that first.
+- Achievements is its own page. All work and More are boxes, with a filter and section tiles.
+- GROVE-VCR shows all three gains, from the first prototype to the final system.

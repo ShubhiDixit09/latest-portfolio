@@ -21,7 +21,7 @@ export function dharti(): World {
   const ready = () => have.map(d => d.every(Boolean));
   const rand = rng(7), jx = new Float32Array(N), jy = new Float32Array(N);
   for (let i = 0; i < N; i++) { jx[i] = rand(); jy[i] = rand() - 0.5; }
-  let selected = 23, cols = 10, box = boxOf('#dharti .stage');
+  let selected = 23, cols = 10, box = { x: 0, y: 0, w: 1, h: 1 };
   const seg: { x: number; y: number; w: number; h: number }[] = [];
 
   const boxes = DOCS.map((name, i) => {
@@ -48,7 +48,7 @@ export function dharti(): World {
   $('#d-next').addEventListener('click', () => choose(selected + 1));
   $('#d-reset').addEventListener('click', () => { have.forEach(d => d.fill(true)); update(); });
   $('#map').addEventListener('click', ev => {
-    if (document.body.dataset.screen !== 'dharti') return;
+    if (document.body.dataset.screen !== 'dharti' || $('#dharti').dataset.mode !== 'demo') return;
     const { clientX: x, clientY: y } = ev as MouseEvent;
     const k = seg.findIndex(s => x >= s.x && x <= s.x + s.w && y >= s.y - 14 && y <= s.y + s.h + 14);
     if (k >= 0) choose(k);
@@ -57,7 +57,8 @@ export function dharti(): World {
   const world: World = {
     dirty: true,
     layout() {
-      box = boxOf('#dharti .stage');
+      const view = boxOf('#dharti .tour-view');
+      box = { x: view.x + 26, y: view.y + 10, w: view.w - 52, h: view.h - 10 };
       cols = box.w < 560 ? 8 : 10;
       const rows = SEGMENTS / cols, rowH = box.h / rows, w = box.w / cols;
       for (let k = 0; k < SEGMENTS; k++) {

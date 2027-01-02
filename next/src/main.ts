@@ -3,14 +3,14 @@ import './site.css';
 import { engine } from './engine';
 import { list } from './list';
 import { metro, STOPS, WORLDS } from './metro';
+import { achievements } from './achievements';
 import { pages } from './pages';
 import { popup } from './popup';
 import { $ } from './util';
 import { outside, recordData, work } from './work';
 import { home } from './worlds/home';
 
-const STATIONS = [...WORLDS, 'record'];
-const PAGES = ['more', 'certificates', 'kaggle', 'open-source', 'about', 'contact'];
+const PAGES = ['more', 'record', 'certificates', 'kaggle', 'open-source', 'about', 'contact'];
 
 async function start() {
   const [items, data] = await Promise.all([work, recordData]);
@@ -19,6 +19,7 @@ async function start() {
 
   list(items);
   pages(items, data);
+  const celebrate = achievements(data);
   // Try it, See the repo and the other links come from the same data as the popups.
   for (const box of document.querySelectorAll<HTMLElement>('[data-links]')) {
     const id = box.dataset.links!, w = items.find(p => p.id === id)!;
@@ -31,14 +32,22 @@ async function start() {
   const worlds = engine({
     home: async () => home(),
     taal: () => import('./worlds/taal').then(m => m.taal()),
-    dharti: () => import('./worlds/dharti').then(m => m.dharti()),
-    muskmelon: () => import('./worlds/muskmelon').then(m => m.muskmelon()),
+    dharti: () => import('./worlds/screens').then(m => m.dharti()),
+    ghartak: () => import('./worlds/screens').then(m => m.ghartak()),
+    muskmelon: () => import('./worlds/screens').then(m => m.muskmelon()),
+    pramaanbot: () => import('./worlds/pramaanbot').then(m => m.pramaanbot()),
     chiraag: () => import('./worlds/chiraag').then(m => m.chiraag()),
     'grove-vcr': () => import('./worlds/grove').then(m => m.grove()),
-    jeevanmesh: () => import('./worlds/jeevanmesh').then(m => m.jeevanmesh()),
     chronosync: () => import('./worlds/chronosync').then(m => m.chronosync()),
-    record: () => import('./worlds/record').then(m => m.record(data)),
   }, move);
+
+  // A soft light that follows the mouse, and a screenshot shown large closes on any click.
+  addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    document.body.style.setProperty('--mx', `${e.clientX}px`);
+    document.body.style.setProperty('--my', `${e.clientY}px`);
+  }, { passive: true });
+  $<HTMLDialogElement>('#zoom').addEventListener('click', e => (e.currentTarget as HTMLDialogElement).close());
 
   // On a wide screen the page links sit in the header; on a narrow one they fold into a menu.
   const menu = $<HTMLDetailsElement>('#menu'), wide = matchMedia('(min-width: 1000px)');
@@ -56,6 +65,7 @@ async function start() {
     for (const p of document.querySelectorAll<HTMLElement>('.page')) p.hidden = p.id !== id;
     if (id) document.body.dataset.page = id; else delete document.body.dataset.page;
     worlds.pause(!!id);
+    if (id === 'record') celebrate();
     move(id === 'more' ? 'more' : station);
     const heading = id ? $(`#${id} h1`).textContent : station === 'home' ? '' : $(`#${station} h1`).textContent;
     document.title = heading ? `${heading.replace(/\.$/, '')} — Shubhi Dixit` : 'Shubhi Dixit — Project portfolio';
@@ -95,7 +105,7 @@ async function start() {
         document.getElementById(kind)!.focus({ preventScroll: true });
       }
     } else {
-      station = STATIONS.includes(kind) ? kind : 'home';
+      station = WORLDS.includes(kind) ? kind : 'home';
       showPage('');
       worlds.go(station);
       // If the control that was used has just left the screen, move to the new heading.
