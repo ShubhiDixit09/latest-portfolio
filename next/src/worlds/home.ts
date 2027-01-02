@@ -2,7 +2,7 @@
 import { textTargets } from '../field';
 import { $, N, put, still, type Rgb, type World } from '../util';
 
-const COLOURS: Rgb[] = [[36, 56, 232], [36, 56, 232], [109, 40, 217], [232, 66, 36]];
+const COLOURS: Rgb[] = [[30, 58, 138], [30, 58, 138], [36, 72, 184], [70, 112, 214]];
 
 export function home(): World {
   const theta = new Float32Array(N), omega = new Float32Array(N), spread = new Float32Array(N), angle = new Float32Array(N);

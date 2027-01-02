@@ -1,6 +1,6 @@
-// A station told through the project's own screens. The points frame the screen,
+// A station told through the project's own screens. The screens stand alone,
 // and one slide may hand the whole field to a drawing of its own.
-import { $, N, STRIDE, put, rng, still, type Rgb, type World } from '../util';
+import { $, N, STRIDE, put, still, type Rgb, type World } from '../util';
 
 export type Slide = { label: string; caption: string; shot?: string; src?: string; node?: HTMLElement; demo?: boolean };
 
@@ -36,7 +36,7 @@ export function tour(id: string, hue: Rgb, slides: Slide[], demo?: World): World
     slides = [{ label: 'Everything', caption: 'Pick a screen.', node: mosaic }, ...slides];
   }
 
-  let at = -1, clock = 0, took = false, held = false, changed = 0;
+  let at = -1, clock = 0, took = false, held = false;
   const panes = slides.map(() => document.createElement('div'));
   const buttons = slides.map((s, i) => {
     const b = document.createElement('button');
@@ -67,7 +67,7 @@ export function tour(id: string, hue: Rgb, slides: Slide[], demo?: World): World
   }
   function show(i: number) {
     at = (i + slides.length) % slides.length;
-    clock = 0; changed = performance.now();
+    clock = 0;
     fill(at);
     const s = slides[at];
     panes.forEach((p, k) => { p.classList.toggle('on', k === at); p.inert = k !== at; });
@@ -92,35 +92,14 @@ export function tour(id: string, hue: Rgb, slides: Slide[], demo?: World): World
   stage.addEventListener('pointerleave', () => { held = false; frame.style.setProperty('--rx', '0deg'); frame.style.setProperty('--ry', '0deg'); });
   stage.addEventListener('focusin', () => { took = true; });
 
-  const rand = rng(id.length * 31 + 5);
-  const u = Float32Array.from({ length: N }, rand), spread = Float32Array.from({ length: N }, () => rand() - 0.5);
-  const now_ = new Float32Array(N * STRIDE), aim = new Float32Array(N * STRIDE);
+    const now_ = new Float32Array(N * STRIDE), aim = new Float32Array(N * STRIDE);
   let fresh = true, own = true;
 
-  // A mouse parts the points.
-  let mx = -999, my = -999;
-  addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX; my = e.clientY; } }, { passive: true });
-
-  // Points drift around the edge of the screen, and jump outwards when it changes.
-  function halo(now: number, out: Float32Array) {
-    // The frame's own box, without the lean.
+  // Beside a screen the points have nothing to add, so they tuck away behind it.
+  function rest(out: Float32Array) {
     const view = frame.parentElement!.getBoundingClientRect();
-    const w = frame.offsetWidth, h = frame.offsetHeight, x = view.left + (view.width - w) / 2, y = view.top + (view.height - h) / 2;
-    const around = 2 * (w + h), since = (now - changed) / 700;
-    const burst = still || since >= 1 ? 0 : Math.sin(Math.PI * since) * 38;
-    for (let i = 0; i < N; i++) {
-      const d = ((u[i] + (still ? 0 : now / 60000)) % 1) * around;
-      let px: number, py: number, nx = 0, ny = 0;
-      if (d < w) { px = x + d; py = y; ny = -1; }
-      else if (d < w + h) { px = x + w; py = y + d - w; nx = 1; }
-      else if (d < 2 * w + h) { px = x + w - (d - w - h); py = y + h; ny = 1; }
-      else { px = x; py = y + h - (d - 2 * w - h); nx = -1; }
-      const off = 7 + spread[i] * spread[i] * 44 + burst * (0.3 + u[(i * 7) % N]);
-      let tx = px + nx * off + spread[(i * 3) % N] * 5, ty = py + ny * off + spread[(i * 5) % N] * 5;
-      const dx = tx - mx, dy = ty - my, near = dx * dx + dy * dy;
-      if (near < 8100 && !still) { const k = 90 / (Math.sqrt(near) || 1) - 1; tx += dx * k * 0.7; ty += dy * k * 0.7; }
-      put(out, i, tx, ty, hue, i % 3 ? 0 : 0.55, 2.6);
-    }
+    const x = view.left + view.width / 2, y = view.top + view.height / 2;
+    for (let i = 0; i < N; i++) put(out, i, x, y, hue, 0, 0);
   }
 
   const world: World = {
@@ -130,7 +109,7 @@ export function tour(id: string, hue: Rgb, slides: Slide[], demo?: World): World
     enter() { took = false; fresh = true; show(0); },
     frame(now, dt, out) {
       const inDemo = !!slides[at]?.demo;
-      if (inDemo) demo!.frame(now, dt, aim); else halo(now, aim);
+      if (inDemo) demo!.frame(now, dt, aim); else rest(aim);
       // Ease between one shape and the next.
       const m = fresh || still ? 1 : Math.min(1, dt * 7);
       for (let i = 0; i < N * STRIDE; i++) now_[i] += (aim[i] - now_[i]) * m;
