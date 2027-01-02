@@ -1,4 +1,4 @@
-:root { --bg: #f3f5fc; --ink: #181b42; --soft: #50547d; --accent: #3b40c4; --line: #f3a21b; --panel: #fff; --rule: #d4d8ec; --hover: #e8eafb; --edge: #8388c4; --line-h: 70px; }
+:root { --bg: #f7f7f3; --ink: #0d1020; --soft: #474b63; --accent: #2438e8; --line: #ffbf1f; --panel: #fff; --rule: #dcdcd3; --hover: #ecedfd; --edge: #8a8fae; --line-h: 70px; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; overflow: hidden; }
 body { font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif; color: var(--ink); -webkit-tap-highlight-color: transparent;
@@ -45,7 +45,7 @@ aside p.fine { font-size: .8rem; }
 .primary, .secondary { display: inline-block; padding: 10px 18px; border-radius: 40px; text-decoration: none; font-weight: 600; border: 1px solid transparent; }
 .primary { background: var(--accent); color: #fff; }
 .secondary { border-color: var(--edge); }
-.primary:hover { background: #2a2e9c; }
+.primary:hover { background: var(--ink); }
 .secondary:hover { background: var(--hover); }
 .fine { font-size: .78rem; line-height: 1.5; color: var(--soft); }
 
@@ -253,16 +253,16 @@ html:not(.js) #home { opacity: 1; visibility: visible; }
 }
 
 /* Each station has its own colour, carried by the background, the train and the panel. */
-@property --hue { syntax: '<color>'; inherits: true; initial-value: #3b40c4; }
+@property --hue { syntax: '<color>'; inherits: true; initial-value: #2438e8; }
 body { transition: --hue .9s; background: radial-gradient(70% 60% at 78% 18%, color-mix(in srgb, var(--hue) 16%, transparent), transparent 70%), radial-gradient(60% 55% at 8% 92%, color-mix(in srgb, var(--hue) 12%, transparent), transparent 70%), var(--bg); }
 body::before { content: ''; position: fixed; inset: 0; pointer-events: none; background: radial-gradient(280px circle at var(--mx, -400px) var(--my, -400px), color-mix(in srgb, var(--hue) 13%, transparent), transparent 70%); }
-body[data-screen=taal] { --hue: #bd3b24; }
-body[data-screen=dharti] { --hue: #14734a; }
-body[data-screen=ghartak] { --hue: #a45600; }
-body[data-screen=muskmelon] { --hue: #4f7000; }
-body[data-screen=grove-vcr] { --hue: #6a3dc8; }
-body[data-screen=chronosync] { --hue: #1d5bbf; }
-body[data-screen=pramaanbot] { --hue: #0a6f7a; }
+body[data-screen=taal] { --hue: #c8321e; }
+body[data-screen=dharti] { --hue: #0d7545; }
+body[data-screen=ghartak] { --hue: #a94f00; }
+body[data-screen=muskmelon] { --hue: #4a6a00; }
+body[data-screen=grove-vcr] { --hue: #6d28d9; }
+body[data-screen=chronosync] { --hue: #0a5fd0; }
+body[data-screen=pramaanbot] { --hue: #08707f; }
 .screen:not(#home) .card { --accent: var(--hue); border-top: 5px solid var(--hue); transition: translate .55s cubic-bezier(.2,.8,.2,1); }
 .screen:not(.on) .card { translate: -40px 0; }
 .card h1 { color: var(--hue); }
@@ -312,20 +312,15 @@ body[data-screen=pramaanbot] { --hue: #0a6f7a; }
 .mosaic span { position: absolute; left: 4px; bottom: 4px; padding: 2px 8px; border-radius: 20px; background: rgb(24 27 66 / .88); color: #fff; font-size: .7rem; font-weight: 650; }
 @keyframes fly { from { opacity: 0; translate: 0 30px; rotate: 4deg; scale: .7; } }
 .tour[style] .frame { will-change: transform; }
-#dharti[data-mode=demo] .frame { visibility: hidden; }
+.screen[data-mode=demo] .frame { visibility: hidden; }
 #zoom { width: min(1280px, calc(100% - 16px)); padding: 8px; }
 #zoom img { width: 100%; height: auto; display: block; border-radius: 16px; cursor: zoom-out; }
 #zoom form { text-align: right; padding: 2px 8px 8px; }
 
-.route-art { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100%; background: #141a3c; }
-.route-art svg { width: 100%; height: 100%; min-height: 0; font: 700 18px 'Bricolage Grotesque Variable', sans-serif; }
 .lamps circle { animation: lamp 2.4s ease-in-out infinite; }
 .lamps circle:nth-child(2n) { animation-delay: .8s; }
 .lamps circle:nth-child(3n) { animation-delay: 1.6s; }
 @keyframes lamp { 50% { opacity: .35; } }
-.route-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 8px; }
-.screen .route-chips button { text-decoration: none; font-size: .74rem; font-weight: 650; color: #fff; padding: 4px 11px; border-radius: 20px; border: 1px solid #ffd56b88; }
-.screen .route-chips button:hover { background: #ffd56b; color: #141a3c; }
 
 .ask-box { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 12px; overflow-y: auto; overscroll-behavior: contain; container-type: inline-size; }
 .ask-box input { flex: none; width: 100%; padding: 10px 16px; border-radius: 30px; border: 2px solid var(--hue); background: #fff; }
@@ -397,8 +392,6 @@ body[data-page=record] header :focus-visible, #record :focus-visible { outline-c
   .tour-caption { font-size: .72rem; padding: 2px 8px; }
   .mosaic { gap: 4px; padding: 4px; }
   .mosaic span { font-size: .56rem; padding: 1px 5px; }
-  .route-chips { gap: 3px; padding: 4px; }
-  .screen .route-chips button { font-size: .6rem; padding: 2px 7px; }
   .ask-box { padding: 8px; gap: 5px; }
   .ask-box input { padding: 5px 12px; }
   .samples { display: none; }
@@ -522,3 +515,81 @@ html:not(.js) #home { bottom: auto; }
 /* A little more room beside the graphics for the extra line. */
 @media (min-width: 901px) { .screen:not(#home) .card { width: min(480px, 40vw); } }
 @media (min-width: 901px) and (max-height: 720px) { .screen:not(#home) .card { gap: 8px; padding-block: 16px; } .screen:not(#home) .card h1 { font-size: 2.4rem; } }
+
+/* ── Theme: transit signage. Paper, ink, and one solid colour for each station. ── */
+body { background: radial-gradient(rgb(13 16 32 / .075) 1px, transparent 1.4px) 0 0 / 22px 22px,
+  radial-gradient(90% 75% at 85% 5%, color-mix(in srgb, var(--hue) 20%, transparent), transparent 70%), var(--bg); }
+body::before { background: radial-gradient(320px circle at var(--mx, -400px) var(--my, -400px), color-mix(in srgb, var(--hue) 14%, transparent), transparent 70%); }
+header { background: linear-gradient(#f7f7f3 55%, transparent); }
+.brand { display: flex; align-items: center; gap: 9px; font-weight: 800; }
+.brand::before { content: ''; width: 13px; height: 13px; border-radius: 4px; background: var(--hue); }
+header nav [aria-current=page], header nav [aria-current=page]:hover { background: var(--ink); color: #fff; text-decoration: none; padding: 4px 12px; margin: -4px -6px; border-radius: 30px; }
+:is(.sheet, dialog) h1, .dialog-head h2 { color: var(--ink); letter-spacing: -.025em; }
+.sheet h1::after { content: ''; display: block; width: 74px; height: 9px; margin-top: 14px; border-radius: 9px; background: linear-gradient(90deg, var(--accent) 0 34%, #e84224 34% 67%, var(--line) 67%); }
+#name { letter-spacing: -.03em; }
+aside { border-left-width: 5px; }
+aside h2 { color: var(--ink); }
+
+/* A station panel opens with its sign: the name and what it is, white on the line's colour. */
+.screen:not(#home) .card { --pad: 22px; --gap: 12px; gap: var(--gap); padding: var(--pad); border: 0; background: #fff; box-shadow: 0 22px 50px color-mix(in srgb, var(--hue) 24%, transparent), 0 0 0 1px rgb(13 16 32 / .07); }
+.screen:not(#home) .card > h1 { margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) 0; padding: var(--pad) var(--pad) 0; background: var(--hue); color: #fff; letter-spacing: -.02em; }
+.screen:not(#home) .card > h1:has(+ .tagline) { padding-bottom: 8px; }
+.card > .tagline { margin: calc(-1 * var(--gap)) calc(-1 * var(--pad)) 0; padding: 0 var(--pad) 16px; border: 0; background: var(--hue); color: #fff; font-weight: 650; }
+.card h1:focus-visible { outline: 0; }
+.tagline { color: var(--ink); }
+.feats li { background: color-mix(in srgb, var(--hue) 11%, #fff); color: color-mix(in srgb, var(--hue) 70%, var(--ink)); }
+.frame { border: 0; box-shadow: 0 30px 70px color-mix(in srgb, var(--hue) 34%, transparent), 0 0 0 7px var(--ink); }
+
+/* The line, drawn like the strip map above a metro door. */
+#line { background: var(--ink); border: 0; }
+[data-stop] { --c: #ffbf1f; }
+[data-stop=taal] { --c: #ff5a43; }
+[data-stop=dharti] { --c: #22c77a; }
+[data-stop=ghartak] { --c: #ff9a2e; }
+[data-stop=muskmelon] { --c: #a7d129; }
+[data-stop=chiraag] { --c: #6f7dff; }
+[data-stop=grove-vcr] { --c: #b07cff; }
+[data-stop=chronosync] { --c: #3ea2ff; }
+[data-stop=pramaanbot] { --c: #23c4d6; }
+[data-stop=more] { --c: #ffffff; }
+#stations li::before { border-top-color: var(--c); border-top-width: 6px; }
+#stations a { color: #b9bdd3; }
+#stations a::before, #stations li.world a::before { background: var(--ink); border-color: var(--c); }
+#stations li.world a::before { background: radial-gradient(circle, var(--c) 0 3px, var(--ink) 4px); }
+#stations a:hover, #stations a[aria-current], #stations li.near a { color: #fff; }
+#stations a:hover::before { border-color: var(--c); }
+#stations a[aria-current] { color: var(--c); }
+#stations li.near a::before { border-color: #fff; }
+#train { background: #fff; border-color: var(--ink); box-shadow: 0 0 0 3px var(--line); }
+#hint { background: var(--line); color: var(--ink); box-shadow: 0 10px 26px rgb(13 16 32 / .24); }
+#hint::after { border-top-color: var(--line); }
+#hint b { color: var(--ink); }
+
+/* Achievements: solid signs on ink. */
+body[data-page=record] { background: var(--ink); }
+body[data-page=record] header { background: linear-gradient(#0d1020f5 60%, transparent); }
+body[data-page=record] .brand::before { background: var(--line); }
+body[data-page=record] header nav [aria-current=page] { background: #fff; color: var(--ink); }
+#record { background: var(--ink); }
+#record h1 { color: #fff; }
+#record h1::after { display: none; }
+#wall li { border: 0; background-color: #2438e8; }
+#wall li:first-child { background-color: var(--line); color: var(--ink); }
+#wall li:nth-child(2) { background-color: #2438e8; }
+#wall li:nth-child(3) { background-color: #c8321e; }
+#wall li:nth-child(4) { background-color: #0d7545; }
+#wall li:nth-child(5) { background-color: #6d28d9; }
+#wall li:nth-child(6) { background-color: #08707f; }
+#wall li:hover { outline: 3px solid #fff; }
+#wall b { color: #fff; }
+#wall li:first-child b { color: var(--ink); }
+dl.school div { border-top-color: var(--line); }
+#record .primary { background: var(--line); color: var(--ink); }
+
+@media (min-width: 901px) and (max-height: 720px) { .screen:not(#home) .card { --pad: 18px; --gap: 8px; padding: var(--pad); gap: var(--gap); } .card > .tagline { padding-bottom: 12px; } }
+@media (max-width: 900px) { .screen:not(#home) .card { --pad: 16px; --gap: 9px; } .card > .tagline { padding-bottom: 12px; } }
+@media (orientation: landscape) and (max-height: 520px) { .screen:not(#home) .card { --pad: 12px; --gap: 7px; padding: var(--pad); gap: var(--gap); } .card > .tagline { padding-bottom: 8px; } }
+/* The graphics start beside the wider panel. */
+@media (min-width: 901px) { .stage { left: calc(min(480px, 40vw) + 6vw); } #mapbox { left: calc(min(480px, 40vw) + 4vw); } }
+header nav a[aria-current=page]:not(#stations a) { background: var(--ink); color: #fff; text-decoration: none; padding: 5px 12px; margin: -5px -12px; border-radius: 30px; }
+body[data-page=record] header nav a[aria-current=page]:not(#stations a) { background: #fff; color: var(--ink); }
