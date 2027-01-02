@@ -16,6 +16,8 @@ export function reel(section: HTMLElement, slides: Slide[], full: (s: Slide) => 
   tryIt?.addEventListener('click', () => play(demo));
 
   const count = el('b', {}, `${features.length} features`), bar = el('i');
+  // The station opens on its name, then moves down to the features by itself.
+  let glide = 0;
   const items = features.map((s, i) => {
     const li = el('li', { style: `--i:${i}` },
       el('p', { class: 'num' }, String(i + 1).padStart(2, '0')),
@@ -37,7 +39,7 @@ export function reel(section: HTMLElement, slides: Slide[], full: (s: Slide) => 
       el('p', {}, text('.notice')),
       actions, tryIt,
       el('p', { class: 'reel-fine' }, [...card.querySelectorAll('.fine')].filter(p => !p.closest('.demo-only')).map(p => p.textContent).join(' '))),
-    el('div', { class: 'reel-progress' }, count, el('span', {}, bar)),
+    el('div', { class: 'reel-progress' }, el('strong', {}, text('h1')), count, el('span', {}, bar)),
     el('ol', {}, ...items.map(x => x.li)));
 
   const seen = new IntersectionObserver(entries => {
@@ -52,12 +54,22 @@ export function reel(section: HTMLElement, slides: Slide[], full: (s: Slide) => 
     bar.style.width = `${(n / items.length) * 100}%`;
   }, { passive: true });
 
+  const progress = root.querySelector('.reel-progress')!;
+  // A finger or wheel on the column means the reader is steering, so it stays where they put it.
+  for (const type of ['pointerdown', 'touchstart', 'wheel', 'keydown'])
+    root.addEventListener(type, () => clearTimeout(glide), { passive: true });
+
   return {
     root,
     // The drawn features (cards, the search box) exist once, so they are borrowed while the reel shows.
     enter() {
       for (const { li, slide } of items) if (slide.node) li.append(slide.node);
-      root.scrollTo({ top: 0, behavior: still ? 'auto' : 'instant' });
+      root.scrollTo({ top: 0, behavior: 'instant' });
+      clearTimeout(glide);
+      glide = window.setTimeout(() => {
+        const top = progress.getBoundingClientRect().top - root.getBoundingClientRect().top + root.scrollTop + 4;
+        root.scrollTo({ top, behavior: still ? 'instant' : 'smooth' });
+      }, 700);
     },
   };
 }
