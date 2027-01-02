@@ -55,6 +55,8 @@ async function start() {
   const fold = () => { menu.open = wide.matches; };
   wide.addEventListener('change', fold);
   fold();
+  // A choice closes the menu, including the one for where you already are.
+  menu.addEventListener('click', e => { if (!wide.matches && (e.target as Element).closest('a')) menu.open = false; });
 
   let station = 'home', under = '#home', inside = false, onPopup = false, moved = false;
   const project = popup(items, data.credentials, STOPS, () => {
@@ -122,6 +124,12 @@ async function start() {
   document.body.classList.add('ready');
   worlds.start();
   route();
+
+  // A phone visitor who lands on the front page is shown where they can go.
+  if (matchMedia('(max-width: 700px)').matches && !location.hash) {
+    const offer = setTimeout(() => { if (!moved && !document.querySelector('dialog[open]')) menu.open = true; }, 2000);
+    menu.querySelector('summary')!.addEventListener('click', () => clearTimeout(offer));
+  }
 }
 // If anything fails, fall back to the plain page.
 start().catch(error => { console.error(error); document.documentElement.classList.remove('js'); });

@@ -846,3 +846,16 @@ body[data-screen=chiraag]:has(#chiraag[data-mode=tour]) canvas#map { visibility:
 @media (max-width: 480px) { #tiles a { padding: 9px 7px; font-size: .8rem; } }
 /* The bar stays on screen once the name has scrolled away, so it carries the name. */
 @media (max-width: 700px) and (orientation: portrait) { .reel-progress strong { font-size: .92rem; color: var(--navy); white-space: nowrap; } }
+/* The projects are listed in the menu on phones only; wider screens have the line and the header. */
+.menu-label, .menu-projects { display: none; }
+@media (max-width: 700px) {
+  #menu[open] > div { justify-content: flex-start; justify-content: safe center; gap: 0 14px; display: grid; grid-template-columns: 1fr 1fr; align-content: safe center; padding: 62px 22px 20px; }
+  #menu[open] .menu-label { display: block; grid-column: 1 / -1; color: #b6c0e0; font-size: .74rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; padding: 10px 0 8px; }
+  #menu[open] .menu-projects { display: grid; grid-column: 1 / -1; grid-template-columns: 1fr 1fr; gap: 8px; padding-bottom: 8px; }
+  #menu[open] > div .menu-projects a { font-size: 1.05rem; padding: 11px 14px; border: 1px solid #ffffff40; border-radius: 14px; background: #ffffff14; animation: rise .45s cubic-bezier(.2,.8,.2,1) backwards; }
+  #menu[open] > div .menu-projects a[aria-current=page] { background: #fff; color: var(--navy); }
+  #menu[open] > div > a { font-size: 1.15rem; padding: 10px 0; }
+  /* Open, the button says how to get out. */
+  #menu[open] summary { font-size: 0; }
+  #menu[open] summary::after { content: 'Close ✕'; font-size: .82rem; }
+}
