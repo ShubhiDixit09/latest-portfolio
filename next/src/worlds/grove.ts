@@ -14,7 +14,7 @@ const FIRST = [12, 8, 3];
 const OLD: Rgb = [106, 61, 200], NEW: Rgb = [10, 145, 100], WRONG: Rgb = [170, 172, 204];
 const ROWS = ['Answer  Q→A', 'Rationale  QA→R', 'Both  Q→AR'];
 
-export const grove = () => tour('grove-vcr', [30, 58, 138], [
+export const grove = () => tour('grove-vcr', [123, 30, 58], [
   { label: 'The gains', caption: 'Twenty questions held out from training, before and after.', demo: true },
   s('Two stages', 'grove-pipeline', 'It picks an answer, locks it, then ranks the reasons. From the repository.'),
   facts('What is new', 'The parts that made the difference.', [

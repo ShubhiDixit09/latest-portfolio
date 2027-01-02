@@ -25,7 +25,9 @@
     <details id="menu">
       <summary>Menu</summary>
       <div>
+        <a href="#experience">Experience</a>
         <a href="#record">Achievements</a>
+        <a href="#timeline">Timeline</a>
         <a href="#certificates">Certificates</a>
         <a href="#kaggle">Kaggle</a>
         <a href="#open-source">Open source</a>
@@ -33,7 +35,6 @@
         <a href="#contact">Contact</a>
       </div>
     </details>
-    <a href="mailto:shubhi.dixit.dtu@gmail.com">Email</a>
     <a href="./assets/shubhi-dixit-resume.pdf" target="_blank" rel="noopener">Resume</a>
   </nav>
 </header>
@@ -213,6 +214,20 @@
     </dl>
   </div>
 </section>
+<section id="experience" class="page" tabindex="-1" aria-labelledby="experience-title" hidden>
+  <div class="sheet">
+    <h1 id="experience-title">Experience</h1>
+    <ul id="roles"></ul>
+  </div>
+</section>
+<section id="timeline" class="page" tabindex="-1" aria-labelledby="timeline-title" hidden>
+  <div class="sheet">
+    <h1 id="timeline-title">Timeline</h1>
+    <p>Every hackathon, Kaggle competition, challenge and contest I have on record, with what I built for it.</p>
+    <div id="event-filters" class="chips" role="group" aria-label="Filter the timeline"></div>
+    <div id="events"></div>
+  </div>
+</section>
 <section id="certificates" class="page" tabindex="-1" aria-labelledby="certificates-title" hidden>
   <div class="sheet">
     <h1 id="certificates-title">Certificates</h1>
@@ -257,18 +272,26 @@
   <div class="sheet">
     <h1 id="contact-title">Get in touch.</h1>
     <p>For internships, research, open-source work, or a project you think I’d enjoy.</p>
-    <div class="contact-list">
-      <a href="mailto:shubhi.dixit.dtu@gmail.com"><span>Email</span><span class="contact-detail">shubhi.dixit.dtu@gmail.com</span><span aria-hidden="true">↗</span></a>
-      <a target="_blank" rel="noopener noreferrer" href="https://github.com/ShubhiDixit09"><span>GitHub</span><span class="contact-detail">ShubhiDixit09</span><span aria-hidden="true">↗</span></a>
-      <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/shubhi-dixit-dtu/"><span>LinkedIn</span><span class="contact-detail">shubhi-dixit-dtu</span><span aria-hidden="true">↗</span></a>
-      <a target="_blank" rel="noopener noreferrer" href="https://leetcode.com/u/shubhi_dixit_09/"><span>LeetCode</span><span class="contact-detail">shubhi_dixit_09</span><span aria-hidden="true">↗</span></a>
-      <a target="_blank" rel="noopener noreferrer" href="https://codeforces.com/profile/shubhi.dixit.dtu"><span>Codeforces</span><span class="contact-detail">shubhi.dixit.dtu</span><span aria-hidden="true">↗</span></a>
+    <div class="contact-main">
+      <a class="c" href="tel:+919311535683"><span>Phone</span><span class="contact-detail">+91 93115 35683</span><b aria-hidden="true">↗</b></a>
+      <a class="c" href="mailto:shubhi.dixit.dtu@gmail.com"><span>Email</span><span class="contact-detail">shubhi.dixit.dtu@gmail.com</span><b aria-hidden="true">↗</b></a>
+      <a class="c" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/shubhi-dixit-dtu/"><span>LinkedIn</span><span class="contact-detail">shubhi-dixit-dtu</span><b aria-hidden="true">↗</b></a>
+      <a class="c" target="_blank" rel="noopener noreferrer" href="https://github.com/ShubhiDixit09"><span>GitHub</span><span class="contact-detail">ShubhiDixit09</span><b aria-hidden="true">↗</b></a>
+    </div>
+    <h2 class="contact-sub">Coding profiles</h2>
+    <div class="contact-more">
+      <a class="m" target="_blank" rel="noopener noreferrer" href="https://leetcode.com/u/shubhi_dixit_09/"><span>LeetCode</span><span class="contact-detail">shubhi_dixit_09</span><b aria-hidden="true">↗</b></a>
+      <a class="m" target="_blank" rel="noopener noreferrer" href="https://codeforces.com/profile/shubhi.dixit.dtu"><span>Codeforces</span><span class="contact-detail">shubhi.dixit.dtu</span><b aria-hidden="true">↗</b></a>
     </div>
   </div>
 </section>
 </div>
 <!--plain-->
-<dialog id="zoom" aria-label="Screenshot"><form method="dialog"><button aria-label="Close">Close ✕</button></form><img alt=""></dialog>
+<dialog id="zoom" aria-label="Screenshot">
+  <div class="zoom-top"><b id="zoom-label"></b><button type="button" id="zoom-turn">Turn</button><button type="button" id="zoom-close">Close ✕</button></div>
+  <div class="zoom-stage"><img alt=""></div>
+  <div class="zoom-foot"><button type="button" id="zoom-prev" aria-label="Previous screen">‹</button><p id="zoom-caption"></p><button type="button" id="zoom-next" aria-label="Next screen">›</button></div>
+</dialog>
 
 
 <a id="hint" href="#taal"><span><span class="for-mouse">Scroll</span><span class="for-touch">Swipe</span> to ride through my work</span> <b aria-hidden="true"><i>›</i><i>›</i><i>›</i></b></a>

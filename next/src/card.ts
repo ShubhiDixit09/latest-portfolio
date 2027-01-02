@@ -1,7 +1,7 @@
 // A project as a box: picture, what it is, and its links. Used by All work and More.
 import { el, outside, pathOf, type Work } from './work';
 
-const HUES = ['#1e3a8a'];
+const HUES = ['#7b1e3a'];
 
 export function card(w: Work, i: number, heading: 'h2' | 'h3' = 'h3') {
   const page = w.group !== 'Open Source Contributions';
