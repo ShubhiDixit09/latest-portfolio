@@ -465,3 +465,9 @@ body[data-page=record] header :focus-visible, #record :focus-visible { outline-c
   dl.school dt { font-size: .68rem; }
   dl.school dd { font-size: 1.1rem; }
 }
+/* About opens on the contribution calendar. A narrow screen starts at the latest months. */
+#about .sheet { gap: 12px; }
+#about .sheet > h2:first-child { margin-top: 0; }
+#about h1 { font-size: clamp(1.9rem, 4vw, 3.2rem); margin-top: 10px; }
+.activity { direction: rtl; }
+.activity img { display: block; margin-inline: auto; direction: ltr; }
