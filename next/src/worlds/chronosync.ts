@@ -1,6 +1,7 @@
 // A week of classes, drawn with the points. Break it, and the project's solver repairs it.
 import type { Ask, Lesson, Reply } from './chronosync.worker';
 import { tour } from './tour';
+import { s } from './facts';
 import { $, N, boxOf, font, put, rng, still, type Rgb, type World } from '../util';
 
 const COLOURS: Record<string, Rgb> = { blue: [46, 104, 208], amber: [204, 124, 0], sage: [34, 138, 74], violet: [112, 72, 204], sand: [150, 112, 56], rose: [196, 58, 104] };
@@ -9,11 +10,16 @@ const CLASH: Rgb = [255, 70, 90];
 // The station opens on the live solver. The rest of the tabs are the app's own screens.
 export const chronosync = () => tour('chronosync', [29, 91, 190], [
   { label: 'Try the solver', caption: 'The app’s own solver on its sample week. Tap a class, then another time.', demo: true },
-  { label: 'Timetable', shot: 'chronosync-week', caption: 'The week in the live app, with clashes, preference fit and room use.' },
-  { label: 'Teachers', shot: 'chronosync-teachers', caption: 'Preferred hours, blocked hours and weekly load for each teacher.' },
-  { label: 'Subjects', shot: 'chronosync-subjects', caption: 'Periods, class sections and assigned teachers.' },
-  { label: 'Rules', shot: 'chronosync-rules', caption: 'The hard rules, and how the solver works through them.' },
-  { label: 'Templates', shot: 'chronosync-templates', caption: 'Start from a department, a school or a blank week.' },
+  s('Timetable', 'chronosync-week', 'The week by class, teacher or room, with clashes, preference fit and room use.'),
+  s('Move and lock', 'chronosync-move', 'Move a period, lock it, or ask for clash-free slots.'),
+  s('Feasibility check', 'chronosync-feasibility', 'Checks there are enough rooms, slots and teachers before solving.'),
+  s('Rules', 'chronosync-rules', 'Hard rules that are never broken, and soft ones you can weigh.'),
+  s('Solver settings', 'chronosync-settings', 'Population, generations, tabu moves and the seed.'),
+  s('Week and periods', 'chronosync-periods', 'Teaching days, periods and breaks.'),
+  s('Teachers', 'chronosync-teachers', 'Preferred hours, blocked hours and weekly load.'),
+  s('Subjects', 'chronosync-subjects', 'Periods, class sections and assigned teachers, with CSV import.'),
+  s('Templates', 'chronosync-templates', 'Start from a department, a school or a blank week.'),
+  s('Exports', 'chronosync-export', 'Excel grids, a period list, a calendar file, PDF or the whole workspace.'),
 ], solver());
 
 function solver(): World {

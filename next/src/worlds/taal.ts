@@ -1,3 +1,5 @@
+import { tour } from './tour';
+import { s } from './facts';
 // 6,000 points leave the Red Fort, queue at one gate and walk to the metro.
 import { GATE, GAP, HORIZON, PEAK_AT, SPREAD, VISITORS, WAVES, run } from '../taal-model';
 import { $, N, put, still, type Rgb, type World } from '../util';
@@ -21,7 +23,23 @@ function probit(p: number): number {
 let seed = 42;
 const rand = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
 
-export function taal(): World {
+export const taal = () => tour('taal', [30, 58, 138], [
+  { label: 'Try it', caption: 'A simplified run of the gate queue. Move the slider.', demo: true },
+  s('Overview', 'taal-overview', 'One crowd, all at once or in waves, with the measures that change.'),
+  s('Sync dial', 'taal-dpi', 'How bunched the exit times are, on a clock face.'),
+  s('Corridor twin', 'taal-twin', 'The gate, metro, e-rickshaws, chargers and feeder, minute by minute.'),
+  s('With and without', 'taal-parallel', 'Same crowd and seed, compared, including the extra waiting.'),
+  s('Cascade lag', 'taal-cascade', 'How long before the surge reaches the metro, chargers and grid.'),
+  s('Resident Shield', 'taal-shield', 'Options that push crowds into residential lanes are rejected.'),
+  s('What-if lab', 'taal-whatif', 'Change crowd, compliance and heat, then run 100 trials.'),
+  s('Visitor pass', 'taal-visitor', 'A visitor is offered a later wave, and may decline.'),
+  s('Transit and energy', 'taal-systems', 'Metro line relief and a modelled transformer.'),
+  s('Places', 'taal-places', 'Other places to send a wave, with shaded routes.'),
+  s('Your data', 'taal-data', 'Add a street or upload counts, with personal columns stripped.'),
+  s('Validation', 'taal-validation', 'Checks on where the method fails, on synthetic data.'),
+], crowd());
+
+function crowd(): World {
   const order = Array.from({ length: VISITORS }, (_, i) => i);
   for (let i = VISITORS - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
   const base = new Float32Array(VISITORS), willing = new Float32Array(VISITORS), wave = new Uint8Array(VISITORS);
@@ -69,12 +87,13 @@ export function taal(): World {
   const world: World = {
     dirty: true,
     layout() {
-      const r = $('#taalbox').getBoundingClientRect();
+      const r = $('#taal .tour-view').getBoundingClientRect();
       box = { x: r.left, y: r.top, w: r.width, h: r.height };
       crowdH = box.h * 0.62;
       world.dirty = true;
     },
     enter() {
+      world.layout();
       clock = still ? PEAK_AT + 6 : PEAK_AT - 9;
       schedule();
     },

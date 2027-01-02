@@ -1,3 +1,5 @@
+import { tour } from './tour';
+import { facts, s } from './facts';
 // GROVE-VCR's 20 held-out questions, one disc each: how many the first prototype
 // got right, and how many more the final system does. All three scores went up.
 import results from '../data/grove.csv?raw';
@@ -12,11 +14,33 @@ const FIRST = [12, 8, 3];
 const OLD: Rgb = [106, 61, 200], NEW: Rgb = [10, 145, 100], WRONG: Rgb = [170, 172, 204];
 const ROWS = ['Answer  Q→A', 'Rationale  QA→R', 'Both  Q→AR'];
 
-export function grove(): World {
+export const grove = () => tour('grove-vcr', [30, 58, 138], [
+  { label: 'The gains', caption: 'Twenty questions held out from training, before and after.', demo: true },
+  s('Two stages', 'grove-pipeline', 'It picks an answer, locks it, then ranks the reasons. From the repository.'),
+  facts('What is new', 'The parts that made the difference.', [
+    ['Question-guided crop', 'Looks again at only the people and objects the question names.'],
+    ['Answer lock', 'The reason cannot talk it out of its answer.'],
+    ['Learned ranker', 'Five features per reason, including how far ahead of the others it is.'],
+    ['Backbone', 'A frozen, 4-bit Qwen2.5-VL 3B. Nothing is typed by hand at run time.'],
+  ]),
+  facts('Same-snapshot test', 'Against the sequential baseline on the final 20 questions.', [
+    ['Answer', '80% before, 80% with GROVE'],
+    ['Rationale', '50% before, 55% with GROVE'],
+    ['Both', '40% before, 40% with GROVE'],
+  ]),
+  facts('What was rejected', 'Tried, saved and left out when it did not help.', [
+    ['Blur test', 'Counterfactual blurring of the image.'],
+    ['Reciprocal check', 'Verifying the answer from the reason.'],
+    ['Entailment scoring', 'Scoring whether a reason follows from the answer.'],
+    ['Answer reranking', 'Changing the answer after seeing reasons.'],
+  ]),
+], discsWorld());
+
+function discsWorld(): World {
   const rand = rng(3), a = new Float32Array(N), d = new Float32Array(N);
   for (let i = 0; i < N; i++) { a[i] = rand() * Math.PI * 2; d[i] = rand(); }
   const crop = $<HTMLInputElement>('#g-crop');
-  let gained = false, wait = 0, box = boxOf('#grove-vcr .stage'), per = 10, radius = 12;
+  let gained = false, wait = 0, box = { x: 0, y: 0, w: 1, h: 1 }, per = 10, radius = 12;
   const discs: [number, number][] = [];
   const now_ = () => (crop.checked ? FINAL.crop : FINAL.full);
 
@@ -37,7 +61,7 @@ export function grove(): World {
   const world: World = {
     dirty: true,
     layout() {
-      box = boxOf('#grove-vcr .stage');
+      box = boxOf('#grove-vcr .tour-view');
       per = box.w < 640 ? 10 : 20;
       const lines = 20 / per, groupH = box.h / 3, cell = box.w / per;
       const gap = Math.min(cell, (groupH - 48) / lines);
@@ -47,7 +71,7 @@ export function grove(): World {
           discs[row * 20 + q] = [box.x + (q % per) * cell + cell / 2, box.y + row * groupH + 40 + Math.floor(q / per) * gap + gap / 2];
       world.dirty = true;
     },
-    enter() { update(); replay(); },
+    enter() { world.layout(); update(); replay(); },
     frame(now, dt, out) {
       // Show where it started, then light up what was gained.
       if (!gained && (wait += dt) > 1.4) { gained = true; world.dirty = true; }

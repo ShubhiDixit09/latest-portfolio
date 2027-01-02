@@ -660,3 +660,24 @@ body[data-page=record] .brand::before { background: #fff; }
 dl.school div { border-top-color: #8ea6f0; }
 #record .primary { background: #fff; color: var(--ink); }
 body[data-page=record] header :focus-visible, #record :focus-visible { outline-color: #8ea6f0; }
+
+/* A station's features: many tabs, an overview that fits them all, and cards for what has no screen. */
+.screen .tour-tabs.many { gap: 5px; }
+.screen .tour-tabs.many button { font-size: .76rem; padding: 5px 11px; }
+.mosaic { grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); }
+.mosaic span { font-size: .64rem; }
+.facts { height: 100%; overflow: auto; display: grid; align-content: safe center; gap: 3cqh; padding: 5cqh 6cqw; text-align: left; }
+.facts h3 { font-size: clamp(1.1rem, 3.4cqw, 1.9rem); font-weight: 800; color: var(--navy); }
+.facts dl { display: grid; grid-template-columns: minmax(6rem, max-content) 1fr; gap: 1.8cqh 3cqw; font-size: clamp(.76rem, 1.8cqw, 1.05rem); line-height: 1.4; }
+.facts dt { font-weight: 800; }
+.facts dd { color: var(--soft); }
+body:has(#chiraag[data-mode=tour]) canvas#map { visibility: hidden; }
+.screen .tour-tabs.many { gap: 4px; }
+.screen .tour-tabs.many button { font-size: .71rem; padding: 3px 8px; min-height: 0; }
+.mosaic { grid-auto-rows: auto; align-content: center; }
+.screen .mosaic button { aspect-ratio: 16 / 10; }
+.mosaic span { max-width: calc(100% - 8px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .6rem; }
+@media (max-width: 900px) and (orientation: portrait) {
+  :is(#taal, #chiraag, #grove-vcr, #chronosync)[data-mode=tour] .card { max-height: 46%; align-content: start; }
+  :is(#taal, #chiraag, #grove-vcr, #chronosync)[data-mode=tour] .stage.tour { bottom: calc(46% + 4px); }
+}
