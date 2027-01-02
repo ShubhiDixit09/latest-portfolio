@@ -21,7 +21,7 @@ export function tour(id: string, hue: Rgb, slides: Slide[], demo?: World): World
 
   // With no overview of its own, a station opens on every screen at once.
   const shots = slides.filter(s => s.shot || s.src);
-  if (!slides.some(s => s.node)) {
+  if (!slides.some(s => s.node) && !slides[0].demo) {
     const mosaic = document.createElement('div');
     mosaic.className = 'mosaic';
     for (const [i, s] of shots.entries()) {
@@ -136,7 +136,7 @@ export function tour(id: string, hue: Rgb, slides: Slide[], demo?: World): World
       for (let i = 0; i < N * STRIDE; i++) now_[i] += (aim[i] - now_[i]) * m;
       fresh = false;
       out.set(now_);
-      if (!took && !held && !still) {
+      if (!took && !held && !still && !slides[at].demo) {
         clock += dt;
         if (clock > SECONDS) { let next = at + 1; if (slides[next % slides.length].demo) next++; show(next); }
       }

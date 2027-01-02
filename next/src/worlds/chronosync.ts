@@ -1,14 +1,25 @@
 // A week of classes, drawn with the points. Break it, and the project's solver repairs it.
 import type { Ask, Lesson, Reply } from './chronosync.worker';
+import { tour } from './tour';
 import { $, N, boxOf, font, put, rng, still, type Rgb, type World } from '../util';
 
 const COLOURS: Record<string, Rgb> = { blue: [46, 104, 208], amber: [204, 124, 0], sage: [34, 138, 74], violet: [112, 72, 204], sand: [150, 112, 56], rose: [196, 58, 104] };
 const CLASH: Rgb = [255, 70, 90];
 
-export function chronosync(): World {
+// The station opens on the live solver. The rest of the tabs are the app's own screens.
+export const chronosync = () => tour('chronosync', [29, 91, 190], [
+  { label: 'Try the solver', caption: 'The app’s own solver on its sample week. Tap a class, then another time.', demo: true },
+  { label: 'Timetable', shot: 'chronosync-week', caption: 'The week in the live app, with clashes, preference fit and room use.' },
+  { label: 'Teachers', shot: 'chronosync-teachers', caption: 'Preferred hours, blocked hours and weekly load for each teacher.' },
+  { label: 'Subjects', shot: 'chronosync-subjects', caption: 'Periods, class sections and assigned teachers.' },
+  { label: 'Rules', shot: 'chronosync-rules', caption: 'The hard rules, and how the solver works through them.' },
+  { label: 'Templates', shot: 'chronosync-templates', caption: 'Start from a department, a school or a blank week.' },
+], solver());
+
+function solver(): World {
   const worker = new Worker(new URL('./chronosync.worker.ts', import.meta.url), { type: 'module' });
   const rand = rng(13), jx = Float32Array.from({ length: N }, rand), jy = Float32Array.from({ length: N }, rand);
-  let lessons: Lesson[] = [], days: string[] = [], slots: string[] = [], box = boxOf('#chronosync .stage');
+  let lessons: Lesson[] = [], days: string[] = [], slots: string[] = [], box = { x: 0, y: 0, w: 1, h: 1 };
   let rects: { x: number; y: number; w: number; h: number }[] = [], clashing = new Set<number>(), picked = -1, timer = 0;
   const button = $<HTMLButtonElement>('#c-clash'), status = $('#c-status');
   const send = (ask: Ask) => worker.postMessage(ask);
@@ -76,7 +87,7 @@ export function chronosync(): World {
   });
   // Tap a class, then tap another time to move it there.
   $('#map').addEventListener('click', ev => {
-    if (document.body.dataset.screen !== 'chronosync' || !lessons.length || button.disabled) return;
+    if (document.body.dataset.screen !== 'chronosync' || $('#chronosync').dataset.mode !== 'demo' || !lessons.length || button.disabled) return;
     const { clientX: x, clientY: y } = ev as MouseEvent, { w, h } = cell();
     const hit = rects.findIndex(r => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h);
     const day = Math.floor((x - box.x - side) / w), slot = Math.floor((y - box.y - head) / h);
@@ -93,8 +104,8 @@ export function chronosync(): World {
 
   const world: World = {
     dirty: true,
-    layout() { box = boxOf('#chronosync .stage'); if (lessons.length) arrange(); },
-    enter() { world.dirty = true; },
+    layout() { box = boxOf('#chronosync .tour-view'); if (lessons.length) arrange(); },
+    enter() { world.layout(); world.dirty = true; },
     frame(now, _dt, out) {
       const per = lessons.length ? Math.floor(N / lessons.length) : N;
       for (let i = 0; i < N; i++) {
