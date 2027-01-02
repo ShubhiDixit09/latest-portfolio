@@ -8,7 +8,8 @@ export type Slide = { label: string; caption: string; shot?: string; src?: strin
 
 const SECONDS = 5;
 
-export function tour(id: string, hue: Rgb, slides: Slide[], demo?: World): World {
+// `open` names the screen a station starts on, when that is not its first tab.
+export function tour(id: string, hue: Rgb, slides: Slide[], demo?: World, open?: string): World {
   const section = $(`#${id}`), stage = section.querySelector<HTMLElement>('.stage')!;
   stage.classList.add('tour');
   stage.removeAttribute('aria-hidden');
@@ -39,6 +40,7 @@ export function tour(id: string, hue: Rgb, slides: Slide[], demo?: World): World
   slides = [...slides.slice(0, first), { label: 'Everything', caption: 'Pick a screen.', node: mosaic }, ...slides.slice(first)];
   tabs.classList.toggle('many', slides.length > 9);
 
+  const start = Math.max(0, slides.findIndex(s => s.label === open));
   let at = -1, clock = 0, took = false, held = false;
   const panes = slides.map(() => document.createElement('div'));
   const buttons = slides.map((s, i) => {
@@ -118,7 +120,9 @@ export function tour(id: string, hue: Rgb, slides: Slide[], demo?: World): World
   back.addEventListener('click', () => toColumn());
   stage.prepend(back);
   function toColumn() {
-    if (!column) { column = reel(section, slides.filter(s => s.node !== mosaic), full, i => show(i)); stage.append(column.root); }
+    if (!column) { // The opening screen leads the column; the rest keep their order.
+      const listed = slides.filter(s => s.node !== mosaic).sort((a, b) => Number(b.label === open) - Number(a.label === open));
+      column = reel(section, listed, full, i => show(slides.indexOf(listed[i]))); stage.append(column.root); }
     at = -1;
     section.dataset.mode = 'reel';
     column.enter();
@@ -129,11 +133,11 @@ export function tour(id: string, hue: Rgb, slides: Slide[], demo?: World): World
     get dirty() { return own || (!!demo && section.dataset.mode === 'demo' && demo.dirty); },
     set dirty(v: boolean) { own = v; if (demo) demo.dirty = v; },
     layout() { fresh = true; demo?.layout(); world.dirty = true; },
-    enter() { took = false; fresh = true; if (phone.matches) toColumn(); else show(0); },
+    enter() { took = false; fresh = true; if (phone.matches) toColumn(); else show(start); },
     frame(now, dt, out) {
       // Turning the phone, or resizing a window, moves between the column and the tabs.
       if (phone.matches && section.dataset.mode === 'tour') toColumn();
-      else if (!phone.matches && section.dataset.mode === 'reel') show(0);
+      else if (!phone.matches && section.dataset.mode === 'reel') show(start);
       const inDemo = !!slides[at]?.demo;
       if (inDemo) demo!.frame(now, dt, aim); else rest(aim);
       // Ease between one shape and the next.
