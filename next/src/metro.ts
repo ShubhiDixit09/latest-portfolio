@@ -100,7 +100,7 @@ export function metro(items: Work[]) {
   let from: Touch | null = null;
   addEventListener('touchstart', e => {
     const t = e.target as Element;
-    from = e.touches.length === 1 && !t.closest('input, #line, #mapbox, .tour-tabs, .pins') ? e.touches[0] : null;
+    from = e.touches.length === 1 && !t.closest('input, #line, #mapbox, .tour-tabs') ? e.touches[0] : null;
   }, { passive: true });
   addEventListener('touchend', e => {
     if (!from || busy()) return;
