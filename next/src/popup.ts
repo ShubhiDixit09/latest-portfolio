@@ -17,7 +17,7 @@ export function popup(items: Work[], certificates: Record_['credentials'], stati
       el('h2', { id: 'project-name' }, w.name),
       el('p', { class: 'ask' }, n?.ask ?? w.title ?? ''),
       el('p', {}, w.summary),
-      el('div', { class: 'actions' }, stations.includes(w.id) ? el('a', { href: `#${w.id}`, class: 'primary' }, 'Operate it here') : '', ...w.links.map(([label, url], i) => outside(label, url, i || stations.includes(w.id) ? 'secondary' : 'primary'))),
+      el('div', { class: 'actions' }, stations.includes(w.id) ? el('a', { href: `#${w.id}`, class: 'primary' }, 'See it on the line') : '', ...w.links.map(([label, url], i) => outside(label, url, i || stations.includes(w.id) ? 'secondary' : 'primary'))),
       w.image ? el('img', { src: `./assets/${w.image}.webp`, alt: `${w.name} interface preview` }) : '',
       n ? el('p', { class: 'fact' }, el('b', {}, n.fact[0]), el('span', {}, n.fact[1])) : '',
       section('What I worked on', el('p', {}, w.build ?? '')),

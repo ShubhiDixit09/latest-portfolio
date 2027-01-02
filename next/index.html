@@ -45,9 +45,8 @@
     <h1 id="name"><span>Shubhi</span><span>Dixit</span></h1>
     <p class="line">I build full-stack tools and test how AI behaves.</p>
     <div class="actions">
-      <a class="primary" href="#taal">Ride to TAAL</a>
-      <button type="button" class="secondary" data-work>See all work</button>
-      <button type="button" id="scatter">Scatter the lights</button>
+      <button type="button" class="primary" data-work>See all work</button>
+      <button type="button" class="secondary" id="scatter">Scatter the lights</button>
     </div>
   </div>
   <aside>
@@ -80,9 +79,15 @@
 </section>
 
 <section id="dharti" class="screen" aria-labelledby="dharti-name">
-  <div class="stage" aria-hidden="true"></div>
+  <div class="stage"></div>
   <div class="card">
     <h1 id="dharti-name" tabindex="-1">DHARTI</h1>
+    <div class="tour-only">
+    <p class="notice">One workspace for acquiring the land under a road: map, money, awards, grievances and an evidence trail.</p>
+    <ul class="feats" aria-label="Also inside"><li>PCI ribbon</li><li>Process flowchart</li><li>e-Adhigrahan gateway</li><li>Voice assistant</li><li>Citizen corner</li><li>MIS report</li><li>Dataset ingestion</li><li>Role views</li><li>Seven-rule evidence gate</li><li>C++ continuity engine</li><li>SHA-256 ledger</li><li>Installable app</li></ul>
+    <p class="fine">Screens from the team’s prototype, running on demo data.</p>
+    </div>
+    <div class="demo-only">
     <p class="notice">Take one paper away from one 100 m parcel. Most of the land stays ready, but the road stops there.</p>
     <div class="picker">
       <button type="button" id="d-prev" aria-label="Previous parcel">◀</button>
@@ -95,27 +100,32 @@
       <div><dt>Land ready in total</dt><dd id="d-total">–</dd></div>
       <div><dt>Longest unbroken share</dt><dd id="d-pci">–</dd></div>
     </dl>
-    <div class="actions" data-links="dharti"><button type="button" id="d-reset">Restore all</button></div>
-    <p class="fine">A made-up 4 km corridor with four papers per parcel. The continuity measure follows DHARTI’s engine. Team project.</p>
+    <button type="button" id="d-reset">Restore all</button>
+    <p class="fine">A made-up 4 km corridor with four papers per parcel. The continuity measure follows DHARTI’s engine.</p>
+    </div>
+    <div class="actions" data-links="dharti"></div>
+  </div>
+</section>
+
+<section id="ghartak" class="screen" aria-labelledby="ghartak-name">
+  <div class="stage"></div>
+  <div class="card">
+    <h1 id="ghartak-name" tabindex="-1">Ghar Tak</h1>
+    <p class="notice">Compare the ways home for the hour you will actually be on them.</p>
+    <ul class="feats" aria-label="Also inside"><li>Walk, metro or cab</li><li>Trip check-ins</li><li>SOS</li><li>Trusted contacts</li><li>Teen mode</li><li>Live link</li><li>Installable app</li></ul>
+    <div class="actions" data-links="ghartak"></div>
+    <p class="fine">Team project. My part: map visibility, light and dark themes, the mobile viewport and map interactions. Crowd activity is estimated from proxies, so a score is no safety guarantee.</p>
   </div>
 </section>
 
 <section id="muskmelon" class="screen" aria-labelledby="muskmelon-name">
-  <div class="stage" aria-hidden="true"></div>
+  <div class="stage"></div>
   <div class="card">
     <h1 id="muskmelon-name" tabindex="-1">MuskMelon</h1>
-    <p class="notice">Drag the date back and the answer changes, because later records no longer exist.</p>
-    <label for="m-date">Ask as of <output id="m-when">–</output></label>
-    <input id="m-date" type="range" min="0" max="191" value="134">
-    <div class="chips" role="group" aria-label="Topic">
-      <button type="button" data-topic="crypto" aria-pressed="true">Crypto</button>
-      <button type="button" data-topic="ai" aria-pressed="false">AI</button>
-      <button type="button" data-topic="mars" aria-pressed="false">Mars</button>
-    </div>
-    <blockquote aria-live="polite"><small id="m-meta"></small><p id="m-text"></p></blockquote>
-    <p class="fine">Records existing by that date: <b id="m-count">–</b></p>
+    <p class="notice">Ask a question, move back in time, compare what changed, and check the receipt.</p>
+    <ul class="feats" aria-label="Also inside"><li>Knowledge Commits</li><li>Time Lens</li><li>Belief Diff</li><li>Answer Receipts</li><li>Context Capsule</li><li>User Twin</li></ul>
     <div class="actions" data-links="muskmelon"></div>
-    <p class="fine">Date filter and topic match only, over the project’s bundled archive about Elon Musk. Record text is as stored there and has not been checked as verbatim quotation.</p>
+    <p class="fine">Screens from the hosted app, which runs on a bundled archive. Fourth at VibeWright, NSUT Oblivion ’26.</p>
   </div>
 </section>
 
@@ -141,38 +151,22 @@
     <p class="fine">Archived 4 September 2026 pilot data, not live lighting or a safety guarantee. Unsurveyed road counts as 25% unlit, the survey average. The demo also tries stronger weights than the app’s night setting. Tap a junction to move B. Map data © OpenStreetMap contributors. Team project.</p>
   </div>
 </section>
+
 <section id="grove-vcr" class="screen" aria-labelledby="grove-vcr-name">
   <div class="stage" aria-hidden="true"></div>
   <div class="card">
     <h1 id="grove-vcr-name" tabindex="-1">GROVE-VCR</h1>
-    <p class="notice">Switch the question-guided crop on. Two explanations turn right and one turns wrong.</p>
-    <label class="switch"><input id="g-crop" type="checkbox"> Question-guided crop</label>
-    <dl class="readout">
-      <div><dt>Answers</dt><dd id="g-0">–</dd></div>
-      <div><dt>Explanations</dt><dd id="g-1">–</dd></div>
-      <div><dt>Both</dt><dd id="g-2">–</dd></div>
+    <p class="notice">All three scores went up from the first prototype to the final system.</p>
+    <dl class="readout gains">
+      <div><dt>Answer</dt><dd id="g-0">–</dd><dd id="g-0-more">–</dd></div>
+      <div><dt>Rationale</dt><dd id="g-1">–</dd><dd id="g-1-more">–</dd></div>
+      <div><dt>Both</dt><dd id="g-2">–</dd><dd id="g-2-more">–</dd></div>
     </dl>
+    <label class="switch"><input id="g-crop" type="checkbox" checked> Question-guided crop</label>
     <p class="fine" id="g-note" aria-live="polite"></p>
-    <p class="key dots"><span style="--k:#6a3dc8">Right</span><span style="--k:#aaaccc">Wrong</span><span style="--k:#0a9164">Gained</span><span style="--k:#d62854">Lost</span></p>
-    <div class="actions" data-links="grove-vcr"><button type="button" id="g-first" aria-pressed="false">Show the first prototype</button></div>
-    <p class="fine">Recorded results on 20 held-out questions. Across the whole project, from first prototype to final system, answers went from 12 to 16, explanations from 8 to 11 and both from 3 to 8. That gain is not from the crop alone.</p>
-  </div>
-</section>
-
-<section id="jeevanmesh" class="screen" aria-labelledby="jeevanmesh-name">
-  <div class="stage" aria-hidden="true"></div>
-  <div class="card">
-    <h1 id="jeevanmesh-name" tabindex="-1">JeevanMesh</h1>
-    <p class="notice">Cut the radio link. One drone stops relaying and starts carrying the messages across.</p>
-    <button type="button" id="j-cut" class="secondary">Cut the radio link</button>
-    <dl class="readout">
-      <div><dt>Radio link</dt><dd id="j-link">–</dd></div>
-      <div><dt>Reports waiting</dt><dd id="j-wait">–</dd></div>
-      <div><dt>Reached camp</dt><dd id="j-done">–</dd></div>
-    </dl>
-    <p class="key dots"><span style="--k:#08808c">Drone</span><span style="--k:#d68000">Report, carrier</span><span style="--k:#8a80b0">Ridge, searched ground</span></p>
-    <div class="actions" data-links="jeevanmesh"></div>
-    <p class="fine">A small model written for this page to show role switching, spiral search and store-carry-forward. It is not the project’s simulator, and no real drones are involved.</p>
+    <p class="key dots"><span style="--k:#6a3dc8">First prototype</span><span style="--k:#0a9164">Gained</span><span style="--k:#aaaccc">Still wrong</span></p>
+    <div class="actions" data-links="grove-vcr"><button type="button" id="g-replay">Replay the gains</button></div>
+    <p class="fine">Internal holdout of 20 image-disjoint questions. The discs show counts, not which questions changed.</p>
   </div>
 </section>
 
@@ -193,14 +187,14 @@
   </div>
 </section>
 
-<section id="record" class="screen" aria-labelledby="record-name">
-  <div class="stage" aria-hidden="true"></div>
-  <span id="r-word" aria-hidden="true"></span>
+<section id="pramaanbot" class="screen" aria-labelledby="pramaanbot-name">
+  <div class="stage"></div>
   <div class="card">
-    <h1 id="record-name" tabindex="-1">Achievements</h1>
-    <div id="r-list"></div>
-    <p class="school"><b>Delhi Technological University</b> · B.Tech, Computer Science and Engineering, 2025–2029<br>CBSE Class X <b>95.8%</b> · CBSE Class XII <b>89.8%</b></p>
-    <div class="actions"><a class="primary" href="#certificates">See certificates</a></div>
+    <h1 id="pramaanbot-name" tabindex="-1">PramaanBot</h1>
+    <p class="notice">Keep the case and its sources together: facts, evidence, the law that applies and the draft.</p>
+    <ul class="feats" aria-label="Also inside"><li>Encrypted case vault</li><li>Hinglish search</li><li>Evidence parsing</li><li>Draft preparation</li><li>Output checks</li></ul>
+    <div class="actions" data-links="pramaanbot"></div>
+    <p class="fine">Information and drafting support. The summaries are not statute text or lawyer-verified advice.</p>
   </div>
 </section>
 
@@ -209,7 +203,19 @@
 <section id="more" class="page" tabindex="-1" aria-labelledby="more-title" hidden>
   <div class="sheet">
     <h1 id="more-title">More projects</h1>
-    <ol id="more-list"></ol>
+    <ul id="more-list" class="cards"></ul>
+  </div>
+</section>
+<section id="record" class="page" tabindex="-1" aria-labelledby="record-title" hidden>
+  <div class="sheet">
+    <h1 id="record-title">Achievements</h1>
+    <ul id="wall"></ul>
+    <dl class="school">
+      <div><dt>Delhi Technological University · B.Tech, Computer Science and Engineering</dt><dd>2025–2029</dd></div>
+      <div><dt>CBSE Class XII</dt><dd>89.8%</dd></div>
+      <div><dt>CBSE Class X</dt><dd>95.8%</dd></div>
+    </dl>
+    <p><a class="primary" href="#certificates">See certificates</a></p>
   </div>
 </section>
 <section id="certificates" class="page" tabindex="-1" aria-labelledby="certificates-title" hidden>
@@ -267,6 +273,7 @@
 </section>
 </div>
 <!--plain-->
+<dialog id="zoom" aria-label="Screenshot"><form method="dialog"><button aria-label="Close">Close ✕</button></form><img alt=""></dialog>
 
 
 <nav id="line" aria-label="Projects on the line">
@@ -275,7 +282,9 @@
 
 <dialog id="work" aria-labelledby="work-title">
   <div class="dialog-head"><h2 id="work-title">All work</h2><form method="dialog"><button class="secondary">Close</button></form></div>
-  <ul id="work-list"></ul>
+  <nav id="tiles" aria-label="Sections"></nav>
+  <input id="work-filter" type="search" placeholder="Filter by name, tool or topic" aria-label="Filter the work">
+  <div id="work-list"></div>
 </dialog>
 <dialog id="project" aria-labelledby="project-name">
   <button type="button" id="project-close" class="secondary" autofocus>Close</button>

@@ -3,7 +3,7 @@ import { el, type Work } from './work';
 import { $ } from './util';
 
 // Flagship projects, in the order the site lists them.
-export const STOPS = ['taal', 'dharti', 'muskmelon', 'chiraag', 'grove-vcr', 'jeevanmesh', 'chronosync'];
+export const STOPS = ['taal', 'dharti', 'ghartak', 'muskmelon', 'chiraag', 'grove-vcr', 'chronosync', 'pramaanbot'];
 export const WORLDS = ['home', ...STOPS];
 
 export function metro(items: Work[]) {
@@ -70,6 +70,44 @@ export function metro(items: Work[]) {
     const next = WORLDS[WORLDS.indexOf(current) + step];
     if (step && next) location.hash = next;
   });
+
+  // Scrolling or swiping anywhere that has nothing left to scroll moves along the line.
+  const ride = (step: number) => {
+    const next = WORLDS[WORLDS.indexOf(current) + step];
+    if (next) location.hash = next;
+  };
+  const busy = () => !!document.querySelector('dialog[open]') || !!document.body.dataset.page;
+  function scrolls(target: EventTarget | null, dx: number, dy: number) {
+    for (let n = target as Element | null; n && n !== document.body; n = n.parentElement) {
+      const style = getComputedStyle(n);
+      if (/auto|scroll/.test(style.overflowY) && (dy > 0 ? n.scrollTop + n.clientHeight < n.scrollHeight - 2 : dy < 0 && n.scrollTop > 0)) return true;
+      if (/auto|scroll/.test(style.overflowX) && (dx > 0 ? n.scrollLeft + n.clientWidth < n.scrollWidth - 2 : dx < 0 && n.scrollLeft > 0)) return true;
+    }
+    return false;
+  }
+  let sum = 0, quiet = 0, last = 0;
+  addEventListener('wheel', e => {
+    if (busy() || e.ctrlKey) return;
+    const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (!track.contains(e.target as Node) && scrolls(e.target, e.deltaX, e.deltaY)) { quiet = e.timeStamp + 400; return; }
+    if (e.timeStamp - last > 250) sum = 0;
+    last = e.timeStamp;
+    // One step for each gesture, so a trackpad's long tail does not skip stations.
+    if (e.timeStamp < quiet) { quiet = Math.max(quiet, e.timeStamp + 160); return; }
+    sum += e.deltaMode === 1 ? d * 32 : d;
+    if (Math.abs(sum) > 60) { ride(Math.sign(sum)); sum = 0; quiet = e.timeStamp + 800; }
+  }, { passive: true });
+  let from: Touch | null = null;
+  addEventListener('touchstart', e => {
+    const t = e.target as Element;
+    from = e.touches.length === 1 && !t.closest('input, #line, #mapbox, .tour-tabs') ? e.touches[0] : null;
+  }, { passive: true });
+  addEventListener('touchend', e => {
+    if (!from || busy()) return;
+    const end = e.changedTouches[0], dx = end.clientX - from.clientX, dy = end.clientY - from.clientY;
+    from = null;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.8 && !scrolls(e.target, -dx, 0)) ride(dx < 0 ? 1 : -1);
+  }, { passive: true });
 
   return (id: string) => {
     current = id;
