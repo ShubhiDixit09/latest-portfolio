@@ -15,6 +15,7 @@ export function popup(items: Work[], certificates: Record_['credentials'], stati
     body.replaceChildren(
       el('p', { class: 'kind' }, `${w.category} · ${w.kind}`),
       el('h2', { id: 'project-name' }, w.name),
+      w.tag ? el('p', { class: 'tagline' }, w.tag) : '',
       el('p', { class: 'ask' }, n?.ask ?? w.title ?? ''),
       el('p', {}, w.summary),
       el('div', { class: 'actions' }, stations.includes(w.id) ? el('a', { href: `#${w.id}`, class: 'primary' }, 'See it on the line') : '', ...w.links.map(([label, url], i) => outside(label, url, i || stations.includes(w.id) ? 'secondary' : 'primary'))),

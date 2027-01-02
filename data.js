@@ -4,84 +4,84 @@ const repo = name => github + name;
 const publicProfile = github.slice(0, -1);
 const projects = [
   {
-    id: "taal", name: "TAAL", category: "Civic tech", kind: "Challenge prototype", image: "taal-dashboard",
+    id: "taal", tag: "A what-if simulator for crowds in Old Delhi.", name: "TAAL", category: "Civic tech", kind: "Challenge prototype", image: "taal-dashboard",
     title: "Can a city change when it moves?", summary: "A decision-support simulator for crowd, transit, and energy demand in Old Delhi.",
     stack: ["Python", "SQLite", "REST", "Server-Sent Events"], links: [["Try it", "https://taal-uznh.onrender.com/"], ["Watch demo", "https://youtu.be/AvT05BO6oPg"], ["See the repo", repo("taal")]],
     build: "Team ShriHariVansh built a web interface and simulation engine for testing staggered arrivals, transit load, and energy demand. The guided scenario compares interventions and records resident safeguards and visitor feedback.",
     evidence: "Built for Seva First Innovation Challenge 2026. The repository documents synthetic experiments and a working prototype. Field impact and competition placement are unverified."
   },
   {
-    id: "dharti", name: "DHARTI", category: "Civic tech", kind: "SIH prototype", image: "dharti-dashboard",
+    id: "dharti", tag: "Land acquisition for highways, with proof at every step.", name: "DHARTI", category: "Civic tech", kind: "SIH prototype", image: "dharti-dashboard",
     title: "Land acquisition with an evidence trail.", summary: "A workflow prototype for tracking corridor readiness and the evidence behind each decision.",
     stack: ["C++", "FastAPI", "PostGIS"], links: [["See the repo", "https://github.com/BhaveshBhardwaj/DHARTI"], ["View merged work", "https://github.com/BhaveshBhardwaj/DHARTI/pull/34"]],
     build: "I built much of the internal SIH prototype and pitch, then worked on the demo, UI, features, and fixes. Later engineering added a FastAPI/PostGIS backend and improvements to evidence handling and frontend integration.",
     evidence: "Team ShriHariVansh qualified at DTU’s internal stage for PS26016. Upstream PR #34 merged in December 2026."
   },
   {
-    id: "ghartak", name: "Ghar Tak", category: "Civic tech", kind: "Team project", image: "ghartak-dashboard-light",
+    id: "ghartak", tag: "A late-night route planner for getting home in Delhi NCR.", name: "Ghar Tak", category: "Civic tech", kind: "Team project", image: "ghartak-dashboard-light",
     title: "Compare the late-night trip home.", summary: "A collaborative Delhi NCR route explorer with time-sensitive route comparisons.",
     stack: ["TypeScript", "MapLibre", "Geospatial UI"], links: [["Try it", "https://www.ghartak.space/"], ["See the repo", repo("rasta-delhi-ncr-copy")], ["View merged work", "https://github.com/ShubhiDixit09/rasta-delhi-ncr-copy/commit/a9fa9db2"]],
     build: "My documented contributions focused on map visibility, light and dark themes, mobile viewport behavior, and map interactions. The project compares routes using mapped features, time, and mode.",
     evidence: "The public repository contains the project documentation and team demo. Crowd activity is represented through proxies."
   },
   {
-    id: "muskmelon", name: "MuskMelon", category: "AI & ML", kind: "Hackathon project", image: "muskmelon",
+    id: "muskmelon", tag: "A digital twin of Elon Musk that knows what he said, and when.", name: "MuskMelon", category: "AI & ML", kind: "Hackathon project", image: "muskmelon",
     title: "A knowledge twin with a sense of time.", summary: "Temporal RAG that traces how documented positions change over time.",
     stack: ["Next.js", "TypeScript", "Temporal RAG", "Weaviate"], links: [["Try it", "https://muskmelon-shubhidixit09.vercel.app/"], ["See the repo", repo("muskmelon")], ["Alternate build", repo("musk-melon")]],
     build: "Knowledge Commits preserve dated source material. Time Lens and Belief Diff let readers compare positions across time, while Answer Receipts show the evidence available to the model. December work added retrieval evaluation and temporal-leakage checks.",
     evidence: "Fourth at VibeWright, NSUT Oblivion ’26. The hosted version uses a bundled archive. Source citations require independent verification."
   },
   {
-    id: "pramaanbot", name: "PramaanBot", category: "AI & ML", kind: "Legal workspace", image: "pramaanbot-dashboard",
+    id: "pramaanbot", tag: "A private case workspace for Indian law.", name: "PramaanBot", category: "AI & ML", kind: "Legal workspace", image: "pramaanbot-dashboard",
     title: "Keep the case and its sources together.", summary: "A privacy-first case workspace for Indian legal research, evidence, and draft preparation.",
     stack: ["TypeScript", "React", "Retrieval", "Gemini"], links: [["Try it", "https://pramaan-bot-shubhidixit09.vercel.app/"], ["See the repo", repo("PramaanBot")]],
     build: "Organizes case facts, drafts, and supporting statutory sources in a browser-based workspace. The December updates cover Hinglish normalization, corpus hashes and dates, encrypted vault handling, and checks on generated output.",
     evidence: "The linked app and repository illustrate the workspace. It provides information and drafting support."
   },
   {
-    id: "chiraag", name: "CHIRAAG", category: "Civic tech", kind: "Archived data pilot", image: "chiraag-dashboard",
+    id: "chiraag", tag: "Night-walking routes that look for the lit way home.", name: "CHIRAAG", category: "Civic tech", kind: "Archived data pilot", image: "chiraag-dashboard",
     title: "A map of the road after dark.", summary: "Night walking routes with explicit evidence, darkness exposure, and bounded detours.",
     stack: ["FastAPI", "PostGIS", "NetworkX", "MapLibre"], links: [["Try it", "https://chiraag-shubhidixit09.vercel.app/"], ["See the repo", repo("chiraag-ig")]],
     build: "A detour-constrained shortest-path search weighs exposure and missing evidence across an archived Central Delhi street graph. The map distinguishes segments where lighting is unknown from segments with mapped dark gaps.",
     evidence: "The documented 50-journey pilot found lower-exposure alternatives in 72% of journeys, with a median 136 m of unlit road avoided. These are archived pilot results from 3,970 segments and 7,120 mapped lamps."
   },
   {
-    id: "grove-vcr", name: "GROVE-VCR", category: "AI & ML", kind: "Research prototype", image: "vcr",
+    id: "grove-vcr", tag: "AI that reads a picture, answers a question and picks the reason.", name: "GROVE-VCR", category: "AI & ML", kind: "Research prototype", image: "vcr",
     title: "Ground visual reasoning in the image.", summary: "A two-stage visual commonsense model that chooses an answer and ranks rationales.",
     stack: ["Python", "PyTorch", "Qwen2.5-VL", "Grouped validation"], links: [["See the repo", repo("updated_VCR_AIMS_R2")], ["Original work", repo("VCR-Model-R2-AIMS-")]],
     build: "Combines the full frame and a question-guided crop around referenced objects. A constrained answer stage locks the choice before a feature-based ranker compares supplied rationales.",
     evidence: "On a 20-question image-disjoint internal holdout, answer accuracy moved 60% → 80%, rationale accuracy 40% → 55%, and joint accuracy 15% → 40%."
   },
   {
-    id: "jeevanmesh", name: "JeevanMesh", category: "Systems", kind: "Simulation", image: "jeevanmesh",
+    id: "jeevanmesh", tag: "A simulated rescue-drone swarm that survives losing its network.", name: "JeevanMesh", category: "Systems", kind: "Simulation", image: "jeevanmesh",
     title: "Coordinate a swarm through a partition.", summary: "A leaderless rescue-drone simulation for areas with unreliable communications.",
     stack: ["Next.js", "TypeScript", "Distributed coordination"], links: [["Try it", "https://jeevanmesh-shubhidixit09.vercel.app/"], ["See the repo", repo("JMesh")]],
     build: "Scout, relay, and rescue roles self-organize. BubbleNet search directs coverage, and store-carry-forward lets agents move messages between disconnected parts of the mesh.",
     evidence: "The interactive prototype demonstrates coordination and search in simulation."
   },
   {
-    id: "chronosync", name: "ChronoSync", category: "Systems", kind: "Optimization app", image: "chronosync",
+    id: "chronosync", tag: "A university timetable that builds itself around the rules.", name: "ChronoSync", category: "Systems", kind: "Optimization app", image: "chronosync",
     title: "A timetable is a constraint problem.", summary: "A university scheduler that balances hard constraints, room features, and faculty preferences.",
     stack: ["TypeScript", "Web Workers", "FastAPI", "Genetic algorithms"], links: [["Try it", "https://chronosync-shubhidixit09.vercel.app/"], ["See the repo", repo("ChronoSync-updated")], ["Original scaffold", repo("ChronoSync--Timetable-Scheduler")]],
     build: "The solver combines genetic search with greedy seeding, repair, and local refinement. The current browser implementation runs in a cancellable worker and supports workspace import and versions.",
     evidence: "The linked browser deployment runs the TypeScript solver. The optional Python engine requires a separately hosted API."
   },
   {
-    id: "nyayabot", name: "NyayaBot", category: "AI & ML", kind: "Local-first prototype", image: "nyayabot",
+    id: "nyayabot", tag: "A legal assistant that searches the law on your own device.", name: "NyayaBot", category: "AI & ML", kind: "Local-first prototype", image: "nyayabot",
     title: "A legal assistant that runs locally.", summary: "On-device statutory retrieval and legal workflow assistance with Gemma and ShieldAI.",
     stack: ["Gemma", "Ollama", "ChromaDB", "SQLite"], links: [["See the repo", repo("NyayaBot.ShieldAI")], ["AIMS Gemma work", repo("Gemma-AIMS")]],
     build: "A hierarchical Act-to-Section index supplies citations. An eight-tool ReAct workflow coordinates case operations through SQLite, with verification and transactional writes.",
     evidence: "The repository describes an offline MVP and a sub-6 GB VRAM target for its chosen model configuration."
   },
   {
-    id: "oon-nirnay", name: "Oon Nirnay", category: "Civic tech", kind: "Zonal round entry", image: "oon-nirnay",
+    id: "oon-nirnay", tag: "A decision guide for rural wool businesses.", name: "Oon Nirnay", category: "Civic tech", kind: "Zonal round entry", image: "oon-nirnay",
     title: "Make a small wool venture testable.", summary: "A bilingual decision navigator for rural wool entrepreneurs.",
     stack: ["AWS PartyRock", "LLM workflows", "Prompt engineering"], links: [["Try it", "https://partyrock.aws/u/shubhidixit/YF8fKzGqq/or-Oon-Nirnay"], ["See the repo", repo("Oon-Nirnay-AWS")]],
     build: "Compares raw selling, cleaned wool, yarn tests, and collective selling. The decision card records costs, buyer evidence, uncertainty, and a next action.",
     evidence: "Built for Women Who Master GenAI. Reached the zonal round."
   },
   {
-    id: "skillforge", name: "SkillForge", category: "AI & ML", kind: "Agent runtime", image: "skillforge",
+    id: "skillforge", tag: "AI agents that have to show what they actually did.", name: "SkillForge", category: "AI & ML", kind: "Agent runtime", image: "skillforge",
     title: "Turn a goal into a verifiable run.", summary: "A software-first agent runtime for planning, permitted execution, and verification.",
     stack: ["Next.js", "FastAPI", "LangGraph", "SQLite"], links: [["See the repo", repo("SkillForge-updated")], ["Initial runtime", repo("SkillForge")]],
     build: "Routes steps through a workflow with bounded tools, streamed progress, and recorded evidence. Deterministic demo mode lets the basic flow run without an API key.",
@@ -114,6 +114,18 @@ function fromEntry([id,name,category,kind,title,summary,build,evidence,repositor
 projects.push(...additional.map(fromEntry));
 const kaggleCompetitions = competitionEntries.map(fromEntry);
 const caseById = id => projects.find(project => project.id === id) ?? kaggleCompetitions.find(entry => entry.id === id);
+// One line on what each of these is.
+Object.entries({
+  "signalmesh": "Makes the work behind a student society visible.",
+  "times-ag": "One workspace for a student publication’s whole edition.",
+  "tinyfish": "Experiments with AI agents that browse the web for you.",
+  "ntl-study": "A controlled test of one trick for tracing which AI wrote a reply.",
+  "mirror-duel": "A two-player 3D arcade duel in your browser.",
+  "ntl": "Working out which AI model wrote a response.",
+  "santaelf": "A holiday-themed optimisation puzzle, with every answer checked twice.",
+  "casmi": "Naming unknown molecules from their mass spectra.",
+  "gemma-agent": "How far can a small AI coding agent get on a budget?"
+}).forEach(([id, tag]) => caseById(id).tag = tag);
 caseById("times-ag").links.push(["Planning pack",repo("times")]);
 caseById("tinyfish").links.push(["Agent scaffold",repo("me.tinyfish")]);
 caseById("ntl").links.push(["View competition","https://www.kaggle.com/competitions/name-that-llm"]);

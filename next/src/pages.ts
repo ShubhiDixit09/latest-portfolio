@@ -21,9 +21,12 @@ export function pages(items: Work[], data: Record_) {
   }));
   certificates('All');
 
+  // Each stop says what it is, right under its name.
+  for (const w of items) if (w.tag) document.getElementById(`${w.id}-name`)?.after(el('p', { class: 'tagline' }, w.tag));
+
   $('#competitions').append(...items.filter(w => w.group === 'Kaggle Competitions').map(w =>
     el('li', {},
-      el('div', {}, el('h2', {}, el('a', { href: pathOf(w) }, w.name)), el('p', {}, w.summary),
+      el('div', {}, el('h2', {}, el('a', { href: pathOf(w) }, w.name)), el('p', { class: 'tagline' }, w.tag ?? ''), el('p', {}, w.summary),
         el('div', { class: 'links' }, ...w.links.map(([label, url]) => outside(label, url)))),
       w.notes ? el('p', { class: 'fact' }, el('b', {}, w.notes.fact[0]), el('span', {}, w.notes.fact[1])) : '')));
 
