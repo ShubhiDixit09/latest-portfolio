@@ -23,7 +23,7 @@ function probit(p: number): number {
 let seed = 42;
 const rand = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
 
-export const taal = () => tour('taal', [30, 58, 138], [
+export const taal = () => tour('taal', [123, 30, 58], [
   { label: 'Try it', caption: 'A simplified run of the gate queue. Move the slider.', demo: true },
   s('Overview', 'taal-overview', 'One crowd, all at once or in waves, with the measures that change.'),
   s('Sync dial', 'taal-dpi', 'How bunched the exit times are, on a clock face.'),

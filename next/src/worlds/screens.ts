@@ -3,7 +3,7 @@ import { dharti as parcels } from './dharti';
 import { facts, s } from './facts';
 import { tour } from './tour';
 
-export const dharti = () => tour('dharti', [30, 58, 138], [
+export const dharti = () => tour('dharti', [123, 30, 58], [
   s('Continuity ribbon', 'dharti-strip', 'How much of the highway is one unbroken stretch, and the parcel that cuts it.'),
   s('GIS map', 'dharti-map', 'Cadastral parcels along the corridor, with a court stay marked on one.'),
   s('Money flow', 'dharti-money', 'Where the sanctioned money went, and the part stuck in escrow. Demo data.'),
@@ -23,7 +23,7 @@ export const dharti = () => tour('dharti', [30, 58, 138], [
   { label: 'Break the road ▸', caption: 'Untick a paper and watch the buildable road stop there.', demo: true },
 ], parcels());
 
-export const muskmelon = () => tour('muskmelon', [30, 58, 138], [
+export const muskmelon = () => tour('muskmelon', [123, 30, 58], [
   s('Now Mode', 'muskmelon-now', 'Ask the twin, by typing or by voice.'),
   s('Time Lens', 'muskmelon-lens', 'Answer as of a date in the past.'),
   s('Belief Diff', 'muskmelon-diff', 'Compare a position at two points in time.'),
@@ -42,7 +42,7 @@ export const muskmelon = () => tour('muskmelon', [30, 58, 138], [
   s('Sign in', 'muskmelon-enter', 'The door to a version-controlled knowledge twin of Elon Musk.'),
 ]);
 
-export const ghartak = () => tour('ghartak', [30, 58, 138], [
+export const ghartak = () => tour('ghartak', [123, 30, 58], [
   s('Night scores', 'ghartak-routes', 'Rajiv Chowk to Karol Bagh: each way home gets a score for that hour.'),
   s('One route', 'ghartak-route', 'Places open and the longest empty stretch on the chosen route.'),
   s('Along the way', 'ghartak-along', 'Street lights, rush, cameras and open shops along it.'),

@@ -1,8 +1,8 @@
-:root { --bg: #f7f7f3; --ink: #0d1020; --soft: #474b63; --accent: #2438e8; --line: #ffbf1f; --panel: #fff; --rule: #dcdcd3; --hover: #ecedfd; --edge: #8a8fae; --line-h: 70px; }
+:root { --bg: #f7f7f3; --ink: #0d1020; --soft: #474b63; --accent: #96254a; --line: #ffbf1f; --panel: #fff; --rule: #dcdcd3; --hover: #f7ebee; --edge: #8a8fae; --line-h: 70px; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; overflow: hidden; }
 body { font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif; color: var(--ink); -webkit-tap-highlight-color: transparent;
-  background: radial-gradient(120% 90% at 70% 10%, #fff 0%, var(--bg) 50%, #e6eaf8 100%); }
+  background: radial-gradient(120% 90% at 70% 10%, #fff 0%, var(--bg) 50%, #f7eaed 100%); }
 canvas#map, canvas#field { position: fixed; inset: 0; width: 100%; height: 100%; }
 canvas#map { opacity: 0; touch-action: pan-y; }
 canvas#field { z-index: 1; pointer-events: none; }
@@ -247,7 +247,7 @@ html:not(.js) #home { opacity: 1; visibility: visible; }
 }
 
 /* Each station has its own colour, carried by the background, the train and the panel. */
-@property --hue { syntax: '<color>'; inherits: true; initial-value: #2438e8; }
+@property --hue { syntax: '<color>'; inherits: true; initial-value: #96254a; }
 body { transition: --hue .9s; background: radial-gradient(70% 60% at 78% 18%, color-mix(in srgb, var(--hue) 16%, transparent), transparent 70%), radial-gradient(60% 55% at 8% 92%, color-mix(in srgb, var(--hue) 12%, transparent), transparent 70%), var(--bg); }
 body::before { content: ''; position: fixed; inset: 0; pointer-events: none; background: radial-gradient(280px circle at var(--mx, -400px) var(--my, -400px), color-mix(in srgb, var(--hue) 13%, transparent), transparent 70%); }
 body[data-screen=taal] { --hue: #c8321e; }
@@ -565,9 +565,9 @@ body[data-page=record] .brand::before { background: var(--line); }
 #record { background: var(--ink); }
 #record h1 { color: #fff; }
 #record h1::after { display: none; }
-#wall li { border: 0; background-color: #2438e8; }
+#wall li { border: 0; background-color: #96254a; }
 #wall li:first-child { background-color: var(--line); color: var(--ink); }
-#wall li:nth-child(2) { background-color: #2438e8; }
+#wall li:nth-child(2) { background-color: #96254a; }
 #wall li:nth-child(3) { background-color: #c8321e; }
 #wall li:nth-child(4) { background-color: #0d7545; }
 #wall li:nth-child(5) { background-color: #6d28d9; }
@@ -598,7 +598,7 @@ header nav a[aria-current=page]:not(#stations a) { background: var(--ink); color
 #menu a[href="#kaggle"] { --d: #0a95a8; }
 #menu a[href="#open-source"] { --d: #7c3aed; }
 #menu a[href="#about"] { --d: #12995c; }
-#menu a[href="#contact"] { --d: #2438e8; }
+#menu a[href="#contact"] { --d: #96254a; }
 header nav > a:last-child { background: var(--accent); color: #fff; }
 header nav > a:last-child:hover { background: var(--ink); }
 #menu summary { background: var(--line); color: var(--ink); }
@@ -620,12 +620,12 @@ html:not(.js) header nav { box-shadow: none; }
 #menu > div a:hover { background: var(--ink); color: #fff; }
 
 /* ── One restrained palette: ink, a deep blue and white. Colour is left to the graphics. ── */
-:root { --accent: #2448b8; --line: #2448b8; --navy: #1e3a8a; --hover: #eaeefa; }
+:root { --accent: #96254a; --line: #96254a; --navy: #7b1e3a; --hover: #f7ebee; }
 body[data-screen] { --hue: var(--navy); }
 .sheet h1::after { width: 56px; height: 5px; background: var(--accent); }
 
 #line { background: #fff; border-top: 1px solid var(--rule); }
-#stations li::before { border-top: 3px solid #c3c9dc; }
+#stations li::before { border-top: 3px solid #d8c6cb; }
 #stations a, #stations a:hover { color: var(--soft); }
 #stations a::before, #stations li.world a::before { background: #fff; border: 3px solid var(--navy); }
 #stations a:hover::before { border-color: var(--accent); }
@@ -645,15 +645,15 @@ header nav > a:last-child { background: var(--navy); }
 #contributions article.merged { border-top-color: var(--navy); }
 .merged .status, .merged summary { color: var(--navy); }
 .highlights a { background: var(--hover); }
-.highlights a:hover { background: #dbe2f6; }
+.highlights a:hover { background: #f0dbe1; }
 
 body[data-page=record] .brand::before { background: #fff; }
-#wall li, #wall li:nth-child(n+2) { background-color: #172244; color: #fff; border: 1px solid #ffffff1f; }
+#wall li, #wall li:nth-child(n+2) { background-color: #4a1626; color: #fff; border: 1px solid #ffffff1f; }
 #wall li:first-child { background-color: #fff; color: var(--ink); }
-#wall li:hover { outline-color: #8ea6f0; }
-dl.school div { border-top-color: #8ea6f0; }
+#wall li:hover { outline-color: #eaa6ba; }
+dl.school div { border-top-color: #eaa6ba; }
 #record .primary { background: #fff; color: var(--ink); }
-body[data-page=record] header :focus-visible, #record :focus-visible { outline-color: #8ea6f0; }
+body[data-page=record] header :focus-visible, #record :focus-visible { outline-color: #eaa6ba; }
 
 /* A station's features: many tabs, an overview that fits them all, and cards for what has no screen. */
 .screen .tour-tabs.many { gap: 5px; }

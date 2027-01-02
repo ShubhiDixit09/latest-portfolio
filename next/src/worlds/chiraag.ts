@@ -7,7 +7,7 @@ import { $, N, clamp, ease, put, still, type Rgb, type World } from '../util';
 type Data = Graph & { lamps: number[]; journey: [number, number] };
 const LAMP: Rgb = [214, 128, 0];
 
-export const chiraag = () => tour('chiraag', [30, 58, 138], [
+export const chiraag = () => tour('chiraag', [123, 30, 58], [
   { label: 'Try it', caption: 'The archived pilot map. Slide the detour, or tap a junction.', demo: true },
   s('Safer route', 'chiraag-route', 'The live pilot: less unlit road for a few more metres.'),
   s('Your controls', 'chiraag-controls', 'Time of night, longest detour and how to treat unsurveyed streets.'),
