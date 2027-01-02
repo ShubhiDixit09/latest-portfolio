@@ -23,9 +23,6 @@ export function home(): World {
   }
   addEventListener('pointermove', e => disturb(e.clientX, e.clientY, 46));
   addEventListener('pointerdown', e => disturb(e.clientX, e.clientY, 90));
-  $('#scatter').addEventListener('click', () => {
-    for (let i = 0; i < N; i++) theta[i] = (Math.random() - 0.5) * Math.PI * 2;
-  });
 
   let at = 0;
   return {
