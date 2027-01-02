@@ -32,10 +32,15 @@ export function pages(items: Work[], data: Record_) {
   for (const w of items.filter(w => w.group === 'Open Source Contributions')) groups.set(w.category!, [...(groups.get(w.category!) ?? []), w]);
   $('#contributions').append(...[...groups].map(([name, entries]) =>
     el('section', {}, el('h2', {}, name), ...entries.map(w =>
-      el('article', {},
+      el('article', w.related ? { class: 'merged' } : {},
         el('div', {}, el('p', { class: 'fine' }, w.title ?? ''), el('h3', {}, w.name)),
         el('div', {}, el('p', {}, w.summary), el('div', { class: 'links' }, ...w.links.map(([label, url]) => outside(label, url)))),
-        el('p', { class: 'status' }, w.kind ?? ''))))));
+        el('p', { class: 'status' }, w.kind ?? ''),
+        ...(w.related ? [
+          el('ol', { class: 'highlights' }, ...(w.highlights ?? []).map(([n, text, url]) => el('li', {}, outside(`${n}  ${text}`, url)))),
+          el('details', {}, el('summary', {}, `All ${w.related.length} merged pull requests`),
+            el('ul', {}, ...w.related.map(r => el('li', {}, outside(`#${r.number}  ${r.title}`, r.url))))),
+        ] : []))))));
 
   // Each skill points to the projects whose stack names it.
   const projects = items.filter(w => w.stack);
