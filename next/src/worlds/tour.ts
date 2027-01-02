@@ -19,22 +19,23 @@ export function tour(id: string, hue: Rgb, slides: Slide[], demo?: World): World
   const full = (s: Slide) => s.src ?? `./shots/${s.shot}.webp`;
   const small = (s: Slide) => s.src ?? `./shots/${s.shot}-s.webp`;
 
-  // With no overview of its own, a station opens on every screen at once.
+  // One tab shows every screen at once. It leads, unless the station opens on something to try.
   const shots = slides.filter(s => s.shot || s.src);
-  if (!slides.some(s => s.node) && !slides[0].demo) {
-    const mosaic = document.createElement('div');
-    mosaic.className = 'mosaic';
-    for (const [i, s] of shots.entries()) {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.style.setProperty('--i', String(i));
-      b.innerHTML = `<img src="${small(s)}" alt="" width="400" height="250"><span></span>`;
-      b.lastElementChild!.textContent = s.label;
-      b.addEventListener('click', () => { took = true; show(slides.indexOf(s)); });
-      mosaic.append(b);
-    }
-    slides = [{ label: 'Everything', caption: 'Pick a screen.', node: mosaic }, ...slides];
+  const mosaic = document.createElement('div');
+  mosaic.className = 'mosaic';
+  mosaic.style.setProperty('--cols', String(Math.ceil(Math.sqrt(shots.length))));
+  for (const [i, s] of shots.entries()) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.style.setProperty('--i', String(i));
+    b.innerHTML = `<img src="${small(s)}" alt="" width="400" height="250" loading="lazy"><span></span>`;
+    b.lastElementChild!.textContent = s.label;
+    b.addEventListener('click', () => { took = true; show(slides.indexOf(s)); });
+    mosaic.append(b);
   }
+  const first = slides[0].demo || slides[0].node ? 1 : 0;
+  slides = [...slides.slice(0, first), { label: 'Everything', caption: 'Pick a screen.', node: mosaic }, ...slides.slice(first)];
+  tabs.classList.toggle('many', slides.length > 9);
 
   let at = -1, clock = 0, took = false, held = false;
   const panes = slides.map(() => document.createElement('div'));
@@ -56,7 +57,7 @@ export function tour(id: string, hue: Rgb, slides: Slide[], demo?: World): World
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'zoomable';
-    const img = Object.assign(new Image(1280, 800), { src: full(s), alt: s.caption });
+    const img = Object.assign(new Image(1600, 1000), { src: full(s), alt: s.caption });
     b.append(img);
     b.addEventListener('click', () => {
       const zoom = $<HTMLDialogElement>('#zoom'), big = zoom.querySelector('img')!;
@@ -69,6 +70,8 @@ export function tour(id: string, hue: Rgb, slides: Slide[], demo?: World): World
     at = (i + slides.length) % slides.length;
     clock = 0;
     fill(at);
+    const next = slides[(at + 1) % slides.length];
+    if (next.shot || next.src) new Image().src = full(next);
     const s = slides[at];
     panes.forEach((p, k) => { p.classList.toggle('on', k === at); p.inert = k !== at; });
     buttons.forEach((b, k) => b.setAttribute('aria-pressed', String(k === at)));

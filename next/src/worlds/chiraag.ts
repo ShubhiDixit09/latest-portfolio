@@ -1,3 +1,5 @@
+import { tour } from './tour';
+import { facts, s } from './facts';
 // The points become the pilot's mapped streetlights, and routing runs on the archived street graph.
 import { adjacency, candidates, within, type Graph, type Route } from '../route';
 import { $, N, clamp, ease, put, still, type Rgb, type World } from '../util';
@@ -5,7 +7,25 @@ import { $, N, clamp, ease, put, still, type Rgb, type World } from '../util';
 type Data = Graph & { lamps: number[]; journey: [number, number] };
 const LAMP: Rgb = [214, 128, 0];
 
-export function chiraag(): World {
+export const chiraag = () => tour('chiraag', [30, 58, 138], [
+  { label: 'Try it', caption: 'The archived pilot map. Slide the detour, or tap a junction.', demo: true },
+  s('Safer route', 'chiraag-route', 'The live pilot: less unlit road for a few more metres.'),
+  s('Your controls', 'chiraag-controls', 'Time of night, longest detour and how to treat unsurveyed streets.'),
+  facts('Evidence', 'Dark and unknown are kept apart.', [
+    ['Unlit metres', 'Measures the road left uncovered, not a lamp count.'],
+    ['Unsurveyed', 'Shown as unknown, never quietly called safe.'],
+    ['Each street', 'Click it to see the dark share, the longest gap and whether it was observed.'],
+    ['Night audits', 'A person’s observation overrides the estimate.'],
+  ]),
+  facts('Pilot results', '50 journeys of 500 m to 2.5 km, routed at 11 pm.', [
+    ['36 of 50', 'Had a route with less exposure.'],
+    ['136 m', 'Median unlit road avoided.'],
+    ['28 m', 'Median extra walking.'],
+    ['3,970', 'Road segments, with 7,120 mapped lamps.'],
+  ]),
+], nightMap());
+
+function nightMap(): World {
   let map: Data | null = null, adj: ReturnType<typeof adjacency>, order: number[] = [];
   const lampT = new Float32Array(N * 2);
   let view = { s: 1, x: 0, y: 0 }, origin = 0, dest = 0, routes: Route[] = [], chosen: Route, drawStart = 0;
@@ -14,7 +34,7 @@ export function chiraag(): World {
 
   function fit() {
     if (!map || !routes.length) return;
-    const box = $('#mapbox').getBoundingClientRect();
+    const box = $('#chiraag .tour-view').getBoundingClientRect();
     const pts = routes.flatMap(r => r.nodes).map(n => map!.nodes[n]);
     const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
     const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
@@ -64,7 +84,7 @@ export function chiraag(): World {
   $('#reset').addEventListener('click', () => { if (map) { dest = map.journey[1]; reroute(true); } });
   // Tapping the map moves B. A click never fires while scrolling, so the page stays scrollable.
   $('#map').addEventListener('click', ev => {
-    if (!map || document.body.dataset.screen !== 'chiraag') return;
+    if (!map || document.body.dataset.screen !== 'chiraag' || $('#chiraag').dataset.mode !== 'demo') return;
     const { clientX, clientY } = ev as MouseEvent;
     let best = -1, d = 40;
     map.nodes.forEach((p, n) => {
@@ -77,7 +97,7 @@ export function chiraag(): World {
   const world: World = {
     dirty: true,
     layout: fit,
-    enter() { drawStart = performance.now() + 900; world.dirty = true; },
+    enter() { fit(); drawStart = performance.now() + 900; world.dirty = true; },
     frame(_now, _dt, out) {
       const size = innerWidth < 700 ? 2.6 : 3.4;
       for (let i = 0; i < N; i++) put(out, i, lampT[2 * i], lampT[2 * i + 1], LAMP, 0.7, size);
