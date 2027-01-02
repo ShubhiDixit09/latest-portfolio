@@ -199,7 +199,7 @@ button:disabled { opacity: .5; cursor: default; }
 /* Without JavaScript the whole site is one plain document. */
 html.js #plain { display: none; }
 html:not(.js), html:not(.js) body { height: auto; overflow: auto; }
-html:not(.js) :is(canvas, #line, .screen:not(#home), #menu, #more, [data-work], #scatter, #credential-filters, #competitions, #contributions, #certificates, #record, #kaggle, #open-source, #home .fine, dialog) { display: none; }
+html:not(.js) :is(canvas, #line, .screen:not(#home), #menu, #more, [data-work], #credential-filters, #competitions, #contributions, #certificates, #record, #kaggle, #open-source, #home .fine, dialog) { display: none; }
 html:not(.js) :is(#home, .page, header) { position: static; display: block; padding: 20px; background: none; }
 html:not(.js) .page[hidden] { display: block; }
 html:not(.js) #home { opacity: 1; visibility: visible; }
