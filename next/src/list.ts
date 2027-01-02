@@ -4,7 +4,7 @@ import { el, type Work } from './work';
 import { $ } from './util';
 
 const SECTIONS = [
-  ['experience', 'Experience', '#1e3a8a'], ['record', 'Achievements', '#1e3a8a'], ['timeline', 'Timeline', '#1e3a8a'], ['certificates', 'Certificates', '#1e3a8a'], ['kaggle', 'Kaggle', '#1e3a8a'],
+  ['experience', 'Experience', '#1e3a8a'], ['record', 'Achievements', '#1e3a8a'], ['certificates', 'Certificates', '#1e3a8a'], ['kaggle', 'Kaggle', '#1e3a8a'],
   ['open-source', 'Open source', '#1e3a8a'], ['about', 'About', '#1e3a8a'], ['contact', 'Contact', '#1e3a8a'],
 ];
 

@@ -5,14 +5,13 @@ import { list } from './list';
 import { metro, STOPS, WORLDS } from './metro';
 import { achievements } from './achievements';
 import { pages } from './pages';
-import { timeline } from './timeline';
 import { experience } from './experience';
 import { popup } from './popup';
 import { $ } from './util';
 import { outside, recordData, work } from './work';
 import { home } from './worlds/home';
 
-const PAGES = ['more', 'experience', 'record', 'timeline', 'certificates', 'kaggle', 'open-source', 'about', 'contact'];
+const PAGES = ['more', 'experience', 'record', 'certificates', 'kaggle', 'open-source', 'about', 'contact'];
 
 async function start() {
   const [items, data] = await Promise.all([work, recordData]);
@@ -21,7 +20,6 @@ async function start() {
 
   list(items);
   pages(items, data);
-  timeline(items);
   experience();
   const celebrate = achievements(data);
   // Try it, See the repo and the other links come from the same data as the popups.
