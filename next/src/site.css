@@ -362,29 +362,30 @@ body[data-page=record] { background: #17102e; }
 body[data-page=record]::before { background: none; }
 body[data-page=record] header { background: linear-gradient(#17102ef5 60%, transparent); color: #fff; }
 #record { color: #fff; background: radial-gradient(60% 50% at 85% 0%, #5b2a8c 0%, transparent 70%), radial-gradient(50% 45% at 0% 100%, #8a3b1f 0%, transparent 70%), #17102e; }
-#record h1 { font-size: clamp(2.4rem, 9.5vw, 8rem); color: #ffd56b; letter-spacing: -.02em; }
-#wall { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; perspective: 1200px; }
-#wall li { grid-column: span 2; display: flex; flex-direction: column; gap: 4px; padding: 22px; border-radius: 22px; border: 1px solid #ffffff2b; background: radial-gradient(240px circle at var(--x, -50%) var(--y, -50%), #ffffff2e, transparent 70%), #ffffff0f; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .18s, border-color .18s; animation: fly .7s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(var(--i) * 90ms); }
+#record { padding-block: clamp(62px, 10vh, 92px) 14px; }
+#record .sheet { gap: clamp(10px, 1.8vh, 18px); max-width: 1040px; }
+#record .head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+#record h1 { font-size: clamp(1.9rem, min(4.4vw, 7vh), 3.4rem); color: #ffd56b; }
+#wall { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; perspective: 1200px; }
+#wall li { display: flex; flex-direction: column; gap: 2px; padding: clamp(11px, 2vh, 20px) 18px; border-radius: 18px; border: 1px solid #ffffff2b; background: radial-gradient(240px circle at var(--x, -50%) var(--y, -50%), #ffffff2e, transparent 70%), #ffffff0f; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .18s, border-color .18s; animation: fly .7s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(var(--i) * 90ms); }
 #wall li:hover { border-color: #ffd56b; }
-#wall li:first-child { grid-column: span 4; background-color: #ffd56b; color: #17102e; }
-#wall li:nth-child(5) { grid-column: span 3; background-color: #e6395f; }
-#wall li:nth-child(6) { grid-column: span 3; background-color: #2f9e8f; }
-#wall li:nth-child(4) { grid-column: span 2; }
-#wall b { font-size: clamp(3.2rem, 7vw, 5.6rem); line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; color: #ffd56b; }
-#wall li:first-child b { font-size: clamp(3.6rem, 13vw, 10rem); color: #17102e; }
+#wall li:first-child { background-color: #ffd56b; color: #17102e; }
+#wall li:nth-child(5) { background-color: #b92a4c; }
+#wall li:nth-child(6) { background-color: #1f6f63; }
+#wall b { font-size: clamp(2rem, min(4vw, 7.5vh), 3.2rem); line-height: 1.05; font-weight: 800; font-variant-numeric: tabular-nums; color: #ffd56b; }
+#wall li:first-child b { color: #17102e; }
 #wall li:nth-child(n+5) b { color: #fff; }
-#wall h2 { font-size: 1.25rem; margin: 0; }
-#wall li > p { font-size: .9rem; opacity: .88; }
-#wall .tag { font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
-#wall a { display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 10px; font-size: .84rem; font-weight: 700; }
-#wall img { width: 76px; height: 54px; object-fit: cover; border-radius: 8px; background: #fff; rotate: -5deg; transition: scale .2s, rotate .2s; }
-#wall a:hover img { scale: 1.5; rotate: 0deg; }
-dl.school { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 14px; }
-dl.school div { border-top: 3px solid #ffd56b; padding-top: 10px; }
-dl.school dt { font-size: .84rem; opacity: .85; }
-dl.school dd { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 800; }
+#wall h2 { font-size: 1.02rem; line-height: 1.2; margin: 0; }
+#wall li > p { font-size: .8rem; line-height: 1.4; opacity: .9; }
+#wall .tag { font-size: .66rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+#wall a { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 4px; font-size: .76rem; font-weight: 700; }
+#wall img { width: 38px; height: 27px; object-fit: cover; border-radius: 4px; background: #fff; rotate: -5deg; transition: scale .2s, rotate .2s; }
+#wall a:hover img { scale: 2.4; rotate: 0deg; }
+dl.school { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; }
+dl.school div { border-top: 2px solid #ffd56b; padding-top: 6px; }
+dl.school dt { font-size: .74rem; line-height: 1.35; opacity: .85; }
+dl.school dd { font-size: clamp(1.3rem, 3.6vh, 1.9rem); font-weight: 800; }
 #record .primary { background: #ffd56b; color: #17102e; }
-#record .sheet { padding-bottom: 20px; }
 body[data-page=record] header :focus-visible, #record :focus-visible { outline-color: #ffd56b; }
 
 @media (max-width: 900px) {
@@ -403,13 +404,6 @@ body[data-page=record] header :focus-visible, #record :focus-visible { outline-c
   .samples { display: none; }
   #tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   #tiles a { min-height: 52px; font-size: .86rem; }
-  #wall { grid-template-columns: 1fr 1fr; gap: 10px; }
-  #wall li, #wall li:nth-child(n) { grid-column: span 1; padding: 14px; }
-  #wall li:first-child { grid-column: span 2; }
-  #wall h2 { font-size: 1rem; }
-  #wall b { font-size: 2.8rem; }
-  dl.school { grid-template-columns: 1fr 1fr; }
-  dl.school div:first-child { grid-column: span 2; }
 }
 @media (orientation: landscape) and (max-height: 520px) {
   .stage.tour { top: 44px; bottom: 4px; left: 49%; right: 6px; gap: 3px; }
@@ -434,5 +428,40 @@ body[data-page=record] header :focus-visible, #record :focus-visible { outline-c
   .screen .stage, #mapbox, #dharti .stage.tour, #ghartak .stage.tour, #muskmelon .stage.tour, #pramaanbot .stage.tour { top: 62px; left: calc(42% + 22px); right: 10px; bottom: 10px; }
   .screen:not(.on) .card { translate: -40px 0; }
 }
-@media (max-height: 520px) { #record h1 { font-size: 2.6rem; } }
 @media (max-width: 600px) { .feats { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .feats li { flex: none; } }
+/* A narrow upright screen takes two columns; anything wider keeps three. */
+@media (max-width: 600px) {
+  #record { padding-inline: 12px; }
+  #wall { grid-template-columns: 1fr 1fr; gap: 8px; }
+  #wall li { padding: 10px 12px; }
+  #wall li > p { font-size: .72rem; }
+  #wall h2 { font-size: .9rem; }
+  #record .head .primary { padding: 7px 13px; font-size: .84rem; }
+}
+@media (max-width: 600px) {
+  #record h1 { font-size: 1.75rem; }
+  #record .sheet { gap: 8px; }
+  #wall li { gap: 0; padding: 8px 11px; }
+  #wall b { font-size: 1.75rem; }
+  #wall li > p { line-height: 1.3; }
+  #wall a { font-size: .7rem; }
+  #wall img { width: 30px; height: 21px; }
+  dl.school { gap: 8px; }
+  dl.school dt { font-size: .62rem; }
+  dl.school dd { font-size: 1.05rem; }
+}
+/* A short window tightens the wall so it still shows whole. */
+@media (max-height: 620px) and (min-width: 601px) {
+  #record { padding-top: 54px; }
+  #record .sheet { gap: 8px; }
+  #record .head .primary { padding: 5px 14px; font-size: .8rem; }
+  #record h1 { font-size: 1.8rem; }
+  #wall { gap: 8px; }
+  #wall li { padding: 8px 14px; gap: 0; }
+  #wall b { font-size: 1.9rem; }
+  #wall h2 { font-size: .92rem; }
+  #wall li > p { font-size: .74rem; line-height: 1.3; }
+  #wall img { width: 30px; height: 20px; }
+  dl.school dt { font-size: .68rem; }
+  dl.school dd { font-size: 1.1rem; }
+}
