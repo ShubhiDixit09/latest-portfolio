@@ -30,5 +30,5 @@ export const boxOf = (s: string) => {
   return { x: r.left, y: r.top, w: r.width, h: r.height };
 };
 export const font = (ctx: CanvasRenderingContext2D, size: number, weight = 600) => {
-  ctx.font = `${weight} ${size}px "Bricolage Grotesque Variable", sans-serif`;
+  ctx.font = `${weight} ${size}px "Hanken Grotesk Variable", sans-serif`;
 };

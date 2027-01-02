@@ -1,4 +1,4 @@
-import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/hanken-grotesk';
 import './site.css';
 import { engine } from './engine';
 import { list } from './list';
@@ -16,7 +16,7 @@ const PAGES = ['more', 'experience', 'record', 'timeline', 'certificates', 'kagg
 
 async function start() {
   const [items, data] = await Promise.all([work, recordData]);
-  await document.fonts.load('800 100px "Bricolage Grotesque Variable"');
+  await document.fonts.load('800 100px "Hanken Grotesk Variable"');
   await document.fonts.ready;
 
   list(items);

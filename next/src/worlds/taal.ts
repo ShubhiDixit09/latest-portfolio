@@ -144,7 +144,7 @@ function crowd(): World {
       const { x, w, h } = box, top = box.y + crowdH + 24, height = h - crowdH - 40, end = 80;
       const max = unison.peakInflow * 1.06;
       const X = (t: number) => x + (t / end) * w, Y = (v: number) => top + height - (v / max) * height;
-      ctx.font = '600 13px "Bricolage Grotesque Variable", sans-serif';
+      ctx.font = '600 13px "Hanken Grotesk Variable", sans-serif';
       ctx.textBaseline = 'alphabetic';
       ctx.fillStyle = '#50547d';
       // The fort's battlements along the top of the crowd.
