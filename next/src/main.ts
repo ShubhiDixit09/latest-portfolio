@@ -1,4 +1,7 @@
 import '@fontsource-variable/hanken-grotesk';
+import '@fontsource/stix-two-text/latin-400-italic.css';
+import '@fontsource/stix-two-text/latin-600-italic.css';
+import '@fontsource/stix-two-text/latin-700.css';
 import './site.css';
 import { engine } from './engine';
 import { list } from './list';
