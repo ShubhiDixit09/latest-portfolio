@@ -1,6 +1,7 @@
 export type Work = {
   group: string; id: string; name: string; category?: string; kind?: string; title?: string; summary: string;
   build?: string; evidence?: string; stack?: string[]; links: [string, string][]; image?: string;
+  highlights?: [string, string, string][]; related?: { number: number; title: string; url: string }[];
   notes?: {
     ask: string; fact: [string, string]; figure: string; steps: [string, string][];
     detail?: { heading: string; caption?: string; metrics?: [string, string][]; measures?: [string, number, number][] };

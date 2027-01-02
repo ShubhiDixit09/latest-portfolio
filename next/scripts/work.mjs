@@ -16,7 +16,7 @@ const entry = group => p => ({
 const work = [
   ...data.projects.map(entry('Projects')),
   ...data.kaggle.map(entry('Kaggle Competitions')),
-  ...data.open.map(p => ({ group: 'Open Source Contributions', id: p.id, name: p.name, category: p.group, title: p.repository, summary: p.summary, kind: p.status, links: p.links })),
+  ...data.open.map(p => ({ group: 'Open Source Contributions', id: p.id, name: p.name, category: p.group, title: p.repository, summary: p.summary, kind: p.status, links: p.links, highlights: p.highlights, related: p.related })),
 ];
 fs.mkdirSync(new URL('public/assets/', root), { recursive: true });
 fs.writeFileSync(new URL('public/work.json', root), JSON.stringify(work));
