@@ -20,7 +20,7 @@ const projects = [
   {
     id: "ghartak", name: "Ghar Tak", category: "Civic tech", kind: "Team project", image: "ghartak-dashboard-light",
     title: "Compare the late-night trip home.", summary: "A collaborative Delhi NCR route explorer with time-sensitive route comparisons.",
-    stack: ["TypeScript", "MapLibre", "Geospatial UI"], links: [["See the repo", repo("rasta-delhi-ncr-copy")], ["View merged work", "https://github.com/ShubhiDixit09/rasta-delhi-ncr-copy/commit/a9fa9db2"]],
+    stack: ["TypeScript", "MapLibre", "Geospatial UI"], links: [["Try it", "https://www.ghartak.space/"], ["See the repo", repo("rasta-delhi-ncr-copy")], ["View merged work", "https://github.com/ShubhiDixit09/rasta-delhi-ncr-copy/commit/a9fa9db2"]],
     build: "My documented contributions focused on map visibility, light and dark themes, mobile viewport behavior, and map interactions. The project compares routes using mapped features, time, and mode.",
     evidence: "The public repository contains the project documentation and team demo. Crowd activity is represented through proxies."
   },
