@@ -1,5 +1,7 @@
 // A station told through the project's own screens. The screens stand alone,
 // and one slide may hand the whole field to a drawing of its own.
+import { reel } from '../reel';
+import { view } from '../viewer';
 import { $, N, STRIDE, put, still, type Rgb, type World } from '../util';
 
 export type Slide = { label: string; caption: string; shot?: string; src?: string; node?: HTMLElement; demo?: boolean };
@@ -52,17 +54,18 @@ export function tour(id: string, hue: Rgb, slides: Slide[], demo?: World): World
   });
   function fill(i: number) {
     const s = slides[i], pane = panes[i];
-    if (pane.childElementCount || s.demo) return;
-    if (s.node) { pane.append(s.node); return; }
+    if (s.demo) return;
+    // A drawn slide may have been lent to the phone's column; take it back.
+    if (s.node) { if (s.node.parentElement !== pane) pane.append(s.node); return; }
+    if (pane.childElementCount) return;
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'zoomable';
     const img = Object.assign(new Image(1600, 1000), { src: full(s), alt: s.caption });
     b.append(img);
     b.addEventListener('click', () => {
-      const zoom = $<HTMLDialogElement>('#zoom'), big = zoom.querySelector('img')!;
-      big.src = full(s); big.alt = s.caption;
-      zoom.showModal();
+      const pictures = slides.filter(x => x.shot || x.src);
+      view(pictures.map(x => ({ src: full(x), label: x.label, caption: x.caption })), pictures.indexOf(s));
     });
     pane.append(b);
   }
@@ -105,12 +108,32 @@ export function tour(id: string, hue: Rgb, slides: Slide[], demo?: World): World
     for (let i = 0; i < N; i++) put(out, i, x, y, hue, 0, 0);
   }
 
+  // On an upright phone the tabs give way to one column, and the demo opens from a button.
+  const phone = matchMedia('(max-width: 700px) and (orientation: portrait)');
+  let column: ReturnType<typeof reel> | undefined;
+  const back = document.createElement('button');
+  back.type = 'button';
+  back.className = 'reel-back';
+  back.textContent = '← All features';
+  back.addEventListener('click', () => toColumn());
+  stage.prepend(back);
+  function toColumn() {
+    if (!column) { column = reel(section, slides.filter(s => s.node !== mosaic), full, i => show(i)); stage.append(column.root); }
+    at = -1;
+    section.dataset.mode = 'reel';
+    column.enter();
+    world.dirty = true;
+  }
+
   const world: World = {
     get dirty() { return own || (!!demo && section.dataset.mode === 'demo' && demo.dirty); },
     set dirty(v: boolean) { own = v; if (demo) demo.dirty = v; },
     layout() { fresh = true; demo?.layout(); world.dirty = true; },
-    enter() { took = false; fresh = true; show(0); },
+    enter() { took = false; fresh = true; if (phone.matches) toColumn(); else show(0); },
     frame(now, dt, out) {
+      // Turning the phone, or resizing a window, moves between the column and the tabs.
+      if (phone.matches && section.dataset.mode === 'tour') toColumn();
+      else if (!phone.matches && section.dataset.mode === 'reel') show(0);
       const inDemo = !!slides[at]?.demo;
       if (inDemo) demo!.frame(now, dt, aim); else rest(aim);
       // Ease between one shape and the next.
@@ -118,11 +141,11 @@ export function tour(id: string, hue: Rgb, slides: Slide[], demo?: World): World
       for (let i = 0; i < N * STRIDE; i++) now_[i] += (aim[i] - now_[i]) * m;
       fresh = false;
       out.set(now_);
-      if (!took && !held && !still && !slides[at].demo) {
+      if (at >= 0 && !took && !held && !still && !slides[at].demo) {
         clock += dt;
         if (clock > SECONDS) { let next = at + 1; if (slides[next % slides.length].demo) next++; show(next); }
       }
-      stage.style.setProperty('--p', took || still ? '0' : String(Math.min(1, clock / SECONDS)));
+      stage.style.setProperty('--p', took || still || at < 0 ? '0' : String(Math.min(1, clock / SECONDS)));
     },
     draw(ctx, now) { if (slides[at]?.demo) demo!.draw(ctx, now); },
   };

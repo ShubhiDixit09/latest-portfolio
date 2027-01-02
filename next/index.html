@@ -25,7 +25,9 @@
     <details id="menu">
       <summary>Menu</summary>
       <div>
+        <a href="#experience">Experience</a>
         <a href="#record">Achievements</a>
+        <a href="#timeline">Timeline</a>
         <a href="#certificates">Certificates</a>
         <a href="#kaggle">Kaggle</a>
         <a href="#open-source">Open source</a>
@@ -212,6 +214,20 @@
     </dl>
   </div>
 </section>
+<section id="experience" class="page" tabindex="-1" aria-labelledby="experience-title" hidden>
+  <div class="sheet">
+    <h1 id="experience-title">Experience</h1>
+    <ul id="roles"></ul>
+  </div>
+</section>
+<section id="timeline" class="page" tabindex="-1" aria-labelledby="timeline-title" hidden>
+  <div class="sheet">
+    <h1 id="timeline-title">Timeline</h1>
+    <p>Every hackathon, Kaggle competition, challenge and contest I have on record, with what I built for it.</p>
+    <div id="event-filters" class="chips" role="group" aria-label="Filter the timeline"></div>
+    <div id="events"></div>
+  </div>
+</section>
 <section id="certificates" class="page" tabindex="-1" aria-labelledby="certificates-title" hidden>
   <div class="sheet">
     <h1 id="certificates-title">Certificates</h1>
@@ -271,7 +287,11 @@
 </section>
 </div>
 <!--plain-->
-<dialog id="zoom" aria-label="Screenshot"><form method="dialog"><button aria-label="Close">Close ✕</button></form><img alt=""></dialog>
+<dialog id="zoom" aria-label="Screenshot">
+  <div class="zoom-top"><b id="zoom-label"></b><button type="button" id="zoom-turn">Turn</button><button type="button" id="zoom-close">Close ✕</button></div>
+  <div class="zoom-stage"><img alt=""></div>
+  <div class="zoom-foot"><button type="button" id="zoom-prev" aria-label="Previous screen">‹</button><p id="zoom-caption"></p><button type="button" id="zoom-next" aria-label="Next screen">›</button></div>
+</dialog>
 
 
 <a id="hint" href="#taal"><span><span class="for-mouse">Scroll</span><span class="for-touch">Swipe</span> to ride through my work</span> <b aria-hidden="true"><i>›</i><i>›</i><i>›</i></b></a>
