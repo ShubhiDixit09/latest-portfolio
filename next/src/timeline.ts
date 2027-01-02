@@ -13,8 +13,6 @@ const TIMELINE: [string, Event[]][] = [
     { day: '23 Dec', name: 'DHARTI pull requests merged upstream', kind: 'Open source', note: 'FastAPI and PostGIS, evidence handling, interface work and hardening.', result: 'Merged', ids: ['dharti'] },
   ]],
   ['November 2026', [
-    { day: '26 Nov', name: 'Techfest ZeroCode, IIT Bombay', kind: 'Challenge', note: 'Took part in the zonal round and was invited to the wildcard.', result: 'Wildcard invite' },
-    { day: '15 Nov', name: 'Agentware Hack', kind: 'Hackathon', note: 'A 72-hour build: Checkmate, with four guardrails and a hostile trap pack.' },
     { name: 'CASMI ’26', kind: 'Kaggle', note: 'Ranking molecules from their mass spectra.', ids: ['casmi'] },
     { name: 'Santa 2026 puzzle', kind: 'Kaggle', note: 'Puzzle solvers, checked by separate Python and C++ verifiers.', ids: ['santaelf'] },
   ]],
@@ -28,10 +26,8 @@ const TIMELINE: [string, Event[]][] = [
     { name: 'VibeWright, NSUT Oblivion ’26', kind: 'Hackathon', note: 'Built MuskMelon; also worked on JeevanMesh at Oblivion.', result: '4th', ids: ['muskmelon', 'jeevanmesh'], cert: 'viberight' },
   ]],
   ['September 2026', [
-    { day: '19 Sep', name: 'Innov8 4.0, Eightfold.ai × ARIES IIT Delhi', kind: 'Hackathon', note: 'Took part in the preliminary round.' },
     { day: '17 – 18 Sep', name: 'Bharat Builds: First Commit, WeMakeDevs', kind: 'Hackathon', note: 'Took part in the build.' },
     { day: '16 – 17 Sep', name: 'Code Cubicle 6.0', kind: 'Hackathon', note: 'Went on to the online round with PramaanBot.', result: 'Shortlisted', ids: ['pramaanbot'] },
-    { day: '13 Sep', name: 'ONEHACK, Hackers Cult × NSUT', kind: 'Hackathon', note: 'Took part.', cert: 'invictus_dtu' },
   ]],
   ['August 2026', [
     { day: '9 Aug', name: 'Adobe University Hackathon', kind: 'Hackathon', note: 'Took part.', cert: 'adobe' },
@@ -47,7 +43,6 @@ const TIMELINE: [string, Event[]][] = [
     { name: 'Guessapalooza, IEEE DTU Invictus ’26', kind: 'Challenge', note: 'Team Boogy Boogy.', result: '1st', cert: 'invictus_winner' },
     { name: 'CodeBuild 1.0, CoBuild', kind: 'Hackathon', note: 'Selected among the teams.', result: 'Top 35', cert: 'cobuild' },
     { name: 'Vihaan X, IEEE DTU', kind: 'Hackathon', note: 'Software track, team me vs me.', cert: 'drive-vihaan' },
-    { name: 'InfraShift Hackathon, Infrasity', kind: 'Hackathon', note: 'Team me vs me.', cert: 'drive-infrashift' },
     { name: 'Neural Nash, IGTS × OpenAI Student Collective DTU', kind: 'Challenge', note: 'A game-theory game, ME VS ME.', ids: ['mirror-duel'] },
     { name: 'Flipkart GRID', kind: 'Challenge', note: 'An early learning experience.' },
     { name: 'Kaggle Marathon', kind: 'Kaggle', note: 'An early learning experience.' },
