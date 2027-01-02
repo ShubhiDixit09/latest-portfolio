@@ -9,6 +9,7 @@ export function card(w: Work, i: number, heading: 'h2' | 'h3' = 'h3') {
     w.image ? el('img', { src: `./assets/${w.image}.webp`, alt: '', loading: 'lazy' }) : '',
     el('p', { class: 'kind' }, [w.category, w.kind].filter(Boolean).join(' · ')),
     el(heading, {}, page ? el('a', { href: pathOf(w), class: 'open' }, w.name) : w.name),
+    w.tag ? el('p', { class: 'tagline' }, w.tag) : '',
     el('p', {}, w.summary),
     el('div', { class: 'links' }, ...w.links.map(([label, url]) => outside(label, url))));
 }
