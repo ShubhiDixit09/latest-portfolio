@@ -844,3 +844,5 @@ body[data-screen=chiraag]:has(#chiraag[data-mode=tour]) canvas#map { visibility:
   #tiles a { padding: 10px; font-size: clamp(.78rem, 1.05vw, .98rem); }
 }
 @media (max-width: 480px) { #tiles a { padding: 9px 7px; font-size: .8rem; } }
+/* The bar stays on screen once the name has scrolled away, so it carries the name. */
+@media (max-width: 700px) and (orientation: portrait) { .reel-progress strong { font-size: .92rem; color: var(--navy); white-space: nowrap; } }
