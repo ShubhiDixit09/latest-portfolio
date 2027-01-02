@@ -46,5 +46,5 @@ export function pramaanbot() {
       ['Output checks', 'Rule-based checks on generated text.'],
       ['Sources', '33 plain-language summaries across 14 Acts. Not verbatim statutes.'],
     ]),
-  ]);
+  ], undefined, 'Workspace');
 }
