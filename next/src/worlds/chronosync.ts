@@ -8,7 +8,7 @@ const COLOURS: Record<string, Rgb> = { blue: [46, 104, 208], amber: [204, 124, 0
 const CLASH: Rgb = [255, 70, 90];
 
 // The station opens on the live solver. The rest of the tabs are the app's own screens.
-export const chronosync = () => tour('chronosync', [123, 30, 58], [
+export const chronosync = () => tour('chronosync', [29, 91, 190], [
   { label: 'Try the solver', caption: 'The app’s own solver on its sample week. Tap a class, then another time.', demo: true },
   s('Timetable', 'chronosync-week', 'The week by class, teacher or room, with clashes, preference fit and room use.'),
   s('Move and lock', 'chronosync-move', 'Move a period, lock it, or ask for clash-free slots.'),

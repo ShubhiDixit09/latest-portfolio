@@ -4,8 +4,8 @@ import { el, type Work } from './work';
 import { $ } from './util';
 
 const SECTIONS = [
-  ['experience', 'Experience', '#7b1e3a'], ['record', 'Achievements', '#7b1e3a'], ['timeline', 'Timeline', '#7b1e3a'], ['certificates', 'Certificates', '#7b1e3a'], ['kaggle', 'Kaggle', '#7b1e3a'],
-  ['open-source', 'Open source', '#7b1e3a'], ['about', 'About', '#7b1e3a'], ['contact', 'Contact', '#7b1e3a'],
+  ['experience', 'Experience', '#1e3a8a'], ['record', 'Achievements', '#1e3a8a'], ['timeline', 'Timeline', '#1e3a8a'], ['certificates', 'Certificates', '#1e3a8a'], ['kaggle', 'Kaggle', '#1e3a8a'],
+  ['open-source', 'Open source', '#1e3a8a'], ['about', 'About', '#1e3a8a'], ['contact', 'Contact', '#1e3a8a'],
 ];
 
 export function list(items: Work[]) {
